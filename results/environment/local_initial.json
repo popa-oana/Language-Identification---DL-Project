@@ -1,0 +1,99 @@
+{
+  "purpose": "environment_diagnostic_not_language_identification",
+  "timestamp_utc": "2026-12-12T18:47:05.303865+00:00",
+  "git": {
+    "commit": "7dd43415e425e1e22da2962554b8ce78344b2efd",
+    "dirty": true
+  },
+  "software": {
+    "python": "3.12.10",
+    "os": "Windows",
+    "os_release": "10",
+    "architecture": "AMD64",
+    "packages": {
+      "torch": {
+        "version": "2.9.1+cpu",
+        "import_ok": true
+      },
+      "numpy": {
+        "version": "2.5.5",
+        "import_ok": true
+      },
+      "pandas": {
+        "version": "3.1.2",
+        "import_ok": true
+      },
+      "scikit-learn": {
+        "version": "1.10.0",
+        "import_ok": true
+      },
+      "scipy": {
+        "version": "1.18.1",
+        "import_ok": true
+      },
+      "matplotlib": {
+        "version": "3.11.2",
+        "import_ok": true
+      },
+      "seaborn": {
+        "version": "0.13.2",
+        "import_ok": true
+      },
+      "tqdm": {
+        "version": "4.70.1",
+        "import_ok": true
+      },
+      "pytest": {
+        "version": "9.2.0",
+        "import_ok": true
+      },
+      "PyYAML": {
+        "version": "6.0.4",
+        "import_ok": true
+      },
+      "psutil": {
+        "version": "7.2.2",
+        "import_ok": true
+      },
+      "ipykernel": {
+        "version": "7.4.0",
+        "import_ok": true
+      }
+    }
+  },
+  "hardware": {
+    "processor_reported": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "physical_cpu_cores": 8,
+    "logical_cpu_cores": 16,
+    "torch_cpu_threads": 8,
+    "ram_total_bytes": 7908102144,
+    "ram_available_bytes": 256987136,
+    "disk_total_gib": 275.5,
+    "disk_free_gib": 11.43,
+    "cuda_available": false,
+    "torch_cuda_build": null,
+    "gpus": []
+  },
+  "smoke_tests": {
+    "status": "passed",
+    "device": "cpu",
+    "seed": 42,
+    "matrix_multiplication": [
+      [
+        7.0,
+        10.0
+      ],
+      [
+        15.0,
+        22.0
+      ]
+    ],
+    "numpy_round_trip": "passed",
+    "finite_gradients": "passed",
+    "parameter_update": "passed",
+    "epochs": 20,
+    "initial_loss": 0.7011286020278931,
+    "final_loss": 0.1509787142276764
+  },
+  "status": "passed"
+}

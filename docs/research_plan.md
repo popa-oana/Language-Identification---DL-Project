@@ -1,0 +1,182 @@
+# Research Plan — Language Identification
+
+- **Author:** Oana Maria Popa
+- **University:** University of Craiova
+- **Master's programme:** Software Engineering
+- **Course:** Deep Learning, 2026–2027
+- **Assigned topic:** 5.6 — Language Identification
+- **Status:** Initial research protocol (proposed; no language identification results yet)
+
+## 1. Research scope and motivation
+
+This project investigates automatic identification of the language of a written text using a lightweight character-level Transformer. The task is formulated as supervised, closed-set, multiclass classification: each input text is assigned one label from a predefined set of languages. Mixed-language texts and languages outside the training label set are not part of the primary task.
+
+The central research problem is the trade-off between classification performance, available textual context, architectural complexity and computational efficiency. The work prioritizes algorithmic understanding and reproducible experimentation over graphical application development.
+
+The assigned topic recommends WiLI-2018 and a lightweight Transformer or embeddings-based approach. Its three proposed extensions are included in the scope: comparison with FastText in terms of speed and size, evaluation on shorter inputs, and quantization for browser deployment. A small architecture comparison is planned as an additional contribution. Other robustness experiments are secondary to these commitments.
+
+## 2. Research questions and hypotheses
+
+| ID | Research question | Working hypothesis |
+|---|---|---|
+| RQ1 | How effective is a lightweight character-level Transformer for written language identification? | H1: The model can learn discriminative orthographic patterns and achieve performance above a simple majority-class baseline on held-out data. |
+| RQ2 | How does the Transformer compare with a supervised FastText model? | H2: FastText is expected to offer lower CPU inference latency, while contextual character representations may improve discrimination in some language groups. No overall accuracy advantage is assumed. |
+| RQ3 | How does input text length affect language identification? | H3: Classification performance generally decreases as the available context becomes shorter; the magnitude may differ between models and languages. |
+| RQ4 | How does quantization affect model size, classification quality and inference latency? | H4: INT8 quantization reduces the size of the quantized model components and is expected to reduce the serialized model size, potentially with a limited loss of classification quality. A latency improvement is not assumed. |
+| RQ5 | How does architectural complexity affect the accuracy–efficiency trade-off? | H5: Increasing model capacity may improve classification but increases parameter count and computational cost; smaller models may provide a favorable trade-off. |
+
+The hypotheses are provisional and will be evaluated against measured results. Any changes to the protocol will be dated, justified and committed before the corresponding final experiments. No hypothesis will be treated as established in advance.
+
+## 3. Dataset and data management
+
+### 3.1 Dataset
+
+WiLI-2018 is a balanced benchmark of 235,000 Wikipedia paragraphs covering 235 language labels, with an official train–test split [1, 2]. The original archive will be obtained from Zenodo, and its version, download URL, checksum and applicable license will be recorded. Dataset properties will be verified from the downloaded files rather than assumed from the description.
+
+The target scope is the full 235-label benchmark. A pilot subset of approximately 20 languages will first be used for development and resource measurements. The pilot language list will be fixed before model evaluation, and will include related languages and multiple writing systems. If computational limitations require a reduced final scope, the actual language set and justification will be explicitly reported; results will not be presented as full-benchmark results.
+
+### 3.2 Data partitions
+
+The official test partition will remain held out from model development, vocabulary construction, hyperparameter selection and checkpoint selection. A stratified 80/20 split of the official training partition, using a fixed seed (42), is proposed for training and validation. Before any cleaning or exclusions, the expected counts for the full dataset are:
+
+| Partition | Expected samples | Role |
+|---|---:|---|
+| Training | 94,000 | Parameter fitting and vocabulary construction |
+| Validation | 23,500 | Model selection and hyperparameter decisions |
+| Official test | 117,500 | Final evaluation |
+
+The data preparation process will verify label counts, text–label alignment, empty records, duplicate texts and conflicting labels. Duplicate handling will be specified before training; normalized duplicate groups must not be shared between fitting and evaluation. If official test overlap is found, the official test set will be preserved and overlapping development records will be excluded or handled under a documented policy. Any cleaned evaluation subset will be separately identified. Split manifests and final counts will be saved.
+
+### 3.3 Preprocessing and tokenization
+
+The initial common text normalization will use Unicode NFC, consistent whitespace handling and preservation of case, diacritics and writing-system information. Changes such as lowercasing or diacritic removal will not be applied silently; they may be assessed separately. Empty inputs will be rejected or handled explicitly.
+
+The Transformer will use Unicode code-point tokens, with a deterministic vocabulary constructed exclusively from the fitting partition. Special tokens will include padding (`PAD`) and unknown characters (`UNK`). The vocabulary, label mapping, maximum input length and truncation rule will be saved with the model. Padding will be excluded from attention and pooling. The same text normalization and character indexing will be reproduced in JavaScript for browser inference.
+
+The initial maximum sequence length candidates are 256 and 512 characters. The final limit will be selected using training/validation data and pilot resource measurements. The truncation rate and its distribution across languages will be reported. FastText receives the same normalized source text; for controlled accuracy comparisons both models will receive the same character-limited text, without additional model-specific content removal. Native unrestricted-input results may be reported separately and clearly labeled.
+
+## 4. Deep learning methodology
+
+### 4.1 Proposed Transformer
+
+A custom encoder-only Transformer classifier will be implemented using PyTorch tensor operations and neural-network modules, following the attention principles introduced by Vaswani et al. [3]. It will be trained from randomly initialized parameters, rather than relying solely on an existing pretrained language identification model.
+
+The proposed processing stages are character tokenization, learned character embeddings, positional encoding, stacked Transformer encoder blocks, masked mean pooling and a linear multiclass classification head. Each encoder block will include scaled dot-product multi-head self-attention, residual connections, layer normalization and a feed-forward network with GELU activation and dropout. The initial design uses post-normalization and sinusoidal positional encoding; changes will be justified during implementation.
+
+The attention operation is computed as `softmax(Q K^T / sqrt(d_k)) V`, with an appropriate padding mask applied before softmax. The Query, Key and Value projections, head dimensions, attention masks and tensor shapes will be documented and tested explicitly. The classifier returns logits; cross-entropy is calculated from logits during training and softmax is used when probabilities are needed for inference. These probabilities will not be interpreted as calibrated confidence without further evaluation.
+
+### 4.2 Candidate configurations
+
+| Hyperparameter | Tiny | Small (initial primary model) | Medium |
+|---|---:|---:|---:|
+| Embedding dimension | 64 | 128 | 256 |
+| Attention heads | 2 | 4 | 8 |
+| Encoder blocks | 1 | 2 | 4 |
+| Feed-forward dimension | 128 | 256 | 512 |
+| Dropout | 0.1 | 0.1 | 0.1 |
+
+These are candidate configurations, not validated optimal settings. The Medium model is conditional on pilot resource measurements. Since these profiles change several variables together, their comparison measures the combined effect of model capacity, not the isolated effect of one hyperparameter. If resources permit, an additional controlled ablation will vary encoder depth alone while keeping other settings fixed.
+
+### 4.3 Training procedure
+
+Initial candidates are AdamW, learning rate 0.0003, batch size 32 or 64, cross-entropy loss and a maximum of 20 epochs with early stopping. A starting early-stopping patience of 3 epochs and weight decay of 0.01 are proposed. Validation macro-F1 will be the model-selection metric; the best checkpoint will be restored. All effective settings, including learning-rate schedules if used, precision, gradient clipping if used, device and batch size, will be recorded. Full training is not started until the pilot implementation passes its tests.
+
+Seeds 42, 123 and 2026 are proposed for repeated final training runs where computationally feasible. The data split remains fixed across runs. Repeated results will be reported as mean and sample standard deviation; single-run results will be explicitly marked. Seeds do not guarantee bitwise reproducibility across hardware and software versions.
+
+### 4.4 FastText baseline
+
+A supervised FastText classifier will be trained on the same fitting data and language labels as the Transformer [4, 5]. Character n-grams will be enabled explicitly (initial candidates: `minn=2`, `maxn=5`), rather than relying on library defaults. Embedding dimension, word n-grams, hash bucket size, learning rate, number of epochs and thread count will be documented and selected using validation data. No external pretrained embeddings are planned for the primary comparison. A majority-class baseline provides a minimal sanity check.
+
+The public pretrained FastText language identifier is not the primary baseline because its language coverage and training corpus differ from this experimental setup. If it is later included, the comparison will use a separately documented shared label set and will acknowledge potential training-corpus overlap.
+
+## 5. Experimental protocol
+
+| ID | Experiment | Scope and principal outputs |
+|---|---|---|
+| E01 | Transformer development and evaluation | Pilot validation; final held-out accuracy, macro-F1, loss curves and per-language results. |
+| E02 | Model capacity comparison | Tiny versus Small; Medium if feasible. Parameter count, accuracy, macro-F1 and runtime. Optional controlled depth ablation. |
+| E03 | Transformer versus FastText | Same data splits and text input budget; classification metrics, CPU latency, throughput and serialized model size. |
+| E04 | Text length sensitivity | Paired text prefixes of 1, 3, 5, 10, 20 and 50 words on an eligible cohort; character-length evaluation across writing systems. |
+| E05 | Quantization | PyTorch-to-ONNX parity, ONNX FP32 versus INT8 accuracy, macro-F1, model size and CPU latency. |
+| E06 | Browser deployment | FP32 and INT8 inference via ONNX Runtime Web, preprocessing parity, prediction agreement and browser latency. |
+| E07 | Diacritic robustness (secondary) | Paired original and modified texts for selected relevant languages, without retraining; report absolute performance changes. |
+
+### 5.1 Classification evaluation
+
+Primary metrics are accuracy and macro-averaged F1. Macro precision, macro recall, per-language F1, support and confusion matrices will provide additional information. The full confusion matrix may be supplemented with readable plots of frequent confusion pairs and selected language groups. The label set and averaging convention will be fixed for each comparison, with explicit handling of absent classes and zero divisions.
+
+Training and validation curves will be saved. Representative errors will be inspected without using the final test results to retune the reported models. When feasible, paired bootstrap confidence intervals for differences in accuracy or macro-F1 will be computed from the same held-out examples. Any exploratory analysis will be labeled as such.
+
+### 5.2 Input-length evaluation
+
+Models will remain frozen during this experiment. For the word-based comparison, eligible whitespace-delimited language groups will be selected before final evaluation using linguistic criteria and development-data inspection. A shared cohort of test texts with at least 50 whitespace-delimited words will supply nested prefixes of 1, 3, 5, 10, 20 and 50 words. Both models receive identical prefixes at each point. To avoid silently truncating the 50-word condition, the paired cohort will also satisfy the final character budget, or a separately documented expanded input protocol will be used. The cohort size, per-language coverage and exclusion rates will be reported; results will not be generalized to all 235 labels if coverage is restricted.
+
+A complementary character-based experiment will use Unicode code-point prefixes (candidate lengths: 10, 25, 50, 100 and 200 characters, subject to the final input budget) across writing systems. Cohorts will be fixed across lengths, and the complete normalized input within the chosen budget will serve as a reference. This separates word segmentation limitations from the broader effect of reduced context.
+
+### 5.3 Efficiency benchmarking
+
+The primary CPU comparison will use the same physical device, software environment where feasible, fixed input samples, batch sizes and thread settings. A batch-size-one latency test and a separate throughput test are planned. Model loading will be excluded from steady-state measurements and may be reported separately. Warm-up runs will precede repeated timed measurements; median and 95th-percentile latency and throughput will be reported. End-to-end timing includes normalization, tokenization and prediction; model-only timing is supplementary where comparable.
+
+The local Windows laptop is the intended deployment and CPU benchmark platform. If a compatible FastText installation cannot be validated there, both models will instead be compared on the same Linux CPU environment; results from different machines will not be directly compared as if measured under identical conditions. GPU training time will be reported separately with its hardware context, rather than used as a controlled CPU speed comparison.
+
+Model size will include serialized weights and required inference assets (vocabulary, label mapping or equivalent), with component sizes reported separately. Parameter counts and file sizes in bytes or MiB will be recorded. FastText hash bucket size is a relevant size-control parameter.
+
+## 6. Quantization and browser execution
+
+The selected Transformer will first be exported to ONNX FP32. Prediction agreement and numerical tolerances will be checked against PyTorch before quantization. Post-training dynamic INT8 quantization of supported operators is the initial candidate [6]. The actual quantized operators and remaining floating-point components will be documented; the complete model will not be described as fully INT8 unless verified.
+
+The quantized graph will be checked for compatibility with ONNX Runtime Web using the WebAssembly execution provider [7]. An early export and browser smoke test on an untrained small model will reduce integration risk before expensive final training. If the initial quantization graph is unsupported, an alternative compatible ONNX quantization representation or operator selection will be evaluated and documented. A desktop-only quantized export is not sufficient to satisfy the browser extension.
+
+Both FP32 and quantized models will be evaluated on the same held-out examples, with absolute accuracy and macro-F1 differences, file size reduction, prediction agreement and runtime measurements. Browser tests will record browser version, runtime version, execution provider, thread settings, loading time and warm inference latency. A minimal HTML/JavaScript page will demonstrate client-side inference without sending the input text to a prediction server. Tokenization and label mapping parity will be verified using shared test cases, including non-Latin characters and supplementary Unicode code points.
+
+## 7. Original contribution and limitations
+
+The planned original contribution is the design and implementation of a compact character-level Transformer for this task, an explicitly tested attention mechanism, a controlled comparative protocol, and empirical analysis of model capacity, text length and quantized deployment. Diacritic robustness is an optional additional investigation, to be performed after the assigned extensions are complete. No claim of global methodological novelty is made.
+
+Anticipated limitations include Wikipedia domain bias, possible dataset labeling errors, ambiguous short inputs, related language varieties, unknown characters, a fixed label set, character-sequence truncation, limited training resources and variability across Colab sessions. The results will not be interpreted as evidence of generalization to arbitrary real-world texts without an independent evaluation.
+
+## 8. Computational environment and reproducibility
+
+The local development environment has been validated: Windows 10 x64, AMD Ryzen 7 5700U, 8 GB installed RAM, integrated AMD Radeon graphics, Python 3.12.10 and PyTorch 2.9.1+cpu. The initial Colab validation used Linux x86_64, Python 3.13.18, PyTorch 2.14.1+cu130, an NVIDIA Tesla T4 with 14.56 GiB reported GPU memory and 12.67 GiB RAM. These are observed initial environments, not guaranteed final runtime requirements.
+
+PyCharm is the principal development environment and Colab is the intended GPU training environment. The initial local dependency inventory is recorded in `requirements-local-lock.txt`. Separate installation instructions will account for CPU/GPU and Windows/Linux differences. Final experiment dependency versions will be fixed after compatibility testing; Colab packages will not be changed indiscriminately.
+
+Each final experiment will record its identifier, UTC execution timestamp, Git commit, dataset checksum and split identifiers, configuration, seed, Python and library versions, hardware/device, training history, evaluation metrics, timing settings and model artifact references. Raw CSV/JSON results will be preserved and figures generated from these results. Checkpoints will be saved to persistent storage during long training runs, with a documented resume procedure.
+
+Automated tests will cover preprocessing, vocabulary consistency, label mapping, attention shapes and masking, pooling, loss/gradient behavior and model serialization. Integration tests will cover a small training run and ONNX/browser parity when those components are introduced. Public notebooks will provide a documented route to reproduce the experiments from a fixed revision of the source code. Dataset and model distribution will respect applicable licenses.
+
+## 9. Development milestones and completion criteria
+
+1. Initial environment validation, research plan, dependency configuration and Git setup.
+2. Dataset acquisition, integrity checks, exploratory analysis and reproducible split preparation.
+3. Character tokenizer and Transformer implementation, with unit tests and pilot training.
+4. Full-scope training where feasible, validation-based selection and held-out evaluation.
+5. FastText baseline and controlled efficiency comparison.
+6. Text-length sensitivity experiments.
+7. ONNX export, quantization and actual browser inference.
+8. Additional architecture and robustness analyses as resources permit.
+9. Reproducibility audit, technical report and scientific presentation.
+
+The assigned scope is complete when the core Transformer is implemented and evaluated, all three proposed extensions have been carried out and documented, the source and notebooks are publicly accessible, and measured results and step-by-step reproduction instructions are available. The final technical report follows the seven sections specified by the course, within 5,000 words excluding source code, figures and tables; the oral PPT presentation is planned for 15 minutes. Uncompleted or infeasible experiments must be disclosed rather than presented as completed. Git commits will reflect actual development milestones and experimental results.
+
+## 10. Preliminary references
+
+[1] Thoma, M. (2018). *WiLI-2018 — Wikipedia Language Identification database*. Zenodo. https://doi.org/10.5281/zenodo.841984
+
+[2] Thoma, M. (2018). *The WiLI benchmark dataset for written language identification*. https://arxiv.org/abs/1801.07779
+
+[3] Vaswani, A., et al. (2017). *Attention Is All You Need*. NeurIPS. https://arxiv.org/abs/1706.03762
+
+[4] Joulin, A., Grave, E., Bojanowski, P., & Mikolov, T. (2017). *Bag of Tricks for Efficient Text Classification*. EACL. https://aclanthology.org/E17-2068/
+
+[5] fastText. *List of options*. https://fasttext.cc/docs/en/options.html
+
+[6] ONNX Runtime. *Quantize ONNX models*. https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html
+
+[7] ONNX Runtime. *Web documentation*. https://onnxruntime.ai/docs/tutorials/web/
+
+[8] Bishop, C. M., & Bishop, H. (2024). *Deep Learning: Foundations and Concepts*. Springer. https://www.bishopbook.com/
+
+[9] Sharma, A. (2020). *Language Identification using Transformers*. Tutorial recommended in the assigned topic. https://medium.com/swlh/language-identification-using-transformers-8511743604b7 — listed as a starting reference; full content and any code reuse must be reviewed before attribution or adaptation.
+
+The course project specification (*30 Practical Deep Learning Projects*, Costin Bădică, 12 November 2026, Sections 1 and 5.6) and course lecture notes guide the project scope. The literature review will be expanded before final report preparation, particularly for short-text language identification and efficient deployment.

@@ -1,0 +1,5 @@
+# Tool configuration only. Package metadata and build settings will be added
+# once the reusable source package has been introduced.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"

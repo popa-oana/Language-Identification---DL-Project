@@ -1,0 +1,80 @@
+# ==================================================
+# Python virtual environments
+# ==================================================
+.venv/
+venv/
+env/
+
+# ==================================================
+# IDE configuration
+# ==================================================
+.idea/
+.vscode/
+
+# ==================================================
+# Python cache and compiled files
+# ==================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# ==================================================
+# Testing and development tools
+# ==================================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==================================================
+# Jupyter Notebook
+# ==================================================
+.ipynb_checkpoints/
+
+# ==================================================
+# Datasets and generated data
+# ==================================================
+data/raw/
+data/processed/
+data/cache/
+
+# ==================================================
+# Training artifacts and model checkpoints
+# ==================================================
+checkpoints/
+models/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.onnx.data
+*.bin
+*.ftz
+
+# ==================================================
+# Temporary files and training logs
+# ==================================================
+logs/
+runs/
+*.log
+*.tmp
+
+# ==================================================
+# Environment variables and credentials
+# ==================================================
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# ==================================================
+# Operating system files
+# ==================================================
+.DS_Store
+Thumbs.db
+Desktop.ini

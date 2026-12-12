@@ -1,4 +1,3 @@
-
 # Language Identification — Deep Learning Research Project
 
 ## Academic Information
@@ -185,6 +184,27 @@ The project will provide:
 The initial Windows development environment is
 recorded in `requirements-local-lock.txt`.
 
+### Supporting Documentation
+
+- [Research Plan](docs/research_plan.md)
+- [Computational Environment and Setup Instructions](docs/computational_environment.md)
+- [Local Environment Validation Results](results/environment/local_initial.json)
+
+The project dependencies are defined in `requirements.txt`.
+
+A reusable environment diagnostic script is available at
+`scripts/check_environment.py`.
+
+The diagnostic can be executed locally using:
+
+```bash
+python scripts/check_environment.py --device cpu
+```
+
+The script verifies the software dependencies, hardware
+configuration, tensor operations, gradient computation
+and basic neural network training functionality.
+
 ### Initial Environment Validation
 
 The preliminary environment validation is available in:
@@ -207,7 +227,11 @@ proposed language identification model.
 - [x] PyTorch CPU validation
 - [x] Google Colab GPU validation
 - [x] Preliminary training pipeline validation
-- [ ] Research methodology specification
+- [x] Research methodology specification
+- [x] Experimental protocol definition
+- [x] Computational environment documentation
+- [x] Dependency configuration
+- [x] Reusable environment diagnostic implementation
 - [ ] Dataset acquisition and analysis
 - [ ] Text preprocessing and tokenization
 - [ ] Transformer implementation
@@ -247,9 +271,12 @@ proposed language identification model.
 
 ## Project Status
 
-Under development — initial research and experimental
-environment preparation.
+Under development — research methodology specification
+and initial computational environment validation completed.
 
-The methodology, implementation and experimental
-results will be updated progressively throughout
-the development process.
+The next development stage focuses on dataset acquisition,
+exploratory data analysis and preparation of the experimental
+data partitions.
+
+The implementation and experimental results will be
+documented progressively throughout the development process.
