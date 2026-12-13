@@ -1,0 +1,4 @@
+partition,classes,minimum,maximum,mean,median,standard_deviation,imbalance_ratio
+Official training,235,500,500,500.0,500.0,0.0,1.0
+Official test,235,500,500,500.0,500.0,0.0,1.0
+Complete dataset,235,1000,1000,1000.0,1000.0,0.0,1.0

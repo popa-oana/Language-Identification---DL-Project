@@ -1,0 +1,471 @@
+label,detection_method,total_samples,samples_in_duplicate_groups,duplicate_sample_percent,language
+ace,Exact,500,3,0.6,Achinese
+afr,Exact,500,2,0.4,Afrikaans
+als,Exact,500,2,0.4,Alemannic German
+amh,Exact,500,0,0.0,Amharic
+ang,Exact,500,0,0.0,Old English
+ara,Exact,500,0,0.0,Arabic
+arg,Exact,500,0,0.0,Aragonese
+arz,Exact,500,0,0.0,Egyptian Arabic
+asm,Exact,500,0,0.0,Assamese
+ast,Exact,500,0,0.0,Asturian
+ava,Exact,500,21,4.2,Avar
+aym,Exact,500,0,0.0,Aymara
+azb,Exact,500,0,0.0,South Azerbaijani
+aze,Exact,500,0,0.0,Azerbaijani
+bak,Exact,500,90,18.0,Bashkir
+bar,Exact,500,0,0.0,Bavarian
+bcl,Exact,500,0,0.0,Central Bikol
+be-tarask,Exact,500,0,0.0,Belarusian (Taraschkewiza)
+bel,Exact,500,0,0.0,Belarusian
+ben,Exact,500,0,0.0,Bengali
+bho,Exact,500,0,0.0,Bhojpuri
+bjn,Exact,500,3,0.6,Banjar
+bod,Exact,500,2,0.4,Tibetan
+bos,Exact,500,0,0.0,Bosnian
+bpy,Exact,500,0,0.0,Bishnupriya
+bre,Exact,500,0,0.0,Breton
+bul,Exact,500,0,0.0,Bulgarian
+bxr,Exact,500,4,0.8,Buryat
+cat,Exact,500,8,1.6,Catalan
+cbk,Exact,500,0,0.0,Chavacano
+cdo,Exact,500,0,0.0,Min Dong
+ceb,Exact,500,0,0.0,Cebuano
+ces,Exact,500,0,0.0,Czech
+che,Exact,500,441,88.2,Chechen
+chr,Exact,500,8,1.6,Cherokee
+chv,Exact,500,81,16.2,Chuvash
+ckb,Exact,500,0,0.0,Central Kurdish
+cor,Exact,500,0,0.0,Cornish
+cos,Exact,500,0,0.0,Corsican
+crh,Exact,500,2,0.4,Crimean Tatar
+csb,Exact,500,4,0.8,Kashubian
+cym,Exact,500,14,2.8000000000000003,Welsh
+dan,Exact,500,0,0.0,Danish
+deu,Exact,500,0,0.0,German
+diq,Exact,500,0,0.0,Dimli
+div,Exact,500,0,0.0,Dhivehi
+dsb,Exact,500,4,0.8,Lower Sorbian
+dty,Exact,500,4,0.8,Doteli
+egl,Exact,500,0,0.0,Emilian
+ell,Exact,500,2,0.4,Modern Greek
+eng,Exact,500,0,0.0,English
+epo,Exact,500,0,0.0,Esperanto
+est,Exact,500,0,0.0,Estonian
+eus,Exact,500,2,0.4,Basque
+ext,Exact,500,1,0.2,Extremaduran
+fao,Exact,500,2,0.4,Faroese
+fas,Exact,500,0,0.0,Persian
+fin,Exact,500,0,0.0,Finnish
+fra,Exact,500,5,1.0,French
+frp,Exact,500,2,0.4,Arpitan
+fry,Exact,500,0,0.0,Western Frisian
+fur,Exact,500,0,0.0,Friulian
+gag,Exact,500,10,2.0,Gagauz
+gla,Exact,500,0,0.0,Scottish Gaelic
+gle,Exact,500,0,0.0,Irish
+glg,Exact,500,0,0.0,Galician
+glk,Exact,500,9,1.7999999999999998,Gilaki
+glv,Exact,500,2,0.4,Manx
+grn,Exact,500,2,0.4,Guarani
+guj,Exact,500,4,0.8,Gujarati
+hak,Exact,500,0,0.0,Hakka Chinese
+hat,Exact,500,408,81.6,Haitian Creole
+hau,Exact,500,4,0.8,Hausa
+hbs,Exact,500,0,0.0,Serbo-Croatian
+heb,Exact,500,0,0.0,Hebrew
+hif,Exact,500,13,2.6,Fiji Hindi
+hin,Exact,500,1,0.2,Hindi
+hrv,Exact,500,4,0.8,Croatian
+hsb,Exact,500,119,23.799999999999997,Upper Sorbian
+hun,Exact,500,2,0.4,Hungarian
+hye,Exact,500,9,1.7999999999999998,Armenian
+ibo,Exact,500,0,0.0,Igbo
+ido,Exact,500,0,0.0,Ido
+ile,Exact,500,19,3.8,Interlingue
+ilo,Exact,500,0,0.0,Iloko
+ina,Exact,500,4,0.8,Interlingua
+ind,Exact,500,12,2.4,Indonesian
+isl,Exact,500,23,4.6,Icelandic
+ita,Exact,500,0,0.0,Italian
+jam,Exact,500,0,0.0,Jamaican Patois
+jav,Exact,500,2,0.4,Javanese
+jbo,Exact,500,0,0.0,Lojban
+jpn,Exact,500,0,0.0,Japanese
+kaa,Exact,500,0,0.0,Karakalpak
+kab,Exact,500,0,0.0,Kabyle
+kan,Exact,500,0,0.0,Kannada
+kat,Exact,500,0,0.0,Georgian
+kaz,Exact,500,41,8.200000000000001,Kazakh
+kbd,Exact,500,1,0.2,Kabardian
+khm,Exact,500,0,0.0,Central Khmer
+kin,Exact,500,0,0.0,Kinyarwanda
+kir,Exact,500,55,11.0,Kirghiz
+koi,Exact,500,1,0.2,Komi-Permyak
+kok,Exact,500,11,2.1999999999999997,Konkani
+kom,Exact,500,26,5.2,Komi
+kor,Exact,500,0,0.0,Korean
+krc,Exact,500,0,0.0,Karachay-Balkar
+ksh,Exact,500,0,0.0,Ripuarisch
+kur,Exact,500,0,0.0,Kurdish
+lad,Exact,500,0,0.0,Ladino
+lao,Exact,500,4,0.8,Lao
+lat,Exact,500,25,5.0,Latin
+lav,Exact,500,0,0.0,Latvian
+lez,Exact,500,2,0.4,Lezghian
+lij,Exact,500,0,0.0,Ligurian
+lim,Exact,500,96,19.2,Limburgan
+lin,Exact,500,7,1.4000000000000001,Lingala
+lit,Exact,500,2,0.4,Lithuanian
+lmo,Exact,500,0,0.0,Lombard
+lrc,Exact,500,3,0.6,Northern Luri
+ltg,Exact,500,4,0.8,Latgalian
+ltz,Exact,500,2,0.4,Luxembourgish
+lug,Exact,500,10,2.0,Luganda
+lzh,Exact,500,2,0.4,Literary Chinese
+mai,Exact,500,0,0.0,Maithili
+mal,Exact,500,0,0.0,Malayalam
+map-bms,Exact,500,3,0.6,Banyumasan
+mar,Exact,500,0,0.0,Marathi
+mdf,Exact,500,8,1.6,Moksha
+mhr,Exact,500,3,0.6,Eastern Mari
+min,Exact,500,161,32.2,Minangkabau
+mkd,Exact,500,9,1.7999999999999998,Macedonian
+mlg,Exact,500,33,6.6000000000000005,Malagasy
+mlt,Exact,500,0,0.0,Maltese
+mon,Exact,500,6,1.2,Mongolian
+mri,Exact,500,19,3.8,Maori
+mrj,Exact,500,2,0.4,Western Mari
+msa,Exact,500,2,0.4,Malay
+mwl,Exact,500,0,0.0,Mirandese
+mya,Exact,500,0,0.0,Burmese
+myv,Exact,500,2,0.4,Erzya
+mzn,Exact,500,35,7.000000000000001,Mazanderani
+nan,Exact,500,24,4.8,Min Nan Chinese
+nap,Exact,500,7,1.4000000000000001,Neapolitan
+nav,Exact,500,0,0.0,Navajo
+nci,Exact,500,2,0.4,Classical Nahuatl
+nds,Exact,500,0,0.0,Low German
+nds-nl,Exact,500,0,0.0,West Low German
+nep,Exact,500,3,0.6,Nepali (macrolanguage)
+new,Exact,500,315,63.0,Newari
+nld,Exact,500,0,0.0,Dutch
+nno,Exact,500,0,0.0,Norwegian Nynorsk
+nob,Exact,500,0,0.0,Bokmål
+nrm,Exact,500,0,0.0,Narom
+nso,Exact,500,0,0.0,Northern Sotho
+oci,Exact,500,2,0.4,Occitan
+olo,Exact,500,0,0.0,Livvi-Karelian
+ori,Exact,500,0,0.0,Oriya
+orm,Exact,500,2,0.4,Oromo
+oss,Exact,500,11,2.1999999999999997,Ossetian
+pag,Exact,500,0,0.0,Pangasinan
+pam,Exact,500,281,56.2,Pampanga
+pan,Exact,500,0,0.0,Panjabi
+pap,Exact,500,1,0.2,Papiamento
+pcd,Exact,500,23,4.6,Picard
+pdc,Exact,500,3,0.6,Pennsylvania German
+pfl,Exact,500,1,0.2,Palatine German
+pnb,Exact,500,14,2.8000000000000003,Western Panjabi
+pol,Exact,500,0,0.0,Polish
+por,Exact,500,0,0.0,Portuguese
+pus,Exact,500,4,0.8,Pushto
+que,Exact,500,1,0.2,Quechua
+roa-tara,Exact,500,0,0.0,Tarantino dialect
+roh,Exact,500,0,0.0,Romansh
+ron,Exact,500,0,0.0,Romanian
+rue,Exact,500,2,0.4,Rusyn
+rup,Exact,500,0,0.0,Aromanian
+rus,Exact,500,2,0.4,Russian
+sah,Exact,500,3,0.6,Yakut
+san,Exact,500,0,0.0,Sanskrit
+scn,Exact,500,0,0.0,Sicilian
+sco,Exact,500,0,0.0,Scots
+sgs,Exact,500,0,0.0,Samogitian
+sin,Exact,500,0,0.0,Sinhala
+slk,Exact,500,4,0.8,Slovak
+slv,Exact,500,7,1.4000000000000001,Slovene
+sme,Exact,500,31,6.2,Northern Sami
+sna,Exact,500,0,0.0,Shona
+snd,Exact,500,1,0.2,Sindhi
+som,Exact,500,14,2.8000000000000003,Somali
+spa,Exact,500,3,0.6,Spanish
+sqi,Exact,500,0,0.0,Albanian
+srd,Exact,500,0,0.0,Sardinian
+srn,Exact,500,153,30.599999999999998,Sranan
+srp,Exact,500,0,0.0,Serbian
+stq,Exact,500,0,0.0,Saterfriesisch
+sun,Exact,500,109,21.8,Sundanese
+swa,Exact,500,0,0.0,Swahili (macrolanguage)
+swe,Exact,500,0,0.0,Swedish
+szl,Exact,500,12,2.4,Silesian
+tam,Exact,500,10,2.0,Tamil
+tat,Exact,500,78,15.6,Tatar
+tcy,Exact,500,0,0.0,Tulu
+tel,Exact,500,63,12.6,Telugu
+tet,Exact,500,0,0.0,Tetum
+tgk,Exact,500,0,0.0,Tajik
+tgl,Exact,500,12,2.4,Tagalog
+tha,Exact,500,0,0.0,Thai
+ton,Exact,500,0,0.0,Tongan
+tsn,Exact,500,0,0.0,Tswana
+tuk,Exact,500,0,0.0,Turkmen
+tur,Exact,500,0,0.0,Turkish
+tyv,Exact,500,5,1.0,Tuvan
+udm,Exact,500,0,0.0,Udmurt
+uig,Exact,500,2,0.4,Uighur
+ukr,Exact,500,2,0.4,Ukrainian
+urd,Exact,500,0,0.0,Urdu
+uzb,Exact,500,0,0.0,Uzbek
+vec,Exact,500,0,0.0,Venetian
+vep,Exact,500,0,0.0,Veps
+vie,Exact,500,0,0.0,Vietnamese
+vls,Exact,500,0,0.0,Vlaams
+vol,Exact,500,0,0.0,Volapük
+vro,Exact,500,0,0.0,Võro
+war,Exact,500,0,0.0,Waray
+wln,Exact,500,0,0.0,Walloon
+wol,Exact,500,2,0.4,Wolof
+wuu,Exact,500,0,0.0,Wu Chinese
+xho,Exact,500,0,0.0,Xhosa
+xmf,Exact,500,0,0.0,Mingrelian
+yid,Exact,500,7,1.4000000000000001,Yiddish
+yor,Exact,500,0,0.0,Yoruba
+zea,Exact,500,0,0.0,Zeeuws
+zh-yue,Exact,500,2,0.4,Cantonese
+zho,Exact,500,0,0.0,Standard Chinese
+ace,Normalized,500,3,0.6,Achinese
+afr,Normalized,500,2,0.4,Afrikaans
+als,Normalized,500,2,0.4,Alemannic German
+amh,Normalized,500,0,0.0,Amharic
+ang,Normalized,500,0,0.0,Old English
+ara,Normalized,500,0,0.0,Arabic
+arg,Normalized,500,0,0.0,Aragonese
+arz,Normalized,500,0,0.0,Egyptian Arabic
+asm,Normalized,500,0,0.0,Assamese
+ast,Normalized,500,0,0.0,Asturian
+ava,Normalized,500,21,4.2,Avar
+aym,Normalized,500,0,0.0,Aymara
+azb,Normalized,500,0,0.0,South Azerbaijani
+aze,Normalized,500,0,0.0,Azerbaijani
+bak,Normalized,500,90,18.0,Bashkir
+bar,Normalized,500,0,0.0,Bavarian
+bcl,Normalized,500,0,0.0,Central Bikol
+be-tarask,Normalized,500,0,0.0,Belarusian (Taraschkewiza)
+bel,Normalized,500,0,0.0,Belarusian
+ben,Normalized,500,0,0.0,Bengali
+bho,Normalized,500,0,0.0,Bhojpuri
+bjn,Normalized,500,3,0.6,Banjar
+bod,Normalized,500,2,0.4,Tibetan
+bos,Normalized,500,0,0.0,Bosnian
+bpy,Normalized,500,0,0.0,Bishnupriya
+bre,Normalized,500,0,0.0,Breton
+bul,Normalized,500,0,0.0,Bulgarian
+bxr,Normalized,500,4,0.8,Buryat
+cat,Normalized,500,8,1.6,Catalan
+cbk,Normalized,500,0,0.0,Chavacano
+cdo,Normalized,500,0,0.0,Min Dong
+ceb,Normalized,500,0,0.0,Cebuano
+ces,Normalized,500,0,0.0,Czech
+che,Normalized,500,441,88.2,Chechen
+chr,Normalized,500,8,1.6,Cherokee
+chv,Normalized,500,81,16.2,Chuvash
+ckb,Normalized,500,0,0.0,Central Kurdish
+cor,Normalized,500,0,0.0,Cornish
+cos,Normalized,500,0,0.0,Corsican
+crh,Normalized,500,2,0.4,Crimean Tatar
+csb,Normalized,500,4,0.8,Kashubian
+cym,Normalized,500,14,2.8000000000000003,Welsh
+dan,Normalized,500,0,0.0,Danish
+deu,Normalized,500,0,0.0,German
+diq,Normalized,500,0,0.0,Dimli
+div,Normalized,500,0,0.0,Dhivehi
+dsb,Normalized,500,4,0.8,Lower Sorbian
+dty,Normalized,500,4,0.8,Doteli
+egl,Normalized,500,0,0.0,Emilian
+ell,Normalized,500,2,0.4,Modern Greek
+eng,Normalized,500,0,0.0,English
+epo,Normalized,500,0,0.0,Esperanto
+est,Normalized,500,0,0.0,Estonian
+eus,Normalized,500,2,0.4,Basque
+ext,Normalized,500,1,0.2,Extremaduran
+fao,Normalized,500,2,0.4,Faroese
+fas,Normalized,500,0,0.0,Persian
+fin,Normalized,500,0,0.0,Finnish
+fra,Normalized,500,5,1.0,French
+frp,Normalized,500,2,0.4,Arpitan
+fry,Normalized,500,0,0.0,Western Frisian
+fur,Normalized,500,0,0.0,Friulian
+gag,Normalized,500,10,2.0,Gagauz
+gla,Normalized,500,0,0.0,Scottish Gaelic
+gle,Normalized,500,0,0.0,Irish
+glg,Normalized,500,0,0.0,Galician
+glk,Normalized,500,9,1.7999999999999998,Gilaki
+glv,Normalized,500,2,0.4,Manx
+grn,Normalized,500,2,0.4,Guarani
+guj,Normalized,500,4,0.8,Gujarati
+hak,Normalized,500,0,0.0,Hakka Chinese
+hat,Normalized,500,408,81.6,Haitian Creole
+hau,Normalized,500,4,0.8,Hausa
+hbs,Normalized,500,0,0.0,Serbo-Croatian
+heb,Normalized,500,0,0.0,Hebrew
+hif,Normalized,500,13,2.6,Fiji Hindi
+hin,Normalized,500,1,0.2,Hindi
+hrv,Normalized,500,4,0.8,Croatian
+hsb,Normalized,500,119,23.799999999999997,Upper Sorbian
+hun,Normalized,500,2,0.4,Hungarian
+hye,Normalized,500,9,1.7999999999999998,Armenian
+ibo,Normalized,500,0,0.0,Igbo
+ido,Normalized,500,0,0.0,Ido
+ile,Normalized,500,19,3.8,Interlingue
+ilo,Normalized,500,0,0.0,Iloko
+ina,Normalized,500,4,0.8,Interlingua
+ind,Normalized,500,12,2.4,Indonesian
+isl,Normalized,500,23,4.6,Icelandic
+ita,Normalized,500,0,0.0,Italian
+jam,Normalized,500,0,0.0,Jamaican Patois
+jav,Normalized,500,2,0.4,Javanese
+jbo,Normalized,500,0,0.0,Lojban
+jpn,Normalized,500,0,0.0,Japanese
+kaa,Normalized,500,0,0.0,Karakalpak
+kab,Normalized,500,0,0.0,Kabyle
+kan,Normalized,500,0,0.0,Kannada
+kat,Normalized,500,0,0.0,Georgian
+kaz,Normalized,500,41,8.200000000000001,Kazakh
+kbd,Normalized,500,1,0.2,Kabardian
+khm,Normalized,500,0,0.0,Central Khmer
+kin,Normalized,500,0,0.0,Kinyarwanda
+kir,Normalized,500,55,11.0,Kirghiz
+koi,Normalized,500,1,0.2,Komi-Permyak
+kok,Normalized,500,11,2.1999999999999997,Konkani
+kom,Normalized,500,26,5.2,Komi
+kor,Normalized,500,0,0.0,Korean
+krc,Normalized,500,0,0.0,Karachay-Balkar
+ksh,Normalized,500,0,0.0,Ripuarisch
+kur,Normalized,500,0,0.0,Kurdish
+lad,Normalized,500,0,0.0,Ladino
+lao,Normalized,500,4,0.8,Lao
+lat,Normalized,500,25,5.0,Latin
+lav,Normalized,500,0,0.0,Latvian
+lez,Normalized,500,2,0.4,Lezghian
+lij,Normalized,500,0,0.0,Ligurian
+lim,Normalized,500,96,19.2,Limburgan
+lin,Normalized,500,7,1.4000000000000001,Lingala
+lit,Normalized,500,2,0.4,Lithuanian
+lmo,Normalized,500,0,0.0,Lombard
+lrc,Normalized,500,3,0.6,Northern Luri
+ltg,Normalized,500,4,0.8,Latgalian
+ltz,Normalized,500,2,0.4,Luxembourgish
+lug,Normalized,500,10,2.0,Luganda
+lzh,Normalized,500,2,0.4,Literary Chinese
+mai,Normalized,500,0,0.0,Maithili
+mal,Normalized,500,0,0.0,Malayalam
+map-bms,Normalized,500,3,0.6,Banyumasan
+mar,Normalized,500,0,0.0,Marathi
+mdf,Normalized,500,8,1.6,Moksha
+mhr,Normalized,500,3,0.6,Eastern Mari
+min,Normalized,500,161,32.2,Minangkabau
+mkd,Normalized,500,9,1.7999999999999998,Macedonian
+mlg,Normalized,500,33,6.6000000000000005,Malagasy
+mlt,Normalized,500,0,0.0,Maltese
+mon,Normalized,500,6,1.2,Mongolian
+mri,Normalized,500,19,3.8,Maori
+mrj,Normalized,500,2,0.4,Western Mari
+msa,Normalized,500,2,0.4,Malay
+mwl,Normalized,500,0,0.0,Mirandese
+mya,Normalized,500,0,0.0,Burmese
+myv,Normalized,500,2,0.4,Erzya
+mzn,Normalized,500,35,7.000000000000001,Mazanderani
+nan,Normalized,500,24,4.8,Min Nan Chinese
+nap,Normalized,500,7,1.4000000000000001,Neapolitan
+nav,Normalized,500,0,0.0,Navajo
+nci,Normalized,500,2,0.4,Classical Nahuatl
+nds,Normalized,500,0,0.0,Low German
+nds-nl,Normalized,500,0,0.0,West Low German
+nep,Normalized,500,3,0.6,Nepali (macrolanguage)
+new,Normalized,500,315,63.0,Newari
+nld,Normalized,500,0,0.0,Dutch
+nno,Normalized,500,0,0.0,Norwegian Nynorsk
+nob,Normalized,500,0,0.0,Bokmål
+nrm,Normalized,500,0,0.0,Narom
+nso,Normalized,500,0,0.0,Northern Sotho
+oci,Normalized,500,2,0.4,Occitan
+olo,Normalized,500,0,0.0,Livvi-Karelian
+ori,Normalized,500,0,0.0,Oriya
+orm,Normalized,500,2,0.4,Oromo
+oss,Normalized,500,11,2.1999999999999997,Ossetian
+pag,Normalized,500,0,0.0,Pangasinan
+pam,Normalized,500,281,56.2,Pampanga
+pan,Normalized,500,0,0.0,Panjabi
+pap,Normalized,500,1,0.2,Papiamento
+pcd,Normalized,500,23,4.6,Picard
+pdc,Normalized,500,3,0.6,Pennsylvania German
+pfl,Normalized,500,1,0.2,Palatine German
+pnb,Normalized,500,14,2.8000000000000003,Western Panjabi
+pol,Normalized,500,0,0.0,Polish
+por,Normalized,500,0,0.0,Portuguese
+pus,Normalized,500,4,0.8,Pushto
+que,Normalized,500,1,0.2,Quechua
+roa-tara,Normalized,500,0,0.0,Tarantino dialect
+roh,Normalized,500,0,0.0,Romansh
+ron,Normalized,500,0,0.0,Romanian
+rue,Normalized,500,2,0.4,Rusyn
+rup,Normalized,500,0,0.0,Aromanian
+rus,Normalized,500,2,0.4,Russian
+sah,Normalized,500,3,0.6,Yakut
+san,Normalized,500,0,0.0,Sanskrit
+scn,Normalized,500,0,0.0,Sicilian
+sco,Normalized,500,0,0.0,Scots
+sgs,Normalized,500,0,0.0,Samogitian
+sin,Normalized,500,0,0.0,Sinhala
+slk,Normalized,500,4,0.8,Slovak
+slv,Normalized,500,7,1.4000000000000001,Slovene
+sme,Normalized,500,31,6.2,Northern Sami
+sna,Normalized,500,0,0.0,Shona
+snd,Normalized,500,1,0.2,Sindhi
+som,Normalized,500,14,2.8000000000000003,Somali
+spa,Normalized,500,3,0.6,Spanish
+sqi,Normalized,500,0,0.0,Albanian
+srd,Normalized,500,0,0.0,Sardinian
+srn,Normalized,500,153,30.599999999999998,Sranan
+srp,Normalized,500,0,0.0,Serbian
+stq,Normalized,500,0,0.0,Saterfriesisch
+sun,Normalized,500,109,21.8,Sundanese
+swa,Normalized,500,0,0.0,Swahili (macrolanguage)
+swe,Normalized,500,0,0.0,Swedish
+szl,Normalized,500,12,2.4,Silesian
+tam,Normalized,500,10,2.0,Tamil
+tat,Normalized,500,78,15.6,Tatar
+tcy,Normalized,500,0,0.0,Tulu
+tel,Normalized,500,63,12.6,Telugu
+tet,Normalized,500,0,0.0,Tetum
+tgk,Normalized,500,0,0.0,Tajik
+tgl,Normalized,500,12,2.4,Tagalog
+tha,Normalized,500,0,0.0,Thai
+ton,Normalized,500,0,0.0,Tongan
+tsn,Normalized,500,0,0.0,Tswana
+tuk,Normalized,500,0,0.0,Turkmen
+tur,Normalized,500,0,0.0,Turkish
+tyv,Normalized,500,5,1.0,Tuvan
+udm,Normalized,500,0,0.0,Udmurt
+uig,Normalized,500,2,0.4,Uighur
+ukr,Normalized,500,2,0.4,Ukrainian
+urd,Normalized,500,0,0.0,Urdu
+uzb,Normalized,500,0,0.0,Uzbek
+vec,Normalized,500,0,0.0,Venetian
+vep,Normalized,500,0,0.0,Veps
+vie,Normalized,500,0,0.0,Vietnamese
+vls,Normalized,500,0,0.0,Vlaams
+vol,Normalized,500,0,0.0,Volapük
+vro,Normalized,500,0,0.0,Võro
+war,Normalized,500,0,0.0,Waray
+wln,Normalized,500,0,0.0,Walloon
+wol,Normalized,500,2,0.4,Wolof
+wuu,Normalized,500,0,0.0,Wu Chinese
+xho,Normalized,500,0,0.0,Xhosa
+xmf,Normalized,500,0,0.0,Mingrelian
+yid,Normalized,500,7,1.4000000000000001,Yiddish
+yor,Normalized,500,0,0.0,Yoruba
+zea,Normalized,500,0,0.0,Zeeuws
+zh-yue,Normalized,500,2,0.4,Cantonese
+zho,Normalized,500,0,0.0,Standard Chinese

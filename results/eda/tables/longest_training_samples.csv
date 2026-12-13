@@ -1,0 +1,11 @@
+sample_id,label,character_count,word_count,language
+train:112471,bod,40578,656,Tibetan
+train:116310,uig,36022,4507,Uighur
+train:029378,bod,35980,594,Tibetan
+train:088876,bod,34656,447,Tibetan
+train:075918,bod,31160,529,Tibetan
+train:011554,bod,29512,586,Tibetan
+train:032459,uig,29411,3763,Uighur
+train:042018,bod,28755,485,Tibetan
+train:067353,bod,22302,393,Tibetan
+train:036373,bod,22016,939,Tibetan

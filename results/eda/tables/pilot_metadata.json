@@ -1,0 +1,33 @@
+{
+    "number_of_languages": 20,
+    "language_labels": [
+        "bul",
+        "cat",
+        "ces",
+        "dan",
+        "deu",
+        "ell",
+        "eng",
+        "fin",
+        "fra",
+        "hun",
+        "ita",
+        "nld",
+        "pol",
+        "por",
+        "ron",
+        "rus",
+        "spa",
+        "swe",
+        "tur",
+        "ukr"
+    ],
+    "parent_split_seed": 42,
+    "parent_split_fold": 2,
+    "training_samples": 8016,
+    "validation_samples": 1984,
+    "official_test_samples": 10000,
+    "non_overlap_test_samples": 9989,
+    "shared_training_validation_groups": 0,
+    "additional_random_split": false
+}

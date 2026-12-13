@@ -65,13 +65,22 @@ The architecture is intended to include:
 - Masked pooling;
 - Multiclass classification.
 
+The exploratory data analysis supports NFC normalization,
+whitespace standardization and preservation of letter case,
+diacritics, combining marks, punctuation and digits.
+The reference tokenizer will use PAD and UNK tokens and
+retain all characters observed in the effective training
+subset (minimum frequency 1).
+
+A maximum sequence length of 512 Unicode code points is
+the primary candidate, with 256 as an efficiency alternative.
 The final architecture and hyperparameters will be
 established through preliminary experiments and
 validation results.
 
 ## 4. Dataset
 
-The proposed experimental dataset is WiLI-2018
+The experimental dataset is WiLI-2018
 (Wikipedia Language Identification), introduced
 by Martin Thoma in 2018.
 
@@ -86,9 +95,66 @@ Associated research paper:
 
 https://arxiv.org/abs/1801.07779
 
-The dataset preparation, preprocessing decisions,
-data partitions and experimental subsets will be
-documented during the dataset analysis stage.
+### Dataset Analysis Findings
+
+The dataset was acquired from the official source and its
+archive integrity was verified against the published MD5
+checksum. Exploratory analysis was completed in Google Colab.
+
+| Indicator | Observed value |
+|---|---:|
+| Samples per official partition | 117,500 |
+| Samples per language in each official partition | 500 |
+| Character occurrences in official training | 43,352,210 |
+| Distinct Unicode code points in official training | 10,806 |
+| Dominant Unicode scripts across language classes | 27 |
+| Complete-text coverage at 256 characters | 46.42% |
+| Complete-text coverage at 512 characters | 82.20% |
+| Shared normalized text representations across official partitions | 639 |
+| Official test samples with normalized training overlap | 3,147 (2.6783%) |
+
+Although the original class distribution is perfectly balanced,
+duplicate content and unequal textual diversity introduce
+important limitations. The analysis also shows that global
+character frequency filtering can disproportionately affect
+languages with large character inventories.
+
+![Character coverage trade-off](results/eda/figures/07_vocabulary_coverage_tradeoff.png)
+
+*Figure 1. Global and language-specific character exclusion
+rates for candidate vocabulary frequency thresholds.*
+
+### Experimental Partitions
+
+The original official training partition was divided using
+`StratifiedGroupKFold` with normalized text fingerprints as
+group identifiers. The selected configuration uses seed 42
+and fold 2 (one-based), selected from 15 candidates using
+class balance criteria only. No official test information or
+model performance was used for this selection.
+
+| Partition | Full benchmark (235 languages) | Pilot (20 languages) |
+|---|---:|---:|
+| Effective training | 94,224 | 8,016 |
+| Validation | 23,276 | 1,984 |
+| Official test | 117,500 | 10,000 |
+| Non-overlap official test | 114,353 | 9,989 |
+
+No normalized textual groups are shared between the effective
+training and validation subsets. The 20-language pilot is
+obtained by filtering the established full partitions and is
+intended for initial development and technical validation.
+
+The complete official test set is preserved for the primary
+evaluation. The non-overlap test subset excludes texts whose
+normalized fingerprints occur in the official training set.
+It is a complementary evaluation subset, not a separate
+independent partition or a guarantee against all forms of
+information leakage.
+
+Further details: [Dataset Analysis](docs/dataset_analysis.md),
+[EDA Notebook](notebooks/01_dataset_analysis.ipynb) and
+[Experimental Partition Summary](results/eda/tables/experimental_partition_summary.csv).
 
 ## 5. Experimental Directions
 
@@ -101,6 +167,14 @@ The planned experimental study includes:
 | Text length analysis | Measure robustness to limited context |
 | Model quantization | Evaluate compression and inference efficiency |
 | Browser inference | Validate client-side model execution |
+
+The text length experiment will include the requested
+comparison of five and fifty words using matched eligible
+texts and a documented segmentation method. A complementary
+fixed-character-length protocol addresses limitations of
+whitespace-based word counting across writing systems.
+Both models will receive identical fragments for controlled
+comparisons.
 
 Additional experiments may investigate architectural
 complexity and robustness to linguistic perturbations.
@@ -164,6 +238,14 @@ using the following configuration:
 - Total RAM: 12.67 GiB
 - CUDA version reported by PyTorch: 13.0
 
+### Exploratory Data Analysis
+
+The reference EDA execution on 12 December 2026 used
+Google Colab with a CPU runtime, Python 3.13.18,
+Unicode 15.1.0, NumPy 2.4.6, Pandas 2.2.3 and
+Scikit-learn 1.6.1. The complete package information
+is recorded in the [EDA export inventory](results/eda/export_manifest.json).
+
 Cloud resources may vary between sessions.
 The actual configuration used for each experiment
 will be recorded separately.
@@ -187,6 +269,7 @@ recorded in `requirements-local-lock.txt`.
 ### Supporting Documentation
 
 - [Research Plan](docs/research_plan.md)
+- [Dataset Analysis](docs/dataset_analysis.md)
 - [Computational Environment and Setup Instructions](docs/computational_environment.md)
 - [Local Environment Validation Results](results/environment/local_initial.json)
 
@@ -218,6 +301,74 @@ the basic neural network training pipeline.
 It does not represent an evaluation of the
 proposed language identification model.
 
+### Dataset Analysis and Reproduction
+
+[01 — Dataset Acquisition and Exploratory Data Analysis](notebooks/01_dataset_analysis.ipynb)
+
+The notebook contains the acquisition, integrity verification,
+statistical analysis, group-aware partitioning and result
+export procedures, together with the recorded execution outputs.
+
+To reproduce the analysis, open the notebook in Google Colab,
+select a CPU runtime, review the reference environment in
+[Computational Environment](docs/computational_environment.md)
+and run the cells in order. The notebook downloads the original
+dataset and verifies its checksum. No GPU is required for EDA.
+
+The reference execution produced 63 exported artifacts:
+36 statistical and methodological files, 22 figure files,
+four partition manifests and one integrity inventory.
+The inventory records the sizes and SHA-256 checksums of the
+other 62 artifacts.
+
+- [Statistical tables and metadata](results/eda/tables/)
+- [Scientific figures (PNG and PDF)](results/eda/figures/)
+- [Export integrity inventory](results/eda/export_manifest.json)
+- [Full training-validation manifest](data/splits/train_validation_manifest.csv)
+- [Official test overlap manifest](data/splits/test_overlap_manifest.csv)
+- [Pilot training-validation manifest](data/splits/pilot_train_validation_manifest.csv)
+- [Pilot test manifest](data/splits/pilot_test_manifest.csv)
+
+For subsequent experiments, the preserved manifests define
+the reference sample assignments. They must be reused instead
+of generating new random splits. The raw dataset is not
+versioned and is obtained from its official source.
+When reading language identifiers with Pandas, use
+`dtype=str` and `keep_default_na=False` to preserve the valid
+language label `nan`. Convert boolean fields separately.
+
+The notebook and exported results have undergone static
+integrity and consistency checks. Full re-execution in a fresh
+Colab runtime remains to be verified before final submission.
+Differences in software versions may affect regenerated
+partitions and outputs; the preserved manifests remain the
+reference for model comparisons.
+
+### Current Repository Structure
+
+```text
+.
+├── data/
+│   └── splits/                  # Fixed experimental manifests
+├── docs/                       # Research, environment and dataset documentation
+├── notebooks/
+│   ├── 00_environment_setup.ipynb
+│   └── 01_dataset_analysis.ipynb
+├── results/
+│   ├── environment/             # Initial environment validation
+│   └── eda/
+│       ├── figures/             # Scientific figures (PNG and PDF)
+│       ├── tables/              # Statistical tables and metadata
+│       └── export_manifest.json
+├── scripts/
+│   └── check_environment.py
+├── .gitignore
+├── pyproject.toml
+├── README.md
+├── requirements.txt
+└── requirements-local-lock.txt
+```
+
 ## 9. Development Roadmap
 
 - [x] Requirements analysis
@@ -232,7 +383,12 @@ proposed language identification model.
 - [x] Computational environment documentation
 - [x] Dependency configuration
 - [x] Reusable environment diagnostic implementation
-- [ ] Dataset acquisition and analysis
+- [x] Dataset acquisition and integrity verification
+- [x] Exploratory data analysis and visualization
+- [x] Duplicate and textual overlap assessment
+- [x] Group-aware experimental partitioning
+- [x] Pilot dataset definition
+- [x] EDA documentation and reference artifact preservation
 - [ ] Text preprocessing and tokenization
 - [ ] Transformer implementation
 - [ ] Model training and evaluation
@@ -271,12 +427,16 @@ proposed language identification model.
 
 ## Project Status
 
-Under development — research methodology specification
-and initial computational environment validation completed.
+Under development — research methodology specification,
+initial computational environment validation and exploratory
+data analysis completed. The experimental partitions and
+pilot dataset have been established, and the reference EDA
+artifacts have been preserved.
 
-The next development stage focuses on dataset acquisition,
-exploratory data analysis and preparation of the experimental
-data partitions.
+The next development stage focuses on reusable dataset
+loading, text preprocessing, character-level tokenization
+and automated tests. No language identification model has
+been trained or evaluated yet.
 
 The implementation and experimental results will be
 documented progressively throughout the development process.

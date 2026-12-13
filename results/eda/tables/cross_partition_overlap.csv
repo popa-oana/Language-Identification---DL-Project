@@ -1,0 +1,3 @@
+detection_method,shared_text_representations,overlapping_training_samples,overlapping_test_samples,training_overlap_percent,test_overlap_percent
+Exact,639,3117,3147,2.6527659574468085,2.6782978723404254
+Normalized,639,3117,3147,2.6527659574468085,2.6782978723404254

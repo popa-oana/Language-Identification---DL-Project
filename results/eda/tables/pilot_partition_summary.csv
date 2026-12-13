@@ -1,0 +1,5 @@
+partition,samples,languages,minimum_class_samples,maximum_class_samples
+Pilot training,8016,20,380,413
+Pilot validation,1984,20,87,120
+Pilot official test,10000,20,500,500
+Pilot non-overlap test,9989,20,496,500

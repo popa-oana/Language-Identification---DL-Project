@@ -5,7 +5,7 @@
 - **Master's programme:** Software Engineering
 - **Course:** Deep Learning, 2026–2027
 - **Assigned topic:** 5.6 — Language Identification
-- **Status:** Initial research protocol (proposed; no language identification results yet)
+- **Status:** Research protocol revised after EDA (13 December 2026; no language identification results yet)
 
 ## 1. Research scope and motivation
 
@@ -31,29 +31,40 @@ The hypotheses are provisional and will be evaluated against measured results. A
 
 ### 3.1 Dataset
 
-WiLI-2018 is a balanced benchmark of 235,000 Wikipedia paragraphs covering 235 language labels, with an official train–test split [1, 2]. The original archive will be obtained from Zenodo, and its version, download URL, checksum and applicable license will be recorded. Dataset properties will be verified from the downloaded files rather than assumed from the description.
+WiLI-2018 is a benchmark of 235,000 Wikipedia paragraphs covering 235 language labels, with an official train–test split [1, 2]. The original version 1.0.0 archive was acquired from Zenodo and verified against MD5 `3dc5bd41587811ad6b0d04ae2f235f84`. Both official partitions contain 117,500 records, exactly 500 per language. The original source files are retained unchanged outside version control; the applicable dataset license must be confirmed before any redistribution beyond the preserved analytical artifacts.
 
-The target scope is the full 235-label benchmark. A pilot subset of approximately 20 languages will first be used for development and resource measurements. The pilot language list will be fixed before model evaluation, and will include related languages and multiple writing systems. If computational limitations require a reduced final scope, the actual language set and justification will be explicitly reported; results will not be presented as full-benchmark results.
+The exploratory data analysis (EDA), executed on 12 December 2026, is documented in [dataset_analysis.md](dataset_analysis.md) and [01_dataset_analysis.ipynb](../notebooks/01_dataset_analysis.ipynb). The analysis identified 10,806 distinct Unicode code points and 27 dominant scripts in the official training corpus. It also revealed uneven textual diversity despite balanced class frequencies, conflicting labels and cross-partition textual overlap. These observations motivate the revised experimental protocol below.
+
+The target scope remains the full 235-label benchmark. A fixed 20-language pilot is used first for technical validation and resource measurements. It contains Romanian (`ron`), Italian (`ita`), French (`fra`), Spanish (`spa`), Portuguese (`por`), Catalan (`cat`), English (`eng`), German (`deu`), Dutch (`nld`), Swedish (`swe`), Danish (`dan`), Polish (`pol`), Czech (`ces`), Russian (`rus`), Ukrainian (`ukr`), Bulgarian (`bul`), Greek (`ell`), Turkish (`tur`), Hungarian (`hun`) and Finnish (`fin`). These classes span six linguistic groups and three observed dominant scripts (Latin, Cyrillic and Greek). The predominantly European selection is not representative of the full benchmark. If computational limitations require a reduced final scope, the actual language set and justification will be explicitly reported; results will not be presented as full-benchmark results.
 
 ### 3.2 Data partitions
 
-The official test partition will remain held out from model development, vocabulary construction, hyperparameter selection and checkpoint selection. A stratified 80/20 split of the official training partition, using a fixed seed (42), is proposed for training and validation. Before any cleaning or exclusions, the expected counts for the full dataset are:
+The original proposal of a conventional stratified 80:20 split was revised after identifying 466 duplicate groups in the official training partition, including 30 groups with conflicting labels. No automatic deduplication, deletion or relabeling is adopted for the reference experiment.
 
-| Partition | Expected samples | Role |
-|---|---:|---|
-| Training | 94,000 | Parameter fitting and vocabulary construction |
-| Validation | 23,500 | Model selection and hyperparameter decisions |
-| Official test | 117,500 | Final evaluation |
+The effective training and validation subsets were established with `StratifiedGroupKFold` (five folds, Scikit-learn 1.6.1), using SHA-256 fingerprints of NFC-normalized, whitespace-standardized texts as group identifiers. Fifteen candidates were generated with seeds 42, 123 and 2026. Candidates were required to contain all 235 labels in both subsets; selection minimized mean absolute deviation from 100 validation records per class, followed by maximum class deviation, total validation size deviation, seed and fold number. The selected candidate is seed 42, fold 2 (one-based), with a mean absolute class count deviation of 7.9489. No test information or model performance was used for this selection.
 
-The data preparation process will verify label counts, text–label alignment, empty records, duplicate texts and conflicting labels. Duplicate handling will be specified before training; normalized duplicate groups must not be shared between fitting and evaluation. If official test overlap is found, the official test set will be preserved and overlapping development records will be excluded or handled under a documented policy. Any cleaned evaluation subset will be separately identified. Split manifests and final counts will be saved.
+| Partition | Full benchmark | 20-language pilot | Role |
+|---|---:|---:|---|
+| Effective training | 94,224 | 8,016 | Parameter fitting and vocabulary construction |
+| Validation | 23,276 | 1,984 | Model and hyperparameter selection |
+| Complete official test | 117,500 | 10,000 | Primary held-out evaluation |
+| Non-overlap official test | 114,353 | 9,989 | Complementary held-out evaluation |
+
+The full development split corresponds to 80.1906% training and 19.8094% validation; the pilot split corresponds to 80.16% and 19.84%. All normalized groups, including conflicting-label groups, remain in a single development subset. No normalized group is shared between training and validation. Full validation support ranges from 21 to 124 samples per class, and pilot validation support from 87 to 120. Group independence takes precedence over exact class balance. The pilot inherits the full split by label filtering without additional random partitioning.
+
+The official test partition is preserved unchanged and is not used for parameter fitting, vocabulary construction, preprocessing optimization, hyperparameter selection or checkpoint selection. Structural auditing identified 639 distinct normalized representations shared between the official partitions, affecting 3,147 official test samples. The complementary non-overlap subset excludes every test record whose normalized fingerprint occurs anywhere in the original official training partition (including the validation subset). It retains all 235 labels, with 51–500 records per class. This is a subset of the primary test set, not an independent benchmark. Its construction does not eliminate semantic, source-level or truncation-induced overlap. Both test scopes will be evaluated only with frozen configurations; the observed overlap is a limitation of the reference benchmark, not evidence of measured memorization. A separately specified deduplication experiment may be considered after the required experiments.
+
+The authoritative assignments are preserved in [train_validation_manifest.csv](../data/splits/train_validation_manifest.csv), [test_overlap_manifest.csv](../data/splits/test_overlap_manifest.csv), [pilot_train_validation_manifest.csv](../data/splits/pilot_train_validation_manifest.csv) and [pilot_test_manifest.csv](../data/splits/pilot_test_manifest.csv). Subsequent runs must load these manifests rather than generate a new split. Stable sample identifiers must be reconstructed from the original record order, and label alignment, normalized training fingerprints and group independence verified. CSV readers must preserve string labels such as `nan` (Min Nan Chinese), e.g. with `dtype=str` and `keep_default_na=False`; Boolean indicators must be parsed explicitly.
 
 ### 3.3 Preprocessing and tokenization
 
-The initial common text normalization will use Unicode NFC, consistent whitespace handling and preservation of case, diacritics and writing-system information. Changes such as lowercasing or diacritic removal will not be applied silently; they may be assessed separately. Empty inputs will be rejected or handled explicitly.
+The reference text normalization will use Unicode NFC followed by whitespace standardization (`" ".join(text.split())`), preserving case, diacritics, combining marks, punctuation, digits and other original character information. No loaded official training text changed under either operation in the EDA. Both operations are retained for consistency with external input. The quality audit identified unusual characters and samples without letters; no automatic removal of these samples or all Unicode formatting characters is planned. Lowercasing, diacritic removal and other alternatives may be assessed separately. Empty normalized inputs will be rejected or handled explicitly.
 
-The Transformer will use Unicode code-point tokens, with a deterministic vocabulary constructed exclusively from the fitting partition. Special tokens will include padding (`PAD`) and unknown characters (`UNK`). The vocabulary, label mapping, maximum input length and truncation rule will be saved with the model. Padding will be excluded from attention and pooling. The same text normalization and character indexing will be reproduced in JavaScript for browser inference.
+The Transformer will use Unicode code-point tokens, with a deterministic vocabulary constructed exclusively from the effective fitting partition for the corresponding experiment. A minimum character frequency of one is the reference candidate: the exploratory inventory of 10,806 characters plus padding (`PAD`) and unknown (`UNK`) tokens would require approximately 5.28 MiB for a 128-dimensional FP32 embedding matrix. A global frequency threshold of 10 yielded a corpus-level unknown occurrence rate of 0.0330%, but 3.1239% for Literary Chinese. This motivates avoiding aggressive global filtering; thresholds of two and five remain optional compression candidates. The actual vocabulary size and unknown rates will be measured after fitting, including on validation data. No vocabulary is constructed from the official test or validation partition.
 
-The initial maximum sequence length candidates are 256 and 512 characters. The final limit will be selected using training/validation data and pilot resource measurements. The truncation rate and its distribution across languages will be reported. FastText receives the same normalized source text; for controlled accuracy comparisons both models will receive the same character-limited text, without additional model-specific content removal. Native unrestricted-input results may be reported separately and clearly labeled.
+The vocabulary, label mapping, maximum input length and truncation rule will be saved with the model. Padding will be excluded from attention and pooling. The same text normalization and character indexing will be reproduced in JavaScript for browser inference.
+
+The primary maximum sequence length candidate is 512 Unicode code points, with 256 as an efficiency alternative. The EDA found that these limits cover 82.20% and 46.42% of the original official training texts in full, respectively. These are exploratory coverage estimates rather than evidence of classification performance. The final limit will be selected using training/validation data and pilot resource measurements. Truncation rates and their distribution across languages will be reported. Potential identical prefixes created by truncation will be audited separately without using test results to tune the model. FastText receives the same normalized source text; for controlled accuracy comparisons both models will receive the same character-limited text, without additional model-specific content removal. Native unrestricted-input results may be reported separately and clearly labeled.
 
 ## 4. Deep learning methodology
 
@@ -105,11 +116,11 @@ The public pretrained FastText language identifier is not the primary baseline b
 
 Primary metrics are accuracy and macro-averaged F1. Macro precision, macro recall, per-language F1, support and confusion matrices will provide additional information. The full confusion matrix may be supplemented with readable plots of frequent confusion pairs and selected language groups. The label set and averaging convention will be fixed for each comparison, with explicit handling of absent classes and zero divisions.
 
-Training and validation curves will be saved. Representative errors will be inspected without using the final test results to retune the reported models. When feasible, paired bootstrap confidence intervals for differences in accuracy or macro-F1 will be computed from the same held-out examples. Any exploratory analysis will be labeled as such.
+The primary final evaluation uses the complete official test set, accompanied by the fixed non-overlap subset. Both scopes will report accuracy, macro-F1 and per-language support; the non-overlap subset is not balanced. A majority-class baseline must use the fitting labels only, with deterministic tie handling. Training and validation curves will be saved. Representative errors will be inspected without using the final test results to retune the reported models. When feasible, paired bootstrap confidence intervals for differences in accuracy or macro-F1 will be computed from the same held-out examples. Any exploratory analysis will be labeled as such.
 
 ### 5.2 Input-length evaluation
 
-Models will remain frozen during this experiment. For the word-based comparison, eligible whitespace-delimited language groups will be selected before final evaluation using linguistic criteria and development-data inspection. A shared cohort of test texts with at least 50 whitespace-delimited words will supply nested prefixes of 1, 3, 5, 10, 20 and 50 words. Both models receive identical prefixes at each point. To avoid silently truncating the 50-word condition, the paired cohort will also satisfy the final character budget, or a separately documented expanded input protocol will be used. The cohort size, per-language coverage and exclusion rates will be reported; results will not be generalized to all 235 labels if coverage is restricted.
+Models will remain frozen during this experiment. EDA showed that 98.05% of the official training records contain at least five whitespace-delimited units, but only 38.94% contain at least fifty; two classes have no records meeting the latter threshold. Whitespace-delimited units are an operational approximation of words, not universal linguistic segmentation. These findings motivate the paired and complementary character-based protocols below. For the word-based comparison, eligible whitespace-delimited language groups will be selected before final evaluation using linguistic criteria and development-data inspection. A shared cohort of test texts with at least 50 whitespace-delimited words will supply nested prefixes of 1, 3, 5, 10, 20 and 50 words. Both models receive identical prefixes at each point. To avoid silently truncating the 50-word condition, the paired cohort will also satisfy the final character budget, or a separately documented expanded input protocol will be used. The cohort size, per-language coverage and exclusion rates will be reported; results will not be generalized to all 235 labels if coverage is restricted.
 
 A complementary character-based experiment will use Unicode code-point prefixes (candidate lengths: 10, 25, 50, 100 and 200 characters, subject to the final input budget) across writing systems. Cohorts will be fixed across lengths, and the complete normalized input within the chosen budget will serve as a reference. This separates word segmentation limitations from the broader effect of reduced context.
 
@@ -133,11 +144,13 @@ Both FP32 and quantized models will be evaluated on the same held-out examples, 
 
 The planned original contribution is the design and implementation of a compact character-level Transformer for this task, an explicitly tested attention mechanism, a controlled comparative protocol, and empirical analysis of model capacity, text length and quantized deployment. Diacritic robustness is an optional additional investigation, to be performed after the assigned extensions are complete. No claim of global methodological novelty is made.
 
-Anticipated limitations include Wikipedia domain bias, possible dataset labeling errors, ambiguous short inputs, related language varieties, unknown characters, a fixed label set, character-sequence truncation, limited training resources and variability across Colab sessions. The results will not be interpreted as evidence of generalization to arbitrary real-world texts without an independent evaluation.
+Observed dataset limitations include incomplete writing system metadata, uneven textual diversity, conflicting labels, cross-partition overlap, imperfect whitespace-based word counting and the absence of a directly aligned sample-level source URL mapping. Further anticipated limitations include Wikipedia domain bias, ambiguous short inputs, related language varieties, unknown characters, a fixed label set, character-sequence truncation, limited training resources and variability across Colab sessions. The EDA-driven group-aware partition and complementary evaluation are methodological contributions to the experimental design, not claims of a new benchmark or complete leakage removal. The results will not be interpreted as evidence of generalization to arbitrary real-world texts without an independent evaluation.
 
 ## 8. Computational environment and reproducibility
 
 The local development environment has been validated: Windows 10 x64, AMD Ryzen 7 5700U, 8 GB installed RAM, integrated AMD Radeon graphics, Python 3.12.10 and PyTorch 2.9.1+cpu. The initial Colab validation used Linux x86_64, Python 3.13.18, PyTorch 2.14.1+cu130, an NVIDIA Tesla T4 with 14.56 GiB reported GPU memory and 12.67 GiB RAM. These are observed initial environments, not guaranteed final runtime requirements.
+
+The reference EDA run used a Colab CPU runtime with Python 3.13.18, Unicode 15.1.0 and Scikit-learn 1.6.1. The [EDA export inventory](../results/eda/export_manifest.json) records the exact package versions, source checksum, and sizes and SHA-256 fingerprints of 62 artifacts (63 files including the inventory). The saved outputs and integrated artifacts have been audited; a fresh-runtime end-to-end rerun remains pending before final submission. The preserved manifests are authoritative even if a different library version generates a different candidate split.
 
 PyCharm is the principal development environment and Colab is the intended GPU training environment. The initial local dependency inventory is recorded in `requirements-local-lock.txt`. Separate installation instructions will account for CPU/GPU and Windows/Linux differences. Final experiment dependency versions will be fixed after compatibility testing; Colab packages will not be changed indiscriminately.
 
@@ -147,9 +160,9 @@ Automated tests will cover preprocessing, vocabulary consistency, label mapping,
 
 ## 9. Development milestones and completion criteria
 
-1. Initial environment validation, research plan, dependency configuration and Git setup.
-2. Dataset acquisition, integrity checks, exploratory analysis and reproducible split preparation.
-3. Character tokenizer and Transformer implementation, with unit tests and pilot training.
+1. Initial environment validation, research plan, dependency configuration and Git setup — completed and published.
+2. Dataset acquisition, integrity checks, exploratory analysis and fixed split preparation — executed and artifacts validated; documentation and publication in progress.
+3. Character tokenizer and Transformer implementation, with unit tests and pilot training — next development milestone.
 4. Full-scope training where feasible, validation-based selection and held-out evaluation.
 5. FastText baseline and controlled efficiency comparison.
 6. Text-length sensitivity experiments.

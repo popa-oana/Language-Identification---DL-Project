@@ -1,0 +1,5 @@
+partition,detection_method,total_samples,unique_representations,duplicate_groups,samples_in_duplicate_groups,redundant_occurrences,duplicate_sample_percent,redundant_occurrence_percent,conflicting_label_groups,samples_in_conflicting_groups,largest_duplicate_group
+Official training,Exact,117500,114819,466,3147,2681,2.6782978723404254,2.2817021276595746,30,181,308
+Official test,Exact,117500,114780,491,3211,2720,2.7327659574468086,2.3148936170212764,45,216,330
+Official training,Normalized,117500,114819,466,3147,2681,2.6782978723404254,2.2817021276595746,30,181,308
+Official test,Normalized,117500,114780,491,3211,2720,2.7327659574468086,2.3148936170212764,45,216,330

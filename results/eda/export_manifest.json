@@ -1,0 +1,341 @@
+{
+    "project": "Language Identification",
+    "stage": "Dataset Acquisition and EDA",
+    "dataset": "WiLI-2018",
+    "dataset_version": "1.0.0",
+    "dataset_source": "https://zenodo.org/records/841984/files/wili-2018.zip?download=1",
+    "dataset_md5": "3dc5bd41587811ad6b0d04ae2f235f84",
+    "export_timestamp_utc": "2026-12-12T20:08:05.870827+00:00",
+    "python_version": "3.13.18",
+    "unicode_version": "15.1.0",
+    "unicode_script_sha256": "0eacb65169ae6eb1d399cd70826b3da15fff19f6f586eecf819b70c83b1d9b32",
+    "package_versions": {
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0",
+        "seaborn": "0.13.2",
+        "scikit-learn": "1.6.1",
+        "tqdm": "4.67.3"
+    },
+    "selected_split_seed": 42,
+    "selected_split_fold": 2,
+    "statistical_files": 36,
+    "scientific_figures": 11,
+    "figure_files": 22,
+    "partition_manifests": 4,
+    "artifact_count": 62,
+    "raw_dataset_included": false,
+    "notebook_included": false,
+    "artifacts": [
+        {
+            "path": "data/splits/pilot_test_manifest.csv",
+            "size_bytes": 220032,
+            "sha256": "071acccd8c4afb34e377000645fdc8a011a802f21ccb9349d1df12531981f5a9"
+        },
+        {
+            "path": "data/splits/pilot_train_validation_manifest.csv",
+            "size_bytes": 889962,
+            "sha256": "f3c84bc15ff7286d98481798d6f84cd54c8b6231b7d52958f2ec8ef540f4e379"
+        },
+        {
+            "path": "data/splits/test_overlap_manifest.csv",
+            "size_bytes": 2111890,
+            "sha256": "924844dace2cc4757377ef698b6c5ae496ce86654d1dc0b97ba158b922c3cd64"
+        },
+        {
+            "path": "data/splits/train_validation_manifest.csv",
+            "size_bytes": 10466922,
+            "sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832"
+        },
+        {
+            "path": "results/eda/figures/01_training_class_distribution.pdf",
+            "size_bytes": 28149,
+            "sha256": "6d35a395056c5748a92fb34c64e871cf9c8145bad9ce7c16e8c16574fce10541"
+        },
+        {
+            "path": "results/eda/figures/01_training_class_distribution.png",
+            "size_bytes": 131203,
+            "sha256": "03d898cf46136a2824decaee30df028f994554b5027ec0a39422ff9c445ce089"
+        },
+        {
+            "path": "results/eda/figures/02_character_length_distribution.pdf",
+            "size_bytes": 37683,
+            "sha256": "5029964773562d592e8f88cbf1642ff25c131dac7bb25004c65e3a7811b60076"
+        },
+        {
+            "path": "results/eda/figures/02_character_length_distribution.png",
+            "size_bytes": 157008,
+            "sha256": "18e197899a712c0d60b04193fa09375379efd3d2aee9bf4b4c2cc8bf70bf3f8e"
+        },
+        {
+            "path": "results/eda/figures/03_word_length_distribution.pdf",
+            "size_bytes": 28796,
+            "sha256": "bb87fd11cd16442f7ff1c4b3802d8d5f1c7c2cd35b404ac824e9eae33c322e42"
+        },
+        {
+            "path": "results/eda/figures/03_word_length_distribution.png",
+            "size_bytes": 143325,
+            "sha256": "d57303f83f6a4ab7acd35309614e5eeb8b40834fbfc39d0f1a9724fcff85aebf"
+        },
+        {
+            "path": "results/eda/figures/04_language_median_character_lengths.pdf",
+            "size_bytes": 27846,
+            "sha256": "67b9790d5325722686d7a6b1287e2321d459f65674f142a8f8c76684b1db49f8"
+        },
+        {
+            "path": "results/eda/figures/04_language_median_character_lengths.png",
+            "size_bytes": 239941,
+            "sha256": "24bb6912c7c741a8ac7b09e334400bc90da0c57af0ab1aab2fe95b1a94b0a95f"
+        },
+        {
+            "path": "results/eda/figures/05_dominant_unicode_scripts.pdf",
+            "size_bytes": 29274,
+            "sha256": "ddc14c3ba07df3e8e79a8638b7695673c5f9aa841656750629f326ef84a558bf"
+        },
+        {
+            "path": "results/eda/figures/05_dominant_unicode_scripts.png",
+            "size_bytes": 230413,
+            "sha256": "86900a69cb62c0d239657e1176074a1858c96412e23ff5d636ba2aeceb42d37d"
+        },
+        {
+            "path": "results/eda/figures/06_candidate_vocabulary_sizes.pdf",
+            "size_bytes": 26022,
+            "sha256": "913efa9fbb72fb0e98d094a33841953ba7fec45cdccedb110487e6b4393430b1"
+        },
+        {
+            "path": "results/eda/figures/06_candidate_vocabulary_sizes.png",
+            "size_bytes": 150194,
+            "sha256": "1a698ab568060e4a2a09e3099dc6f8186e03bfd946a56936d8d6ed068fcae7f9"
+        },
+        {
+            "path": "results/eda/figures/07_vocabulary_coverage_tradeoff.pdf",
+            "size_bytes": 25091,
+            "sha256": "7b77db79b95dac9320609e8f6ef9df04fbd1a54b56a55d550b6cdcbe0a406581"
+        },
+        {
+            "path": "results/eda/figures/07_vocabulary_coverage_tradeoff.png",
+            "size_bytes": 204677,
+            "sha256": "565806c41da988f4a9f4459dc9378dbed6ee3b058a7e6b0e17d9b942c49df664"
+        },
+        {
+            "path": "results/eda/figures/08_training_duplicates_by_language.pdf",
+            "size_bytes": 28233,
+            "sha256": "44af3cac6c6cff9525af4499389f51628ea2f644ffe3e8c59114f94a4584a86d"
+        },
+        {
+            "path": "results/eda/figures/08_training_duplicates_by_language.png",
+            "size_bytes": 243479,
+            "sha256": "c8b9ea123e1ce4e11892cb51ad512dbe2bf30be8ed461b2722720a0f139a4ec0"
+        },
+        {
+            "path": "results/eda/figures/09_cross_partition_overlap.pdf",
+            "size_bytes": 24583,
+            "sha256": "56172db9910a4c69b5fe52c2ff41d0dc85365edd551b9b94216b64b958c478d5"
+        },
+        {
+            "path": "results/eda/figures/09_cross_partition_overlap.png",
+            "size_bytes": 110757,
+            "sha256": "93bffa364f1927e40a77e5b4430044c4ccaf6eae017235607d6b6bc7f9c54fa1"
+        },
+        {
+            "path": "results/eda/figures/10_validation_class_distribution.pdf",
+            "size_bytes": 29492,
+            "sha256": "ea8c69486efebea570990eca91de5b7a26f015838f82188a45565ff17bb13cb1"
+        },
+        {
+            "path": "results/eda/figures/10_validation_class_distribution.png",
+            "size_bytes": 151945,
+            "sha256": "9fe3c725d5c277865793ea64f0e9881cfe0120e0fefaa19c1fa8615055626b33"
+        },
+        {
+            "path": "results/eda/figures/11_pilot_partition_distribution.pdf",
+            "size_bytes": 29407,
+            "sha256": "7b991e4e0391537417bb9a7572baa967ecdb8d24346c5067337225c9f3635e9a"
+        },
+        {
+            "path": "results/eda/figures/11_pilot_partition_distribution.png",
+            "size_bytes": 286348,
+            "sha256": "eec00b8a42008037e1296e4da8e1c92baadc488e542fef4175ccc15af6c84225"
+        },
+        {
+            "path": "results/eda/tables/candidate_vocabulary_analysis.csv",
+            "size_bytes": 1570,
+            "sha256": "b817fbffe0fe972ea6f78b730ba3f92d24b18c19d8433a7bbbd8942b5abc0c2e"
+        },
+        {
+            "path": "results/eda/tables/character_inventory.csv",
+            "size_bytes": 776587,
+            "sha256": "2859848a638d6197f12d53bc0f8b9bc37dffc87bcb59f08bb112ce1577a885c0"
+        },
+        {
+            "path": "results/eda/tables/character_sequence_coverage.csv",
+            "size_bytes": 239,
+            "sha256": "7fafebf3e0cb19b9e26475fe11ffc0ff3e5a938d6143e1b63441c51ad71185f1"
+        },
+        {
+            "path": "results/eda/tables/class_balance_summary.csv",
+            "size_bytes": 230,
+            "sha256": "0b742ed2b0fc3499aac183ec1de65ec22447cffaa37396df0a4caa5d471820d0"
+        },
+        {
+            "path": "results/eda/tables/class_distribution.csv",
+            "size_bytes": 6303,
+            "sha256": "bcc3d62dbb31e16e64fd73db87cd08e2d780c7045ce2b62a57aa39c2a49f8d6c"
+        },
+        {
+            "path": "results/eda/tables/cross_partition_overlap.csv",
+            "size_bytes": 266,
+            "sha256": "9a0e86c81cbcb671703927ba83384634f7dc612dfe398558328982dcd58815da"
+        },
+        {
+            "path": "results/eda/tables/dominant_script_distribution.csv",
+            "size_bytes": 282,
+            "sha256": "461a4e9f477282c5a2a9745b302edfa5a1afb14ca4011890864b21e6d531d469"
+        },
+        {
+            "path": "results/eda/tables/duplicate_summary.csv",
+            "size_bytes": 670,
+            "sha256": "ce66b9bc8f2a5431b096dcdc51d7872c195f67f0b339cd03833fe7c03ada8a6b"
+        },
+        {
+            "path": "results/eda/tables/experimental_class_distribution.csv",
+            "size_bytes": 11401,
+            "sha256": "d86e3118bc71e351575179e865269ccc93d3b9396782cc927b5961c238a6cd1f"
+        },
+        {
+            "path": "results/eda/tables/experimental_partition_summary.csv",
+            "size_bytes": 223,
+            "sha256": "6bbfd767b02fa90d369ce7abea77c329fe5b72375d442356d5b33bcd7bd803ce"
+        },
+        {
+            "path": "results/eda/tables/language_character_inventory.csv",
+            "size_bytes": 16321,
+            "sha256": "9ceb1a1a87cd2e2adfeda1286e17f0cbdddd3a2c09b02ce0d924b859df7caf36"
+        },
+        {
+            "path": "results/eda/tables/language_family_distribution.csv",
+            "size_bytes": 353,
+            "sha256": "5b8921932e89f7800aa66ce150ded3b03eb69b136d911454cf60000e0235585d"
+        },
+        {
+            "path": "results/eda/tables/language_script_distribution.csv",
+            "size_bytes": 59749,
+            "sha256": "f2acc221069a38e49bbfcb5e3a778fb4e5bf866e444ca4759e2ad575a345d8a3"
+        },
+        {
+            "path": "results/eda/tables/language_textual_diversity.csv",
+            "size_bytes": 8007,
+            "sha256": "5602bc3a75cba5aac813e7c9073679f3d6e067b9691bf0f1b19722de98f99390"
+        },
+        {
+            "path": "results/eda/tables/longest_training_samples.csv",
+            "size_bytes": 402,
+            "sha256": "dbce1ed501a5222700b9c408751112abc087f950eda19f64c2518d5d4613face"
+        },
+        {
+            "path": "results/eda/tables/metadata_completeness.csv",
+            "size_bytes": 256,
+            "sha256": "56541d3eac7c9a295a792e75dfcfbae641afef631701e4f3ed36c01e6c833a4f"
+        },
+        {
+            "path": "results/eda/tables/partition_summary.csv",
+            "size_bytes": 205,
+            "sha256": "29f7530cafdb48faa911c040b0105e54ef79d49544f080e8712a489f07023022"
+        },
+        {
+            "path": "results/eda/tables/pilot_class_distribution.csv",
+            "size_bytes": 1061,
+            "sha256": "20cf62a6b68e07cfa79274305be5950c88196124fd6f8060a957cc31bc394dad"
+        },
+        {
+            "path": "results/eda/tables/pilot_language_metadata.csv",
+            "size_bytes": 430,
+            "sha256": "cb633f23457e967da956f32cd2151ae21392bbdd766380953d3318049b38e98f"
+        },
+        {
+            "path": "results/eda/tables/pilot_metadata.json",
+            "size_bytes": 639,
+            "sha256": "d83130116031278e8d354e946742adce43e85636ba90395625f870ee3b118235"
+        },
+        {
+            "path": "results/eda/tables/pilot_partition_summary.csv",
+            "size_bytes": 211,
+            "sha256": "3228f58d66f3abeda3bcbf8a7bd159e8b53c33a64a989dcfe713eaa718629655"
+        },
+        {
+            "path": "results/eda/tables/pilot_script_distribution.csv",
+            "size_bytes": 50,
+            "sha256": "a0f738b0e4ccffeb93e83f9be44c61b33dae35e72a2d8d33bde19b24b6491f28"
+        },
+        {
+            "path": "results/eda/tables/pilot_script_metadata.csv",
+            "size_bytes": 1051,
+            "sha256": "0b28151cbcd05899a6509f12c56c5297575a7d0bc83e63d802f9490ee3ce6ddc"
+        },
+        {
+            "path": "results/eda/tables/split_candidate_summary.csv",
+            "size_bytes": 1209,
+            "sha256": "1512cbd2b3e6adfdef908968cd0b767fb032552cd5711ec92acbacd311fd1f75"
+        },
+        {
+            "path": "results/eda/tables/split_metadata.json",
+            "size_bytes": 524,
+            "sha256": "a8f403f4074c1f451ca5a0104603de0da7bf91309d47b890500c498c59471936"
+        },
+        {
+            "path": "results/eda/tables/text_length_by_language.csv",
+            "size_bytes": 21470,
+            "sha256": "24dc168915350400a96e93bd9510198d2b8f902a3fec394e700bafd075bfa7fd"
+        },
+        {
+            "path": "results/eda/tables/text_length_summary.csv",
+            "size_bytes": 269,
+            "sha256": "a1d639877f6273ab5be87ce6fbb6d1b9fdf5b8951e6a5d09412055a2eea408e8"
+        },
+        {
+            "path": "results/eda/tables/text_quality_by_language.csv",
+            "size_bytes": 18193,
+            "sha256": "c019f2dd3cae405751451ebe4c44f9dae3977432a8660489bcdd9dc434725429"
+        },
+        {
+            "path": "results/eda/tables/text_quality_summary.csv",
+            "size_bytes": 473,
+            "sha256": "a2ae029e11cf71e859cf3c7f38aaf11f01763b4bfb065f9fbda8826cf02e6fc7"
+        },
+        {
+            "path": "results/eda/tables/training_duplicates_by_language.csv",
+            "size_bytes": 15794,
+            "sha256": "3a80193d8ba2dc917424baf37ce628a568fd51b7165b15693d68a2f056f6c1d7"
+        },
+        {
+            "path": "results/eda/tables/unicode_category_distribution.csv",
+            "size_bytes": 870,
+            "sha256": "c2831646df5dfd33d9c0bb3b20465da083d0499f49dc3722b666dca6da6e6f72"
+        },
+        {
+            "path": "results/eda/tables/unicode_source_metadata.json",
+            "size_bytes": 202,
+            "sha256": "e5338e236f17c78a5d6bec15d8b0fb7cd4174c52ac53103aebf8ee426ab07541"
+        },
+        {
+            "path": "results/eda/tables/unusual_unicode_characters.csv",
+            "size_bytes": 2646,
+            "sha256": "8318dfd8e112d02caa5fa89846e65fcdc510575e58e2be21bac4a8f7292f22d3"
+        },
+        {
+            "path": "results/eda/tables/vocabulary_coverage_by_language.csv",
+            "size_bytes": 78145,
+            "sha256": "bf721bf912c47187ab0e5fae08b10a11be019625b7bb2cc68a2a6aadffee2349"
+        },
+        {
+            "path": "results/eda/tables/word_length_coverage.csv",
+            "size_bytes": 240,
+            "sha256": "cdf6ec1f770fc9f395935c64c54dc60f5a33a3e8bcc7d4cbba25036ef1648132"
+        },
+        {
+            "path": "results/eda/tables/writing_system_distribution.csv",
+            "size_bytes": 215,
+            "sha256": "f6a8b346abb8abb61e292a3b96ba8da26d368169bb3ddb4821eb08318cc9a19d"
+        }
+    ]
+}

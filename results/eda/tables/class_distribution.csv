@@ -1,0 +1,236 @@
+label,language,training_samples,test_samples,total_samples
+ace,Achinese,500,500,1000
+afr,Afrikaans,500,500,1000
+als,Alemannic German,500,500,1000
+amh,Amharic,500,500,1000
+ang,Old English,500,500,1000
+ara,Arabic,500,500,1000
+arg,Aragonese,500,500,1000
+arz,Egyptian Arabic,500,500,1000
+asm,Assamese,500,500,1000
+ast,Asturian,500,500,1000
+ava,Avar,500,500,1000
+aym,Aymara,500,500,1000
+azb,South Azerbaijani,500,500,1000
+aze,Azerbaijani,500,500,1000
+bak,Bashkir,500,500,1000
+bar,Bavarian,500,500,1000
+bcl,Central Bikol,500,500,1000
+be-tarask,Belarusian (Taraschkewiza),500,500,1000
+bel,Belarusian,500,500,1000
+ben,Bengali,500,500,1000
+bho,Bhojpuri,500,500,1000
+bjn,Banjar,500,500,1000
+bod,Tibetan,500,500,1000
+bos,Bosnian,500,500,1000
+bpy,Bishnupriya,500,500,1000
+bre,Breton,500,500,1000
+bul,Bulgarian,500,500,1000
+bxr,Buryat,500,500,1000
+cat,Catalan,500,500,1000
+cbk,Chavacano,500,500,1000
+cdo,Min Dong,500,500,1000
+ceb,Cebuano,500,500,1000
+ces,Czech,500,500,1000
+che,Chechen,500,500,1000
+chr,Cherokee,500,500,1000
+chv,Chuvash,500,500,1000
+ckb,Central Kurdish,500,500,1000
+cor,Cornish,500,500,1000
+cos,Corsican,500,500,1000
+crh,Crimean Tatar,500,500,1000
+csb,Kashubian,500,500,1000
+cym,Welsh,500,500,1000
+dan,Danish,500,500,1000
+deu,German,500,500,1000
+diq,Dimli,500,500,1000
+div,Dhivehi,500,500,1000
+dsb,Lower Sorbian,500,500,1000
+dty,Doteli,500,500,1000
+egl,Emilian,500,500,1000
+ell,Modern Greek,500,500,1000
+eng,English,500,500,1000
+epo,Esperanto,500,500,1000
+est,Estonian,500,500,1000
+eus,Basque,500,500,1000
+ext,Extremaduran,500,500,1000
+fao,Faroese,500,500,1000
+fas,Persian,500,500,1000
+fin,Finnish,500,500,1000
+fra,French,500,500,1000
+frp,Arpitan,500,500,1000
+fry,Western Frisian,500,500,1000
+fur,Friulian,500,500,1000
+gag,Gagauz,500,500,1000
+gla,Scottish Gaelic,500,500,1000
+gle,Irish,500,500,1000
+glg,Galician,500,500,1000
+glk,Gilaki,500,500,1000
+glv,Manx,500,500,1000
+grn,Guarani,500,500,1000
+guj,Gujarati,500,500,1000
+hak,Hakka Chinese,500,500,1000
+hat,Haitian Creole,500,500,1000
+hau,Hausa,500,500,1000
+hbs,Serbo-Croatian,500,500,1000
+heb,Hebrew,500,500,1000
+hif,Fiji Hindi,500,500,1000
+hin,Hindi,500,500,1000
+hrv,Croatian,500,500,1000
+hsb,Upper Sorbian,500,500,1000
+hun,Hungarian,500,500,1000
+hye,Armenian,500,500,1000
+ibo,Igbo,500,500,1000
+ido,Ido,500,500,1000
+ile,Interlingue,500,500,1000
+ilo,Iloko,500,500,1000
+ina,Interlingua,500,500,1000
+ind,Indonesian,500,500,1000
+isl,Icelandic,500,500,1000
+ita,Italian,500,500,1000
+jam,Jamaican Patois,500,500,1000
+jav,Javanese,500,500,1000
+jbo,Lojban,500,500,1000
+jpn,Japanese,500,500,1000
+kaa,Karakalpak,500,500,1000
+kab,Kabyle,500,500,1000
+kan,Kannada,500,500,1000
+kat,Georgian,500,500,1000
+kaz,Kazakh,500,500,1000
+kbd,Kabardian,500,500,1000
+khm,Central Khmer,500,500,1000
+kin,Kinyarwanda,500,500,1000
+kir,Kirghiz,500,500,1000
+koi,Komi-Permyak,500,500,1000
+kok,Konkani,500,500,1000
+kom,Komi,500,500,1000
+kor,Korean,500,500,1000
+krc,Karachay-Balkar,500,500,1000
+ksh,Ripuarisch,500,500,1000
+kur,Kurdish,500,500,1000
+lad,Ladino,500,500,1000
+lao,Lao,500,500,1000
+lat,Latin,500,500,1000
+lav,Latvian,500,500,1000
+lez,Lezghian,500,500,1000
+lij,Ligurian,500,500,1000
+lim,Limburgan,500,500,1000
+lin,Lingala,500,500,1000
+lit,Lithuanian,500,500,1000
+lmo,Lombard,500,500,1000
+lrc,Northern Luri,500,500,1000
+ltg,Latgalian,500,500,1000
+ltz,Luxembourgish,500,500,1000
+lug,Luganda,500,500,1000
+lzh,Literary Chinese,500,500,1000
+mai,Maithili,500,500,1000
+mal,Malayalam,500,500,1000
+map-bms,Banyumasan,500,500,1000
+mar,Marathi,500,500,1000
+mdf,Moksha,500,500,1000
+mhr,Eastern Mari,500,500,1000
+min,Minangkabau,500,500,1000
+mkd,Macedonian,500,500,1000
+mlg,Malagasy,500,500,1000
+mlt,Maltese,500,500,1000
+mon,Mongolian,500,500,1000
+mri,Maori,500,500,1000
+mrj,Western Mari,500,500,1000
+msa,Malay,500,500,1000
+mwl,Mirandese,500,500,1000
+mya,Burmese,500,500,1000
+myv,Erzya,500,500,1000
+mzn,Mazanderani,500,500,1000
+nan,Min Nan Chinese,500,500,1000
+nap,Neapolitan,500,500,1000
+nav,Navajo,500,500,1000
+nci,Classical Nahuatl,500,500,1000
+nds,Low German,500,500,1000
+nds-nl,West Low German,500,500,1000
+nep,Nepali (macrolanguage),500,500,1000
+new,Newari,500,500,1000
+nld,Dutch,500,500,1000
+nno,Norwegian Nynorsk,500,500,1000
+nob,Bokmål,500,500,1000
+nrm,Narom,500,500,1000
+nso,Northern Sotho,500,500,1000
+oci,Occitan,500,500,1000
+olo,Livvi-Karelian,500,500,1000
+ori,Oriya,500,500,1000
+orm,Oromo,500,500,1000
+oss,Ossetian,500,500,1000
+pag,Pangasinan,500,500,1000
+pam,Pampanga,500,500,1000
+pan,Panjabi,500,500,1000
+pap,Papiamento,500,500,1000
+pcd,Picard,500,500,1000
+pdc,Pennsylvania German,500,500,1000
+pfl,Palatine German,500,500,1000
+pnb,Western Panjabi,500,500,1000
+pol,Polish,500,500,1000
+por,Portuguese,500,500,1000
+pus,Pushto,500,500,1000
+que,Quechua,500,500,1000
+roa-tara,Tarantino dialect,500,500,1000
+roh,Romansh,500,500,1000
+ron,Romanian,500,500,1000
+rue,Rusyn,500,500,1000
+rup,Aromanian,500,500,1000
+rus,Russian,500,500,1000
+sah,Yakut,500,500,1000
+san,Sanskrit,500,500,1000
+scn,Sicilian,500,500,1000
+sco,Scots,500,500,1000
+sgs,Samogitian,500,500,1000
+sin,Sinhala,500,500,1000
+slk,Slovak,500,500,1000
+slv,Slovene,500,500,1000
+sme,Northern Sami,500,500,1000
+sna,Shona,500,500,1000
+snd,Sindhi,500,500,1000
+som,Somali,500,500,1000
+spa,Spanish,500,500,1000
+sqi,Albanian,500,500,1000
+srd,Sardinian,500,500,1000
+srn,Sranan,500,500,1000
+srp,Serbian,500,500,1000
+stq,Saterfriesisch,500,500,1000
+sun,Sundanese,500,500,1000
+swa,Swahili (macrolanguage),500,500,1000
+swe,Swedish,500,500,1000
+szl,Silesian,500,500,1000
+tam,Tamil,500,500,1000
+tat,Tatar,500,500,1000
+tcy,Tulu,500,500,1000
+tel,Telugu,500,500,1000
+tet,Tetum,500,500,1000
+tgk,Tajik,500,500,1000
+tgl,Tagalog,500,500,1000
+tha,Thai,500,500,1000
+ton,Tongan,500,500,1000
+tsn,Tswana,500,500,1000
+tuk,Turkmen,500,500,1000
+tur,Turkish,500,500,1000
+tyv,Tuvan,500,500,1000
+udm,Udmurt,500,500,1000
+uig,Uighur,500,500,1000
+ukr,Ukrainian,500,500,1000
+urd,Urdu,500,500,1000
+uzb,Uzbek,500,500,1000
+vec,Venetian,500,500,1000
+vep,Veps,500,500,1000
+vie,Vietnamese,500,500,1000
+vls,Vlaams,500,500,1000
+vol,Volapük,500,500,1000
+vro,Võro,500,500,1000
+war,Waray,500,500,1000
+wln,Walloon,500,500,1000
+wol,Wolof,500,500,1000
+wuu,Wu Chinese,500,500,1000
+xho,Xhosa,500,500,1000
+xmf,Mingrelian,500,500,1000
+yid,Yiddish,500,500,1000
+yor,Yoruba,500,500,1000
+zea,Zeeuws,500,500,1000
+zh-yue,Cantonese,500,500,1000
+zho,Standard Chinese,500,500,1000

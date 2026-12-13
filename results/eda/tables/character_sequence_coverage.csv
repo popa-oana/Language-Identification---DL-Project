@@ -1,0 +1,6 @@
+character_limit,complete_samples,samples_requiring_truncation,coverage_percent,truncation_percent
+64,0,117500,0.0,100.0
+128,0,117500,0.0,100.0
+256,54542,62958,46.4187,53.5813
+512,96587,20913,82.2017,17.7983
+1024,113867,3633,96.9081,3.0919

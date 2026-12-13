@@ -1,0 +1,36 @@
+codepoint,character_repr,unicode_name,category,script,frequency,frequency_percent,category_description
+U+200B,'\u200b',ZERO WIDTH SPACE,Cf,Common,12766,0.029447172358687133,Format
+U+200C,'\u200c',ZERO WIDTH NON-JOINER,Cf,Inherited,11355,0.026192436325622157,Format
+U+200D,'\u200d',ZERO WIDTH JOINER,Cf,Inherited,3997,0.009219829854118164,Format
+U+00AD,'\xad',SOFT HYPHEN,Cf,Common,3185,0.007346799621057381,Format
+U+200E,'\u200e',LEFT-TO-RIGHT MARK,Cf,Common,810,0.0018684168581025052,Format
+U+200F,'\u200f',RIGHT-TO-LEFT MARK,Cf,Common,213,0.0004913244330565846,Format
+U+0AE4,'\u0ae4',Unnamed,Cn,Unknown,74,0.00017069487345627824,Unassigned
+U+FEFF,'\ufeff',ZERO WIDTH NO-BREAK SPACE,Cf,Common,54,0.00012456112387350035,Format
+U+10FC00,'\U0010fc00',Unnamed,Co,Unknown,29,6.689393689502795e-05,Private use
+U+E004,'\ue004',Unnamed,Co,Unknown,25,5.766718697847238e-05,Private use
+U+2060,'\u2060',WORD JOINER,Cf,Common,20,4.61337495827779e-05,Format
+U+0092,'\x92',Unnamed,Cc,Common,15,3.460031218708342e-05,Control
+U+0094,'\x94',Unnamed,Cc,Common,11,2.537356227052785e-05,Control
+U+202C,'\u202c',POP DIRECTIONAL FORMATTING,Cf,Common,11,2.537356227052785e-05,Format
+U+F0A7,'\uf0a7',Unnamed,Co,Unknown,10,2.306687479138895e-05,Private use
+U+F0D8,'\uf0d8',Unnamed,Co,Unknown,10,2.306687479138895e-05,Private use
+U+0B64,'\u0b64',Unnamed,Cn,Unknown,9,2.0760187312250056e-05,Unassigned
+U+0093,'\x93',Unnamed,Cc,Common,7,1.6146812353972265e-05,Control
+U+F0A2,'\uf0a2',Unnamed,Co,Unknown,7,1.6146812353972265e-05,Private use
+U+F076,'\uf076',Unnamed,Co,Unknown,7,1.6146812353972265e-05,Private use
+U+F02D,'\uf02d',Unnamed,Co,Unknown,6,1.384012487483337e-05,Private use
+U+F0AE,'\uf0ae',Unnamed,Co,Unknown,6,1.384012487483337e-05,Private use
+U+202B,'\u202b',RIGHT-TO-LEFT EMBEDDING,Cf,Common,4,9.22674991655558e-06,Format
+U+E0AE,'\ue0ae',Unnamed,Co,Unknown,4,9.22674991655558e-06,Private use
+U+008C,'\x8c',Unnamed,Cc,Common,3,6.920062437416685e-06,Control
+U+F0FC,'\uf0fc',Unnamed,Co,Unknown,3,6.920062437416685e-06,Private use
+U+0091,'\x91',Unnamed,Cc,Common,2,4.61337495827779e-06,Control
+U+E003,'\ue003',Unnamed,Co,Unknown,2,4.61337495827779e-06,Private use
+U+202E,'\u202e',RIGHT-TO-LEFT OVERRIDE,Cf,Common,1,2.306687479138895e-06,Format
+U+F269,'\uf269',Unnamed,Co,Unknown,1,2.306687479138895e-06,Private use
+U+009D,'\x9d',Unnamed,Cc,Common,1,2.306687479138895e-06,Control
+U+009A,'\x9a',Unnamed,Cc,Common,1,2.306687479138895e-06,Control
+U+F0C2,'\uf0c2',Unnamed,Co,Unknown,1,2.306687479138895e-06,Private use
+U+202D,'\u202d',LEFT-TO-RIGHT OVERRIDE,Cf,Common,1,2.306687479138895e-06,Format
+U+E002,'\ue002',Unnamed,Co,Unknown,1,2.306687479138895e-06,Private use

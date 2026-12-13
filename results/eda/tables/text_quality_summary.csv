@@ -1,0 +1,10 @@
+indicator,affected_samples,affected_percent
+contains_control_characters,19,0.016170212765957447
+contains_format_characters,4406,3.749787234042553
+contains_private_use_characters,33,0.028085106382978724
+contains_unassigned_characters,12,0.010212765957446808
+contains_replacement_character,62,0.05276595744680851
+contains_no_letters,32,0.027234042553191493
+changed_by_nfc,0,0.0
+changed_by_whitespace_standardization,0,0.0
+above_99th_percentile_length,1172,0.9974468085106383

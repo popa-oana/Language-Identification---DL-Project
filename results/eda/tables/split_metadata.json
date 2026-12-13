@@ -1,0 +1,20 @@
+{
+    "algorithm": "StratifiedGroupKFold",
+    "number_of_folds": 5,
+    "candidate_seeds": [
+        42,
+        123,
+        2026
+    ],
+    "selected_seed": 42,
+    "selected_fold": 2,
+    "target_validation_ratio": 0.2,
+    "group_identifier": "normalized_sha256",
+    "scikit_learn_version": "1.6.1",
+    "unicode_version": "15.1.0",
+    "training_samples": 94224,
+    "validation_samples": 23276,
+    "shared_training_validation_groups": 0,
+    "official_test_samples": 117500,
+    "non_overlap_test_samples": 114353
+}

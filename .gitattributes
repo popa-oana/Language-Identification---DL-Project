@@ -1,0 +1,3 @@
+# Preserve the original EDA artifact bytes and SHA-256 checksums.
+data/splits/** -text
+results/eda/** -text

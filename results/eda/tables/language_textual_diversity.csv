@@ -1,0 +1,236 @@
+label,total_samples,unique_exact_texts,unique_normalized_texts,within_class_redundant_occurrences,unique_text_ratio_percent,language
+ace,500,499,499,1,99.8,Achinese
+afr,500,499,499,1,99.8,Afrikaans
+als,500,499,499,1,99.8,Alemannic German
+amh,500,500,500,0,100.0,Amharic
+ang,500,500,500,0,100.0,Old English
+ara,500,500,500,0,100.0,Arabic
+arg,500,500,500,0,100.0,Aragonese
+arz,500,500,500,0,100.0,Egyptian Arabic
+asm,500,500,500,0,100.0,Assamese
+ast,500,500,500,0,100.0,Asturian
+ava,500,498,498,2,99.6,Avar
+aym,500,500,500,0,100.0,Aymara
+azb,500,500,500,0,100.0,South Azerbaijani
+aze,500,500,500,0,100.0,Azerbaijani
+bak,500,432,432,68,86.4,Bashkir
+bar,500,500,500,0,100.0,Bavarian
+bcl,500,500,500,0,100.0,Central Bikol
+be-tarask,500,500,500,0,100.0,Belarusian (Taraschkewiza)
+bel,500,500,500,0,100.0,Belarusian
+ben,500,500,500,0,100.0,Bengali
+bho,500,500,500,0,100.0,Bhojpuri
+bjn,500,498,498,2,99.6,Banjar
+bod,500,499,499,1,99.8,Tibetan
+bos,500,500,500,0,100.0,Bosnian
+bpy,500,500,500,0,100.0,Bishnupriya
+bre,500,500,500,0,100.0,Breton
+bul,500,500,500,0,100.0,Bulgarian
+bxr,500,498,498,2,99.6,Buryat
+cat,500,496,496,4,99.2,Catalan
+cbk,500,500,500,0,100.0,Chavacano
+cdo,500,500,500,0,100.0,Min Dong
+ceb,500,500,500,0,100.0,Cebuano
+ces,500,500,500,0,100.0,Czech
+che,500,77,77,423,15.4,Chechen
+chr,500,496,496,4,99.2,Cherokee
+chv,500,444,444,56,88.8,Chuvash
+ckb,500,500,500,0,100.0,Central Kurdish
+cor,500,500,500,0,100.0,Cornish
+cos,500,500,500,0,100.0,Corsican
+crh,500,499,499,1,99.8,Crimean Tatar
+csb,500,497,497,3,99.4,Kashubian
+cym,500,491,491,9,98.2,Welsh
+dan,500,500,500,0,100.0,Danish
+deu,500,500,500,0,100.0,German
+diq,500,500,500,0,100.0,Dimli
+div,500,500,500,0,100.0,Dhivehi
+dsb,500,498,498,2,99.6,Lower Sorbian
+dty,500,499,499,1,99.8,Doteli
+egl,500,500,500,0,100.0,Emilian
+ell,500,499,499,1,99.8,Modern Greek
+eng,500,500,500,0,100.0,English
+epo,500,500,500,0,100.0,Esperanto
+est,500,500,500,0,100.0,Estonian
+eus,500,499,499,1,99.8,Basque
+ext,500,500,500,0,100.0,Extremaduran
+fao,500,499,499,1,99.8,Faroese
+fas,500,500,500,0,100.0,Persian
+fin,500,500,500,0,100.0,Finnish
+fra,500,497,497,3,99.4,French
+frp,500,499,499,1,99.8,Arpitan
+fry,500,500,500,0,100.0,Western Frisian
+fur,500,500,500,0,100.0,Friulian
+gag,500,493,493,7,98.6,Gagauz
+gla,500,500,500,0,100.0,Scottish Gaelic
+gle,500,500,500,0,100.0,Irish
+glg,500,500,500,0,100.0,Galician
+glk,500,494,494,6,98.8,Gilaki
+glv,500,499,499,1,99.8,Manx
+grn,500,499,499,1,99.8,Guarani
+guj,500,497,497,3,99.4,Gujarati
+hak,500,500,500,0,100.0,Hakka Chinese
+hat,500,95,95,405,19.0,Haitian Creole
+hau,500,498,498,2,99.6,Hausa
+hbs,500,500,500,0,100.0,Serbo-Croatian
+heb,500,500,500,0,100.0,Hebrew
+hif,500,492,492,8,98.4,Fiji Hindi
+hin,500,500,500,0,100.0,Hindi
+hrv,500,498,498,2,99.6,Croatian
+hsb,500,383,383,117,76.6,Upper Sorbian
+hun,500,499,499,1,99.8,Hungarian
+hye,500,493,493,7,98.6,Armenian
+ibo,500,500,500,0,100.0,Igbo
+ido,500,500,500,0,100.0,Ido
+ile,500,484,484,16,96.8,Interlingue
+ilo,500,500,500,0,100.0,Iloko
+ina,500,497,497,3,99.4,Interlingua
+ind,500,491,491,9,98.2,Indonesian
+isl,500,478,478,22,95.6,Icelandic
+ita,500,500,500,0,100.0,Italian
+jam,500,500,500,0,100.0,Jamaican Patois
+jav,500,499,499,1,99.8,Javanese
+jbo,500,500,500,0,100.0,Lojban
+jpn,500,500,500,0,100.0,Japanese
+kaa,500,500,500,0,100.0,Karakalpak
+kab,500,500,500,0,100.0,Kabyle
+kan,500,500,500,0,100.0,Kannada
+kat,500,500,500,0,100.0,Georgian
+kaz,500,465,465,35,93.0,Kazakh
+kbd,500,500,500,0,100.0,Kabardian
+khm,500,500,500,0,100.0,Central Khmer
+kin,500,500,500,0,100.0,Kinyarwanda
+kir,500,455,455,45,91.0,Kirghiz
+koi,500,500,500,0,100.0,Komi-Permyak
+kok,500,493,493,7,98.6,Konkani
+kom,500,477,477,23,95.39999999999999,Komi
+kor,500,500,500,0,100.0,Korean
+krc,500,500,500,0,100.0,Karachay-Balkar
+ksh,500,500,500,0,100.0,Ripuarisch
+kur,500,500,500,0,100.0,Kurdish
+lad,500,500,500,0,100.0,Ladino
+lao,500,498,498,2,99.6,Lao
+lat,500,476,476,24,95.19999999999999,Latin
+lav,500,500,500,0,100.0,Latvian
+lez,500,500,500,0,100.0,Lezghian
+lij,500,500,500,0,100.0,Ligurian
+lim,500,414,414,86,82.8,Limburgan
+lin,500,494,494,6,98.8,Lingala
+lit,500,499,499,1,99.8,Lithuanian
+lmo,500,500,500,0,100.0,Lombard
+lrc,500,499,499,1,99.8,Northern Luri
+ltg,500,498,498,2,99.6,Latgalian
+ltz,500,499,499,1,99.8,Luxembourgish
+lug,500,495,495,5,99.0,Luganda
+lzh,500,499,499,1,99.8,Literary Chinese
+mai,500,500,500,0,100.0,Maithili
+mal,500,500,500,0,100.0,Malayalam
+map-bms,500,499,499,1,99.8,Banyumasan
+mar,500,500,500,0,100.0,Marathi
+mdf,500,494,494,6,98.8,Moksha
+mhr,500,499,499,1,99.8,Eastern Mari
+min,500,347,347,153,69.39999999999999,Minangkabau
+mkd,500,494,494,6,98.8,Macedonian
+mlg,500,469,469,31,93.8,Malagasy
+mlt,500,500,500,0,100.0,Maltese
+mon,500,497,497,3,99.4,Mongolian
+mri,500,483,483,17,96.6,Maori
+mrj,500,499,499,1,99.8,Western Mari
+msa,500,499,499,1,99.8,Malay
+mwl,500,500,500,0,100.0,Mirandese
+mya,500,500,500,0,100.0,Burmese
+myv,500,499,499,1,99.8,Erzya
+mzn,500,469,469,31,93.8,Mazanderani
+nan,500,477,477,23,95.39999999999999,Min Nan Chinese
+nap,500,496,496,4,99.2,Neapolitan
+nav,500,500,500,0,100.0,Navajo
+nci,500,499,499,1,99.8,Classical Nahuatl
+nds,500,500,500,0,100.0,Low German
+nds-nl,500,500,500,0,100.0,West Low German
+nep,500,500,500,0,100.0,Nepali (macrolanguage)
+new,500,216,216,284,43.2,Newari
+nld,500,500,500,0,100.0,Dutch
+nno,500,500,500,0,100.0,Norwegian Nynorsk
+nob,500,500,500,0,100.0,Bokmål
+nrm,500,500,500,0,100.0,Narom
+nso,500,500,500,0,100.0,Northern Sotho
+oci,500,499,499,1,99.8,Occitan
+olo,500,500,500,0,100.0,Livvi-Karelian
+ori,500,500,500,0,100.0,Oriya
+orm,500,499,499,1,99.8,Oromo
+oss,500,490,490,10,98.0,Ossetian
+pag,500,500,500,0,100.0,Pangasinan
+pam,500,327,327,173,65.4,Pampanga
+pan,500,500,500,0,100.0,Panjabi
+pap,500,500,500,0,100.0,Papiamento
+pcd,500,496,496,4,99.2,Picard
+pdc,500,499,499,1,99.8,Pennsylvania German
+pfl,500,500,500,0,100.0,Palatine German
+pnb,500,489,489,11,97.8,Western Panjabi
+pol,500,500,500,0,100.0,Polish
+por,500,500,500,0,100.0,Portuguese
+pus,500,498,498,2,99.6,Pushto
+que,500,500,500,0,100.0,Quechua
+roa-tara,500,500,500,0,100.0,Tarantino dialect
+roh,500,500,500,0,100.0,Romansh
+ron,500,500,500,0,100.0,Romanian
+rue,500,499,499,1,99.8,Rusyn
+rup,500,500,500,0,100.0,Aromanian
+rus,500,499,499,1,99.8,Russian
+sah,500,498,498,2,99.6,Yakut
+san,500,500,500,0,100.0,Sanskrit
+scn,500,500,500,0,100.0,Sicilian
+sco,500,500,500,0,100.0,Scots
+sgs,500,500,500,0,100.0,Samogitian
+sin,500,500,500,0,100.0,Sinhala
+slk,500,497,497,3,99.4,Slovak
+slv,500,494,494,6,98.8,Slovene
+sme,500,473,473,27,94.6,Northern Sami
+sna,500,500,500,0,100.0,Shona
+snd,500,500,500,0,100.0,Sindhi
+som,500,493,493,7,98.6,Somali
+spa,500,498,498,2,99.6,Spanish
+sqi,500,500,500,0,100.0,Albanian
+srd,500,500,500,0,100.0,Sardinian
+srn,500,349,349,151,69.8,Sranan
+srp,500,500,500,0,100.0,Serbian
+stq,500,500,500,0,100.0,Saterfriesisch
+sun,500,392,392,108,78.4,Sundanese
+swa,500,500,500,0,100.0,Swahili (macrolanguage)
+swe,500,500,500,0,100.0,Swedish
+szl,500,489,489,11,97.8,Silesian
+tam,500,492,492,8,98.4,Tamil
+tat,500,442,442,58,88.4,Tatar
+tcy,500,500,500,0,100.0,Tulu
+tel,500,460,460,40,92.0,Telugu
+tet,500,500,500,0,100.0,Tetum
+tgk,500,500,500,0,100.0,Tajik
+tgl,500,491,491,9,98.2,Tagalog
+tha,500,500,500,0,100.0,Thai
+ton,500,500,500,0,100.0,Tongan
+tsn,500,500,500,0,100.0,Tswana
+tuk,500,500,500,0,100.0,Turkmen
+tur,500,500,500,0,100.0,Turkish
+tyv,500,497,497,3,99.4,Tuvan
+udm,500,500,500,0,100.0,Udmurt
+uig,500,499,499,1,99.8,Uighur
+ukr,500,499,499,1,99.8,Ukrainian
+urd,500,500,500,0,100.0,Urdu
+uzb,500,500,500,0,100.0,Uzbek
+vec,500,500,500,0,100.0,Venetian
+vep,500,500,500,0,100.0,Veps
+vie,500,500,500,0,100.0,Vietnamese
+vls,500,500,500,0,100.0,Vlaams
+vol,500,500,500,0,100.0,Volapük
+vro,500,500,500,0,100.0,Võro
+war,500,500,500,0,100.0,Waray
+wln,500,500,500,0,100.0,Walloon
+wol,500,499,499,1,99.8,Wolof
+wuu,500,500,500,0,100.0,Wu Chinese
+xho,500,500,500,0,100.0,Xhosa
+xmf,500,500,500,0,100.0,Mingrelian
+yid,500,495,495,5,99.0,Yiddish
+yor,500,500,500,0,100.0,Yoruba
+zea,500,500,500,0,100.0,Zeeuws
+zh-yue,500,499,499,1,99.8,Cantonese
+zho,500,500,500,0,100.0,Standard Chinese

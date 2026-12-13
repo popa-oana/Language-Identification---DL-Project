@@ -1,0 +1,5 @@
+partition,samples,languages,minimum_class_samples,maximum_class_samples
+Effective training,94224,235,376,479
+Validation,23276,235,21,124
+Complete official test,117500,235,500,500
+Non-overlap official test,114353,235,51,500
