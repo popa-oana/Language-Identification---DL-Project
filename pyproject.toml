@@ -1,5 +1,18 @@
-# Tool configuration only. Package metadata and build settings will be added
-# once the reusable source package has been introduced.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "language-identification"
+version = "0.1.0"
+description = "Research code for WiLI-2018 language identification experiments."
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers --strict-config"
+pythonpath = ["src"]
