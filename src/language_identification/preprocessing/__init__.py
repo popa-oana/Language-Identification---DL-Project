@@ -4,5 +4,14 @@ from language_identification.preprocessing.normalization import (
     compute_normalized_hash,
     normalize_text,
 )
+from language_identification.preprocessing.labels import LanguageLabelEncoder
+from language_identification.preprocessing.vocabulary import CharacterVocabulary
+from language_identification.language_codes import validate_language_code
 
-__all__ = ["compute_normalized_hash", "normalize_text"]
+__all__ = [
+    "CharacterVocabulary",
+    "LanguageLabelEncoder",
+    "compute_normalized_hash",
+    "normalize_text",
+    "validate_language_code",
+]

@@ -11,13 +11,11 @@ from pathlib import Path
 from typing import TypeAlias
 
 from language_identification.data.wili import WiliPartition, WiliSample
+from language_identification.language_codes import validate_language_code
 
 
 MAX_WILI_SAMPLES_PER_SOURCE = 117_500
 _SAMPLE_ID_PATTERN = re.compile(r"(?P<source>train|test):(?P<index>[0-9]{6})\Z")
-_LANGUAGE_LABEL_PATTERN = re.compile(
-    r"(?:[a-z]{3}|[a-z]{2}-[a-z0-9]{2,8})(?:-[a-z0-9]{2,8})*\Z"
-)
 _HASH_PATTERN = re.compile(r"[0-9a-f]{64}\Z")
 
 
@@ -186,10 +184,10 @@ def _parse_sample_id(sample_id: str, expected_source: str) -> int:
 
 def _validate_label(label: str, *, context: str) -> None:
     """Validate a WiLI language code while preserving the valid code ``nan``."""
-    if not label or label.isspace() or label != label.strip():
-        raise ManifestError(f"Blank or whitespace-padded language label at {context}.")
-    if _LANGUAGE_LABEL_PATTERN.fullmatch(label) is None:
-        raise ManifestError(f"Invalid language label {label!r} at {context}.")
+    try:
+        validate_language_code(label, context=context)
+    except ValueError as exc:
+        raise ManifestError(str(exc)) from exc
 
 
 def _parse_boolean(value: str, *, context: str) -> bool:
