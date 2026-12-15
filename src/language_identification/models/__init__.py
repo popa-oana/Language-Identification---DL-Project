@@ -7,11 +7,16 @@ __all__ = [
     "CharacterEmbedding",
     "CharacterInputEmbedding",
     "SinusoidalPositionalEncoding",
+    "scaled_dot_product_attention",
 ]
 
 
 def __getattr__(name: str) -> object:
     """Load PyTorch components only when explicitly requested."""
+    if name == "scaled_dot_product_attention":
+        from language_identification.models.attention import scaled_dot_product_attention
+
+        return scaled_dot_product_attention
     if name in {"CharacterEmbedding", "CharacterInputEmbedding", "SinusoidalPositionalEncoding"}:
         from language_identification.models import embeddings
 
