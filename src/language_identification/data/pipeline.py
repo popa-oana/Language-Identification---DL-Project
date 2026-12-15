@@ -73,6 +73,24 @@ def _unwrap_subset(
     return tuple(samples)
 
 
+def _development_hashes(items: tuple[ManifestSample, ...], *, partition: str) -> set[str]:
+    """Validate and collect the normalized hashes supplied by a development manifest."""
+    hashes: set[str] = set()
+    for item in items:
+        value = item.normalized_hash
+        if (
+            not isinstance(value, str)
+            or len(value) != 64
+            or any(character not in "0123456789abcdef" for character in value)
+        ):
+            raise ValueError(
+                f"{partition} sample {item.sample.sample_id!r} must have a "
+                "64-character lowercase hexadecimal normalized_hash."
+            )
+        hashes.add(value)
+    return hashes
+
+
 def build_experiment_datasets(
     splits: ExperimentSplits,
     *,
@@ -128,6 +146,15 @@ def build_experiment_datasets(
         duplicate = min(development_ids & official_test_ids)
         raise ValueError(
             f"Development and official test share sample_id {duplicate!r}."
+        )
+
+    training_hashes = _development_hashes(training_items, partition="Training")
+    validation_hashes = _development_hashes(validation_items, partition="Validation")
+    shared_hashes = training_hashes & validation_hashes
+    if shared_hashes:
+        raise ValueError(
+            "Training and validation share a normalized_hash group "
+            f"({min(shared_hashes)!r})."
         )
 
     for item in official_test_items:

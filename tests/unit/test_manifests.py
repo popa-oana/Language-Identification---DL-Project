@@ -1,6 +1,7 @@
 """Unit tests for WiLI-2018 split manifest loading and sample selection."""
 
 import csv
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,7 @@ from language_identification.data.manifests import (
     load_manifest,
     select_experiment_splits,
     validate_manifest_relationships,
+    validate_reference_cardinalities,
 )
 from language_identification.data.wili import WiliPartition, WiliSample
 
@@ -175,7 +177,7 @@ def test_accepts_reordered_columns_and_preserves_nan(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     "columns",
     [
-        ["sample_id", "label", "normalized_hash", "partition"],
+        ["sample_id", "label", "normalized_hash"],
         ["sample_id", "label", "normalized_hash", "partition", "extra"],
         ["sample_id", "sample_id", "normalized_hash", "partition"],
     ],
@@ -184,9 +186,16 @@ def test_rejects_missing_extra_or_duplicate_columns(
     tmp_path: Path,
     columns: list[str],
 ) -> None:
-    _write_csv(tmp_path / "manifest.csv", columns, [])
+    values = {
+        "sample_id": "train:000001",
+        "label": "eng",
+        "normalized_hash": _hash(1),
+        "partition": "train",
+        "extra": "value",
+    }
+    _write_csv(tmp_path / "manifest.csv", columns, [[values[column] for column in columns]])
 
-    with pytest.raises(ManifestError):
+    with pytest.raises(ManifestError, match="Incompatible columns|duplicate column"):
         load_manifest(tmp_path / "manifest.csv", ManifestKind.FULL_TRAIN_VALIDATION)
 
 
@@ -739,6 +748,101 @@ def test_accepts_complete_pilot_source_and_language_coverage(tmp_path: Path) -> 
     assert len(splits.training.samples) == 2
     assert len(splits.validation.samples) == 2
     assert len(splits.official_test.samples) == 4
+
+
+@pytest.mark.parametrize(
+    ("mutation", "message"),
+    [
+        ("train_name", "train source partition"),
+        ("test_name", "test source partition"),
+        ("train_duplicate", "Source training partition contains duplicate"),
+        ("test_duplicate", "Source test partition contains duplicate"),
+        ("train_missing", "Pilot development IDs are absent"),
+        ("test_missing", "Pilot test IDs are absent"),
+        ("train_label", "Source training partition does not contain every"),
+        ("test_label", "Source test partition does not contain every"),
+    ],
+)
+def test_pilot_selection_rejects_inconsistent_sources(tmp_path: Path, mutation: str, message: str) -> None:
+    development = [
+        _pilot_development_row(1, "eng", "train"),
+        _pilot_development_row(2, "eng", "validation"),
+        _pilot_development_row(3, "ron", "train"),
+        _pilot_development_row(4, "ron", "validation"),
+    ]
+    test_rows = [_pilot_test_row(i, "eng" if i <= 2 else "ron") for i in range(1, 5)]
+    manifests, training, test = _pilot_selection_fixture(tmp_path, development, test_rows)
+    if mutation == "train_name":
+        training = replace(training, name="test")
+    elif mutation == "test_name":
+        test = replace(test, name="train")
+    elif mutation == "train_duplicate":
+        training = replace(training, samples=(*training.samples, training.samples[0]))
+    elif mutation == "test_duplicate":
+        test = replace(test, samples=(*test.samples, test.samples[0]))
+    elif mutation == "train_missing":
+        training = replace(training, samples=training.samples[:-1])
+    elif mutation == "test_missing":
+        test = replace(test, samples=test.samples[:-1])
+    elif mutation == "train_label":
+        training = replace(training, samples=tuple(replace(s, label="deu") if s.label == "ron" else s
+                                                    for s in training.samples))
+    else:
+        test = replace(test, samples=tuple(replace(s, label="deu") if s.label == "ron" else s
+                                           for s in test.samples))
+    with pytest.raises(ManifestError, match=message):
+        select_experiment_splits(manifests, training, test, expected_pilot_labels={"eng", "ron"})
+
+
+@pytest.mark.parametrize("mutation", ["scope", "development_kind", "test_kind"])
+def test_selection_rejects_mismatched_manifest_declarations(tmp_path: Path, mutation: str) -> None:
+    full, _ = _relationship_sets(tmp_path)
+    if mutation == "scope":
+        invalid = replace(full, scope="full")
+    elif mutation == "development_kind":
+        invalid = replace(full, train_validation=replace(full.train_validation, kind=ManifestKind.PILOT_TRAIN_VALIDATION))
+    else:
+        invalid = replace(full, test=replace(full.test, kind=ManifestKind.PILOT_TEST))
+    with pytest.raises(ManifestError, match="scope"):
+        select_experiment_splits(invalid, WiliPartition("train", ()), WiliPartition("test", ()))
+
+
+@pytest.mark.parametrize("partition", ["train", "test"])
+def test_full_selection_requires_complete_source_coverage(tmp_path: Path, partition: str) -> None:
+    full, _ = _relationship_sets(tmp_path)
+    training = WiliPartition("train", (_sample("train", 1, "eng"), _sample("train", 2, "nan")))
+    test = WiliPartition("test", (_sample("test", 1, "eng"), _sample("test", 2, "nan")))
+    if partition == "train":
+        training = replace(training, samples=(*training.samples, _sample("train", 3, "eng")))
+        message = "Full development manifest does not cover"
+    else:
+        test = replace(test, samples=(*test.samples, _sample("test", 3, "eng")))
+        message = "Full test manifest does not cover"
+    with pytest.raises(ManifestError, match=message):
+        select_experiment_splits(full, training, test)
+
+
+@pytest.mark.parametrize("mutation", ["scope", "kind", "empty_labels"])
+def test_relationships_reject_invalid_declarations(tmp_path: Path, mutation: str) -> None:
+    full, pilot = _relationship_sets(tmp_path)
+    labels = {"eng"}
+    if mutation == "scope":
+        full = replace(full, scope=ExperimentScope.PILOT)
+        message = "Expected full and pilot"
+    elif mutation == "kind":
+        full = replace(full, test=replace(full.test, kind=ManifestKind.PILOT_TEST))
+        message = "Manifest kinds"
+    else:
+        labels = set()
+        message = "cannot be empty"
+    with pytest.raises(ManifestError, match=message):
+        validate_manifest_relationships(full, pilot, labels)
+
+
+def test_reference_cardinalities_require_twenty_pilot_labels(tmp_path: Path) -> None:
+    full, pilot = _relationship_sets(tmp_path)
+    with pytest.raises(ManifestError, match="Expected 20 pilot language labels"):
+        validate_reference_cardinalities(full, pilot, {"eng"})
 
 
 def test_rejects_pilot_test_label_mismatch_with_source(tmp_path: Path) -> None:

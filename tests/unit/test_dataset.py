@@ -34,6 +34,21 @@ def _samples() -> list[WiliSample]:
     ]
 
 
+@pytest.mark.parametrize(
+    ("sample", "error", "message"),
+    [
+        (object(), TypeError, "WiliSample"),
+        (WiliSample("", "text", "eng"), ValueError, "invalid sample_id"),
+        (WiliSample("train:000001", None, "eng"), TypeError, "Text for sample"),
+        (WiliSample("train:000001", "text", None), TypeError, "Label for sample"),
+    ],
+)
+def test_dataset_rejects_malformed_source_records(sample, error, message) -> None:
+    tokenizer, label_encoder = _components()
+    with pytest.raises(error, match=message):
+        LanguageIdentificationDataset([sample], tokenizer, label_encoder)
+
+
 def test_dataset_length_and_on_demand_encoding() -> None:
     tokenizer, label_encoder = _components()
     samples = _samples()

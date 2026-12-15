@@ -220,6 +220,99 @@ def test_pipeline_rejects_ids_shared_by_training_and_validation(tmp_path: Path) 
         )
 
 
+@pytest.mark.parametrize("same_label", [True, False])
+def test_pipeline_rejects_normalized_hash_shared_across_development(
+    tmp_path: Path, same_label: bool
+) -> None:
+    splits = _full_splits(tmp_path)
+    index = 0 if same_label else 1
+    items = list(splits.validation.samples)
+    items[index] = replace(
+        items[index], normalized_hash=splits.training.samples[0].normalized_hash
+    )
+    invalid = replace(splits, validation=replace(splits.validation, samples=tuple(items)))
+    with pytest.raises(ValueError, match="share a normalized_hash group"):
+        build_experiment_datasets(invalid, expected_labels={"eng", "fra"})
+
+
+@pytest.mark.parametrize("partition", ["training", "validation"])
+@pytest.mark.parametrize("value", [None, "", "A" * 64, "z" * 64, "a" * 63, 0])
+def test_pipeline_rejects_invalid_development_hashes(
+    tmp_path: Path, partition: str, value: object
+) -> None:
+    splits = _full_splits(tmp_path)
+    subset = getattr(splits, partition)
+    first = replace(subset.samples[0], normalized_hash=value)
+    invalid = replace(
+        splits, **{partition: replace(subset, samples=(first, *subset.samples[1:]))}
+    )
+    with pytest.raises(ValueError, match="lowercase hexadecimal normalized_hash"):
+        build_experiment_datasets(invalid, expected_labels={"eng", "fra"})
+
+
+def test_pipeline_allows_repeated_hashes_within_partition_and_test_overlap(
+    tmp_path: Path,
+) -> None:
+    splits = _full_splits(tmp_path)
+    training = list(splits.training.samples)
+    training[1] = replace(training[1], normalized_hash=training[0].normalized_hash)
+    valid = replace(splits, training=replace(splits.training, samples=tuple(training)))
+    datasets = build_experiment_datasets(valid, expected_labels={"eng", "fra"})
+    assert len(datasets.training) == 2
+    assert len(datasets.official_test) == 5
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "error", "message"),
+    [
+        ("training", None, TypeError, "DatasetSubset"),
+        ("scope", "full", ValueError, "supported scope"),
+    ],
+)
+def test_pipeline_rejects_malformed_splits(tmp_path, field, value, error, message) -> None:
+    splits = _full_splits(tmp_path)
+    with pytest.raises(error, match=message):
+        build_experiment_datasets(replace(splits, **{field: value}), expected_labels={"eng", "fra"})
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "error", "message"),
+    [
+        ("scope", ExperimentScope.PILOT, ValueError, "Expected full training subset"),
+        ("partition", None, ValueError, "Expected full training subset"),
+        ("samples", (None,), TypeError, "ManifestSample"),
+    ],
+)
+def test_pipeline_rejects_malformed_subset(tmp_path, field, value, error, message) -> None:
+    splits = _full_splits(tmp_path)
+    subset = replace(splits.training, **{field: value})
+    with pytest.raises(error, match=message):
+        build_experiment_datasets(replace(splits, training=subset), expected_labels={"eng", "fra"})
+
+
+def test_pipeline_rejects_non_splits() -> None:
+    with pytest.raises(TypeError, match="ExperimentSplits"):
+        build_experiment_datasets(None, expected_labels={"eng"})
+
+
+@pytest.mark.parametrize(
+    ("mutation", "error", "message"),
+    [
+        ("sample", TypeError, "WiliSample"),
+        ("id", ValueError, "invalid sample_id"),
+    ],
+)
+def test_pipeline_rejects_invalid_manifest_sample_metadata(
+    tmp_path: Path, mutation: str, error: type[Exception], message: str
+) -> None:
+    splits = _full_splits(tmp_path)
+    first, *rest = splits.training.samples
+    invalid_sample = None if mutation == "sample" else replace(first.sample, sample_id="")
+    training = replace(splits.training, samples=(replace(first, sample=invalid_sample), *rest))
+    with pytest.raises(error, match=message):
+        build_experiment_datasets(replace(splits, training=training), expected_labels={"eng", "fra"})
+
+
 def test_pipeline_rejects_ids_shared_by_development_and_official_test(
     tmp_path: Path,
 ) -> None:

@@ -114,6 +114,35 @@ def test_collator_rejects_empty_batches_and_wrong_sample_types() -> None:
         collator([object()])  # type: ignore[list-item]
 
 
+@pytest.mark.parametrize("samples", ["abc", b"abc", None])
+def test_collator_rejects_non_sample_iterables(samples) -> None:
+    collator = LanguageIdentificationCollator(vocab_size=4, num_classes=1)
+    with pytest.raises(TypeError, match="iterable of EncodedSample"):
+        collator(samples)
+
+
+def test_collator_rejects_empty_sample_id() -> None:
+    collator = LanguageIdentificationCollator(vocab_size=4, num_classes=1)
+    with pytest.raises(ValueError, match="invalid sample_id"):
+        collator([EncodedSample("", [2], 0)])
+
+
+@pytest.mark.parametrize("timeout", [True, "30", None])
+def test_loader_factory_rejects_non_numeric_timeout(timeout) -> None:
+    with pytest.raises(TypeError, match="worker_timeout"):
+        build_data_loaders(_experiment_datasets(), worker_timeout=timeout)
+
+
+def test_loader_factory_rejects_invalid_objects_and_context() -> None:
+    datasets = _experiment_datasets()
+    with pytest.raises(TypeError, match="ExperimentDatasets"):
+        build_data_loaders(None)
+    with pytest.raises(TypeError, match="context name or BaseContext"):
+        build_data_loaders(datasets, num_workers=1, multiprocessing_context=object())
+    with pytest.raises(TypeError, match="experiment partitions"):
+        build_data_loaders(replace(datasets, validation=object()))
+
+
 @pytest.mark.parametrize("label_id", [-1, 2, True, 1.5])
 def test_collator_rejects_invalid_class_ids(label_id: object) -> None:
     collator = LanguageIdentificationCollator(vocab_size=5, num_classes=2)
@@ -199,17 +228,28 @@ def test_training_shuffle_is_reproducible_across_loaders_and_epochs() -> None:
     first = build_data_loaders(_experiment_datasets(10), batch_size=3, seed=91).training
     second = build_data_loaders(_experiment_datasets(10), batch_size=3, seed=91).training
 
+    assert isinstance(first.sampler, RandomSampler)
+    assert isinstance(second.sampler, RandomSampler)
+    first_initial = first.generator.get_state().clone()
+    second_initial = second.generator.get_state().clone()
+    assert torch.equal(first_initial, second_initial)
     first_epoch_one = _sample_ids(first)
+    first_after_one = first.generator.get_state().clone()
     first_epoch_two = _sample_ids(first)
+    first_after_two = first.generator.get_state().clone()
     second_epoch_one = _sample_ids(second)
+    assert torch.equal(first_after_one, second.generator.get_state())
     second_epoch_two = _sample_ids(second)
+    assert torch.equal(first_after_two, second.generator.get_state())
 
     expected_ids = {f"train:{index:06d}" for index in range(1, 11)}
-    assert set(first_epoch_one) == expected_ids
-    assert len(first_epoch_one) == len(expected_ids)
+    for epoch in (first_epoch_one, first_epoch_two, second_epoch_one, second_epoch_two):
+        assert set(epoch) == expected_ids
+        assert len(epoch) == len(expected_ids)
     assert first_epoch_one == second_epoch_one
     assert first_epoch_two == second_epoch_two
-    assert first_epoch_one != first_epoch_two
+    assert not torch.equal(first_initial, first_after_one)
+    assert not torch.equal(first_after_one, first_after_two)
 
 
 def test_evaluation_loaders_preserve_order_and_cover_every_sample_once() -> None:
