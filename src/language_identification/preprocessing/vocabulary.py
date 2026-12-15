@@ -173,6 +173,10 @@ class CharacterVocabulary:
         """Return the number of vocabulary entries."""
         return self.size
 
+    def __reduce__(self) -> tuple[object, tuple[object, ...]]:
+        """Reconstruct the read-only lookup map from validated serializable state."""
+        return type(self), (self.id_to_token, self.min_frequency)
+
     def get_id(self, character: str) -> int:
         """Return a character's ID, or UNK for a valid unseen code point."""
         if not isinstance(character, str):

@@ -129,6 +129,10 @@ class LanguageLabelEncoder:
         """Return the number of observed language classes."""
         return self.num_classes
 
+    def __reduce__(self) -> tuple[object, tuple[object, ...]]:
+        """Reconstruct the read-only lookup map from validated serializable state."""
+        return type(self), (self.id_to_label,)
+
     def get_id(self, label: str) -> int:
         """Return a known label's ID, raising KeyError for unseen labels."""
         _validate_label_value(label, context="label")
