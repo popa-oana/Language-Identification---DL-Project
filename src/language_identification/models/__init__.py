@@ -8,6 +8,7 @@ __all__ = [
     "CharacterInputEmbedding",
     "SinusoidalPositionalEncoding",
     "scaled_dot_product_attention",
+    "MultiHeadSelfAttention",
 ]
 
 
@@ -17,6 +18,10 @@ def __getattr__(name: str) -> object:
         from language_identification.models.attention import scaled_dot_product_attention
 
         return scaled_dot_product_attention
+    if name == "MultiHeadSelfAttention":
+        from language_identification.models.attention import MultiHeadSelfAttention
+
+        return MultiHeadSelfAttention
     if name in {"CharacterEmbedding", "CharacterInputEmbedding", "SinusoidalPositionalEncoding"}:
         from language_identification.models import embeddings
 
