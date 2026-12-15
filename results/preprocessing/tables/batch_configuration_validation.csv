@@ -1,0 +1,25 @@
+Scope,Partition,Batch size,Maximum length,Samples,Batches,Last batch size,First and final batch,Sampler coverage
+Pilot,training,32,256,8016,251,16,PASS,PASS
+Pilot,training,32,512,8016,251,16,PASS,PASS
+Pilot,training,64,256,8016,126,16,PASS,PASS
+Pilot,training,64,512,8016,126,16,PASS,PASS
+Pilot,training,128,256,8016,63,80,PASS,PASS
+Pilot,training,128,512,8016,63,80,PASS,PASS
+Pilot,validation,32,256,1984,62,32,PASS,PASS
+Pilot,validation,32,512,1984,62,32,PASS,PASS
+Pilot,validation,64,256,1984,31,64,PASS,PASS
+Pilot,validation,64,512,1984,31,64,PASS,PASS
+Pilot,validation,128,256,1984,16,64,PASS,PASS
+Pilot,validation,128,512,1984,16,64,PASS,PASS
+Full,training,32,256,94224,2945,16,PASS,PASS
+Full,training,32,512,94224,2945,16,PASS,PASS
+Full,training,64,256,94224,1473,16,PASS,PASS
+Full,training,64,512,94224,1473,16,PASS,PASS
+Full,training,128,256,94224,737,16,PASS,PASS
+Full,training,128,512,94224,737,16,PASS,PASS
+Full,validation,32,256,23276,728,12,PASS,PASS
+Full,validation,32,512,23276,728,12,PASS,PASS
+Full,validation,64,256,23276,364,44,PASS,PASS
+Full,validation,64,512,23276,364,44,PASS,PASS
+Full,validation,128,256,23276,182,108,PASS,PASS
+Full,validation,128,512,23276,182,108,PASS,PASS

@@ -1,0 +1,5 @@
+Partition,Check scope,Samples checked,Batches checked,Last checked batch size,Tensor and source checks
+training,Complete,94224,2945,16,PASS
+validation,Complete,23276,728,12,PASS
+official_test,First batch,32,1,32,PASS
+non_overlapping_test,First batch,32,1,32,PASS

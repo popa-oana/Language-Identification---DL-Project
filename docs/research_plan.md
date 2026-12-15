@@ -5,7 +5,7 @@
 - **Master's programme:** Software Engineering
 - **Course:** Deep Learning, 2026–2027
 - **Assigned topic:** 5.6 — Language Identification
-- **Status:** Research protocol revised after EDA (13 December 2026; no language identification results yet)
+- **Status:** Research protocol revised after EDA; preprocessing implementation and technical validation completed. Predictive evaluation remains pending.
 
 ## 1. Research scope and motivation
 
@@ -58,13 +58,13 @@ The authoritative assignments are preserved in [train_validation_manifest.csv](.
 
 ### 3.3 Preprocessing and tokenization
 
-The reference text normalization will use Unicode NFC followed by whitespace standardization (`" ".join(text.split())`), preserving case, diacritics, combining marks, punctuation, digits and other original character information. No loaded official training text changed under either operation in the EDA. Both operations are retained for consistency with external input. The quality audit identified unusual characters and samples without letters; no automatic removal of these samples or all Unicode formatting characters is planned. Lowercasing, diacritic removal and other alternatives may be assessed separately. Empty normalized inputs will be rejected or handled explicitly.
+The implemented text normalization uses Unicode NFC followed by whitespace standardization (`" ".join(text.split())`), preserving case, diacritics, combining marks, punctuation, digits and other original character information. No loaded official training text changed under either operation in the EDA. Both operations are retained for consistency with external input. The quality audit identified unusual characters and samples without letters; no automatic removal of these samples or all Unicode formatting characters is planned. Lowercasing, diacritic removal and other alternatives may be assessed separately. Empty normalized inputs will be rejected or handled explicitly.
 
-The Transformer will use Unicode code-point tokens, with a deterministic vocabulary constructed exclusively from the effective fitting partition for the corresponding experiment. A minimum character frequency of one is the reference candidate: the exploratory inventory of 10,806 characters plus padding (`PAD`) and unknown (`UNK`) tokens would require approximately 5.28 MiB for a 128-dimensional FP32 embedding matrix. A global frequency threshold of 10 yielded a corpus-level unknown occurrence rate of 0.0330%, but 3.1239% for Literary Chinese. This motivates avoiding aggressive global filtering; thresholds of two and five remain optional compression candidates. The actual vocabulary size and unknown rates will be measured after fitting, including on validation data. No vocabulary is constructed from the official test or validation partition.
+The validated pipeline uses Unicode code-point tokens, with a deterministic vocabulary constructed exclusively from the effective fitting partition for the corresponding experiment. A minimum character frequency of one is the reference candidate: the exploratory inventory of 10,806 characters plus padding (`PAD`) and unknown (`UNK`) tokens would require approximately 5.28 MiB for a 128-dimensional FP32 embedding matrix. A global frequency threshold of 10 yielded a corpus-level unknown occurrence rate of 0.0330%, but 3.1239% for Literary Chinese. This motivates avoiding aggressive global filtering; thresholds of two and five remain optional compression candidates. Vocabulary sizes and unknown rates were measured on the effective training and validation data. No vocabulary is constructed from the official test or validation partition.
 
 The vocabulary, label mapping, maximum input length and truncation rule will be saved with the model. Padding will be excluded from attention and pooling. The same text normalization and character indexing will be reproduced in JavaScript for browser inference.
 
-The primary maximum sequence length candidate is 512 Unicode code points, with 256 as an efficiency alternative. The EDA found that these limits cover 82.20% and 46.42% of the original official training texts in full, respectively. These are exploratory coverage estimates rather than evidence of classification performance. The final limit will be selected using training/validation data and pilot resource measurements. Truncation rates and their distribution across languages will be reported. Potential identical prefixes created by truncation will be audited separately without using test results to tune the model. FastText receives the same normalized source text; for controlled accuracy comparisons both models will receive the same character-limited text, without additional model-specific content removal. Native unrestricted-input results may be reported separately and clearly labeled.
+The initial maximum sequence length is 512 Unicode code points, selected after comparing it with the 256-character alternative. The EDA found that these limits cover 82.20% and 46.42% of the original official training texts in full, respectively. These are exploratory coverage estimates rather than evidence of classification performance. The initial configuration uses minimum frequency 1, maximum length 512, batch size 32, zero workers, disabled pinning and seed 42. Selection used development data and CPU loading measurements. Truncation rates and prefix collisions were audited by scope and language where applicable. Predictive optimization remains subject to subsequent model validation. FastText receives the same normalized source text; for controlled accuracy comparisons both models will receive the same character-limited text, without additional model-specific content removal. Native unrestricted-input results may be reported separately and clearly labeled.
 
 ## 4. Deep learning methodology
 
@@ -156,13 +156,13 @@ PyCharm is the principal development environment and Colab is the intended GPU t
 
 Each final experiment will record its identifier, UTC execution timestamp, Git commit, dataset checksum and split identifiers, configuration, seed, Python and library versions, hardware/device, training history, evaluation metrics, timing settings and model artifact references. Raw CSV/JSON results will be preserved and figures generated from these results. Checkpoints will be saved to persistent storage during long training runs, with a documented resume procedure.
 
-Automated tests will cover preprocessing, vocabulary consistency, label mapping, attention shapes and masking, pooling, loss/gradient behavior and model serialization. Integration tests will cover a small training run and ONNX/browser parity when those components are introduced. Public notebooks will provide a documented route to reproduce the experiments from a fixed revision of the source code. Dataset and model distribution will respect applicable licenses.
+Automated preprocessing tests cover loading, manifest isolation, normalization, vocabulary consistency, label mapping, tokenization, collation and seeded DataLoaders. Model tests will cover attention shapes and masking, pooling, loss/gradient behavior and model serialization. Integration tests will cover a small training run and ONNX/browser parity when those components are introduced. Public notebooks will provide a documented route to reproduce the experiments from a fixed revision of the source code. Dataset and model distribution will respect applicable licenses.
 
 ## 9. Development milestones and completion criteria
 
 1. Initial environment validation, research plan, dependency configuration and Git setup — completed and published.
-2. Dataset acquisition, integrity checks, exploratory analysis and fixed split preparation — executed and artifacts validated; documentation and publication in progress.
-3. Character tokenizer and Transformer implementation, with unit tests and pilot training — next development milestone.
+2. Dataset acquisition, integrity checks, exploratory analysis and fixed split preparation - executed, documented and artifacts validated.
+3. Character tokenizer and Transformer implementation, with unit tests and pilot training - tokenizer and preprocessing validation completed; Transformer implementation and pilot training remain pending. See [Data Preprocessing](data_preprocessing.md).
 4. Full-scope training where feasible, validation-based selection and held-out evaluation.
 5. FastText baseline and controlled efficiency comparison.
 6. Text-length sensitivity experiments.

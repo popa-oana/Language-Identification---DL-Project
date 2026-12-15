@@ -1,0 +1,5 @@
+Partition,Languages,Minimum support,Maximum support
+training,20,380,413
+validation,20,87,120
+official_test,20,500,500
+non_overlapping_test,20,496,500

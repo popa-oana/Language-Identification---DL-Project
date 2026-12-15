@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id_to_label": [
+    "bul",
+    "cat",
+    "ces",
+    "dan",
+    "deu",
+    "ell",
+    "eng",
+    "fin",
+    "fra",
+    "hun",
+    "ita",
+    "nld",
+    "pol",
+    "por",
+    "ron",
+    "rus",
+    "spa",
+    "swe",
+    "tur",
+    "ukr"
+  ]
+}

@@ -1,0 +1,9 @@
+Validation,Status
+Source labels and normalized hashes,PASS
+Official test overlap indicators,PASS
+Training and validation ID separation,PASS
+Training and validation normalized group separation,PASS
+Development and official test ID separation,PASS
+Ordered non-overlapping test views,PASS
+Pilot-to-full partition consistency,PASS
+EDA artifact integrity,PASS

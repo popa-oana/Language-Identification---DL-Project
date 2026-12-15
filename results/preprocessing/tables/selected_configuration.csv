@@ -1,0 +1,7 @@
+Parameter,Selected value
+min_frequency,1
+max_length,512
+batch_size,32
+num_workers,0
+pin_memory,False
+seed,42

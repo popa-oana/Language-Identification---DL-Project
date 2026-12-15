@@ -1,0 +1,7 @@
+Validation,Status
+Independent experiment mappings,PASS
+Pilot vocabulary contained in full vocabulary,PASS
+Pilot labels contained in full labels,PASS
+Ordered pilot and full source correspondence,PASS
+Shared mappings within each experiment,PASS
+Official and non-overlapping test views,PASS

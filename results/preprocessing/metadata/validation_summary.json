@@ -1,0 +1,53 @@
+{
+  "benchmark_validation": {
+    "comparable_configurations": 10,
+    "successful_memory_runs": 50,
+    "successful_timing_runs": 50,
+    "timing_runs": 50
+  },
+  "dataset_integrity": {
+    "archive_md5_verified": true,
+    "development_hashes_verified": 117500,
+    "eda_artifacts_verified": 62,
+    "fixed_manifests_verified": 4,
+    "full_test_overlap": 3147,
+    "pilot_test_overlap": 11,
+    "source_files_verified": 4,
+    "test_overlap_indicators_verified": 117500
+  },
+  "experimental_artifacts": {
+    "csv_tables": 43,
+    "figure_files": 34,
+    "mapping_and_configuration_files": 6,
+    "unique_figures": 17
+  },
+  "experimental_scopes": {
+    "full": {
+      "non_overlapping_test": 114353,
+      "num_classes": 235,
+      "official_test": 117500,
+      "training": 94224,
+      "validation": 23276
+    },
+    "pilot": {
+      "non_overlapping_test": 9989,
+      "num_classes": 20,
+      "official_test": 10000,
+      "training": 8016,
+      "validation": 1984
+    }
+  },
+  "preprocessing_analysis": {
+    "candidate_tradeoff_configurations": 12,
+    "padding_configurations": 24,
+    "selected_test_partitions": 4
+  },
+  "reproducibility": {
+    "cross_worker_checks": 4,
+    "loader_checks": 8,
+    "mapping_checks": 6,
+    "successful_checks": 18
+  },
+  "schema_version": 1,
+  "status": "PASS"
+}

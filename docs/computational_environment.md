@@ -2,7 +2,7 @@
 
 ## 1. Purpose and status
 
-This document records the environments used for initial development, diagnostic validation and exploratory data analysis (EDA). It does not specify measured minimum system requirements or the final model training environment. The WiLI-2018 exploratory analysis was executed on 12 December 2026 in Google Colab; no language identification model has yet been trained or evaluated. The research protocol is described in [research_plan.md](research_plan.md), the original diagnostic outputs are in [00_environment_setup.ipynb](../notebooks/00_environment_setup.ipynb), and the EDA findings are summarized in [dataset_analysis.md](dataset_analysis.md).
+This document records the environments used for initial development, diagnostic validation, exploratory data analysis (EDA) and preprocessing validation. It does not specify measured minimum system requirements or the final model training environment. The WiLI-2018 exploratory analysis was executed on 12 December 2026 in Google Colab; no language identification model has yet been trained or evaluated. The research protocol is described in [research_plan.md](research_plan.md), the original diagnostic outputs are in [00_environment_setup.ipynb](../notebooks/00_environment_setup.ipynb), and the EDA findings are summarized in [dataset_analysis.md](dataset_analysis.md).
 
 ## 2. Observed initial environments
 
@@ -169,3 +169,18 @@ A complete independent rerun of the notebook in a fresh Colab session remains a 
 ## 9. Reproducibility policy
 
 For each final experiment, preserve the code commit, dataset checksum and fixed split manifests, configuration and seed, device, exact dependency snapshot, metrics and raw outputs. Record Unicode and preprocessing conventions when they affect input representations. Record any environment changes and differences between runs. Matching seeds do not guarantee bitwise-identical results across hardware and library versions. Timing comparisons must use a common benchmark platform and controlled conditions. The initial compatibility checks do not prove that the final model, FastText or ONNX export will work in both environments; those checks belong to later milestones.
+
+## 10. Recorded preprocessing environment
+
+The [preprocessing environment record](../results/preprocessing/metadata/environment.json)
+reports a Colab CPU run with Python 3.13.18, PyTorch 2.14.1+cpu,
+NumPy 2.4.6, pandas 2.2.3 and one PyTorch CPU thread. The recorded
+multiprocessing start method was `fork`. These observations describe
+the loading benchmark environment and do not establish GPU training performance.
+
+To reproduce preprocessing, open [notebook 02](../notebooks/02_data_preprocessing.ipynb)
+in a CPU runtime and run the cells in order. The setup checks out the pinned
+pipeline revision and verifies the dataset and manifests. The
+[technical report](data_preprocessing.md) describes the configuration and
+output inventory. Record runtime differences and save outputs before the
+Colab session ends.

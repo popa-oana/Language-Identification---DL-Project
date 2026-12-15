@@ -1,0 +1,7 @@
+Scope,Check,Status,Checks
+Pilot,Vocabulary and labels,PASS,3
+Full,Vocabulary and labels,PASS,3
+Pilot,Independent loaders,PASS,4
+Full,Independent loaders,PASS,4
+Pilot,Cross-worker consistency,PASS,2
+Full,Cross-worker consistency,PASS,2

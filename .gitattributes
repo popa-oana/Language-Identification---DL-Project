@@ -1,3 +1,4 @@
-# Preserve the original EDA artifact bytes and SHA-256 checksums.
+# Preserve the original experimental artifact bytes and SHA-256 checksums.
 data/splits/** -text
 results/eda/** -text
+results/preprocessing/** -text

@@ -174,11 +174,11 @@ The saved notebook outputs and all 63 exported artifacts passed integrity and co
 
 ## 9. Conclusions and limitations
 
-The EDA establishes a reference preprocessing configuration based on Unicode character-level tokenization, conservative normalization, preservation of character information and a minimum character frequency of one. Input lengths of 512 and 256 remain candidates for validation. Fixed group-aware partitions support fair Transformer–FastText comparisons, while the complementary non-overlap evaluation will help assess the influence of benchmark redundancy.
+The EDA establishes a reference preprocessing configuration based on Unicode character-level tokenization, conservative normalization, preservation of character information and a minimum character frequency of one. The subsequent preprocessing validation compared 512 and 256 and selected 512 as the initial maximum length. Fixed group-aware partitions support fair Transformer–FastText comparisons, while the complementary non-overlap evaluation will help assess the influence of benchmark redundancy.
 
 Important limitations include Wikipedia domain bias, incomplete writing system metadata, uneven textual diversity, conflicting labels, cross-partition overlap, imperfect whitespace-based word counting and the limited representativeness of the pilot. Exact and normalized fingerprint matching cannot rule out semantic similarity, common source articles or overlap introduced by truncation. These limitations will be carried forward into the interpretation of model performance.
 
-The next development stage will implement and test the reusable dataset loader, normalization pipeline and character-level tokenizer. Architectural effectiveness, classification accuracy and quantization performance remain open experimental questions.
+The reusable dataset loader, normalization pipeline and character-level tokenizer have since been implemented and validated. The [preprocessing report](data_preprocessing.md) documents the measured results. Architectural effectiveness, classification accuracy and quantization performance remain open experimental questions.
 
 ## References
 

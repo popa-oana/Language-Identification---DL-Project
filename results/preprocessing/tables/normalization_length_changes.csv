@@ -1,0 +1,5 @@
+Scope,Partition,Samples with length change,Mean length change,Minimum length change,Maximum length change
+Pilot,training,0,0.0,0,0
+Pilot,validation,0,0.0,0,0
+Full,training,0,0.0,0,0
+Full,validation,0,0.0,0,0

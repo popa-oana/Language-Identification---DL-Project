@@ -1,0 +1,443 @@
+{
+  "artifact_count": 86,
+  "artifacts": [
+    {
+      "path": "benchmark/dataloader_runs.csv",
+      "sha256": "adb0c1ab6f20caa476f4d34a12c41c719ffb599073d3657e10ccb5af9198ec66",
+      "size_bytes": 11755
+    },
+    {
+      "path": "benchmark/memory_usage_summary.csv",
+      "sha256": "de8b723e826089ba16d92dffe62183e945cc6170ad41f634edeb053617b17016",
+      "size_bytes": 3495
+    },
+    {
+      "path": "benchmark/performance_summary.csv",
+      "sha256": "cfb72a35da568160d2950589cf6d255e50d8aa523d02e1dfddf9677ed69db2e9",
+      "size_bytes": 5799
+    },
+    {
+      "path": "figures/character_frequency_distribution.pdf",
+      "sha256": "9642e49bf36bfa98dcdf5bd07cd2d1b8e556f5140f19d434f7e7e52cdd48cd5b",
+      "size_bytes": 23796
+    },
+    {
+      "path": "figures/character_frequency_distribution.png",
+      "sha256": "f2e021c65ac8dc7bdf6b45b6528ce5b8a5460962a3433911007af28f5668e754",
+      "size_bytes": 169165
+    },
+    {
+      "path": "figures/dataloader_memory_usage_full.pdf",
+      "sha256": "c0389046dce19ad380b3fd1258d77a42d43b6ed5e437a80979a407198a6ff6c5",
+      "size_bytes": 17071
+    },
+    {
+      "path": "figures/dataloader_memory_usage_full.png",
+      "sha256": "ae6f7e5d9d3d68efa75a5a104dc42e910f01af20fcdd4337431adb153a464221",
+      "size_bytes": 137428
+    },
+    {
+      "path": "figures/dataloader_memory_usage_pilot.pdf",
+      "sha256": "898e686c41d3cea83967219437c352cf5a403ecb1befed57e2e27594f4d970b8",
+      "size_bytes": 17168
+    },
+    {
+      "path": "figures/dataloader_memory_usage_pilot.png",
+      "sha256": "1d7470f91e811af3fa2eb3d915e07ddcbf10ae79faa6d75330067e43293ab3ae",
+      "size_bytes": 138453
+    },
+    {
+      "path": "figures/dataloader_samples_per_second_full.pdf",
+      "sha256": "1f33d3e13602a9aa4bd3036647fe8cc3d8c93e4b7c32f031711f73459e38f906",
+      "size_bytes": 14662
+    },
+    {
+      "path": "figures/dataloader_samples_per_second_full.png",
+      "sha256": "dbc2ba6cfa0d23c9d6645f8038a1516717c61a89d04fa12b6d2cbeb5bc1746d9",
+      "size_bytes": 94379
+    },
+    {
+      "path": "figures/dataloader_samples_per_second_pilot.pdf",
+      "sha256": "5628ff24e0be025540d0878f84565716c5af9f2fd6d50dba57055c32f52999e9",
+      "size_bytes": 14779
+    },
+    {
+      "path": "figures/dataloader_samples_per_second_pilot.png",
+      "sha256": "4f7b54545f15a62f68366985816f0b3420cd80961c77aac24eb2db66f9350f94",
+      "size_bytes": 98561
+    },
+    {
+      "path": "figures/dataloader_valid_tokens_per_second_full.pdf",
+      "sha256": "654806d74e6e3328ad910a5ebcfe596565bde7804fb7e5723bdfac483012c790",
+      "size_bytes": 15107
+    },
+    {
+      "path": "figures/dataloader_valid_tokens_per_second_full.png",
+      "sha256": "6bec0692c7d530b66d0b8ad22d9cbbab70e776d79958ca05d680430e528d538a",
+      "size_bytes": 113220
+    },
+    {
+      "path": "figures/dataloader_valid_tokens_per_second_pilot.pdf",
+      "sha256": "0ee77d80aaa4874724475f7a9f526ddea54dfd215df743093791f6bcd4181030",
+      "size_bytes": 15403
+    },
+    {
+      "path": "figures/dataloader_valid_tokens_per_second_pilot.png",
+      "sha256": "fa6757967251da5e5771d2952987d9b3cbf2b10485efee107cd278179ec5f00b",
+      "size_bytes": 119262
+    },
+    {
+      "path": "figures/normalized_sequence_length_ecdf.pdf",
+      "sha256": "4abad90cbf8cb6463be7cf39e246e9bc8deacd3d3057b7fed2cf89fa244ae9e1",
+      "size_bytes": 60763
+    },
+    {
+      "path": "figures/normalized_sequence_length_ecdf.png",
+      "sha256": "03239f09ba2be89449a0f8684b26e88f80d99a0d2b423dcc1f0103a5d0d8d7ac",
+      "size_bytes": 175004
+    },
+    {
+      "path": "figures/padding_by_batch_size.pdf",
+      "sha256": "d9befdabc86775dd4e65cb5e2a25819d7b51beb452173a0f7c13d23076b1679b",
+      "size_bytes": 20414
+    },
+    {
+      "path": "figures/padding_by_batch_size.png",
+      "sha256": "110525c3b04b32ad22d3d39ad20ba9f62fb00c9004bd2f9465522d5e1b398c6a",
+      "size_bytes": 151812
+    },
+    {
+      "path": "figures/padding_by_maximum_length.pdf",
+      "sha256": "93e05961e16e29c28ce78f87d14ae1ffe5dc35fbed201fdf1ea3c33352a7ef58",
+      "size_bytes": 21559
+    },
+    {
+      "path": "figures/padding_by_maximum_length.png",
+      "sha256": "dc6015a9a62cafc1b5eddeb63e6ff767015e7430d0c845002d940bad39e0abc5",
+      "size_bytes": 254790
+    },
+    {
+      "path": "figures/time_to_first_batch_full.pdf",
+      "sha256": "9e1df8e261642e4d95fe7127bd4869b36426cf7bbe96b8e051eeb95d7e466757",
+      "size_bytes": 14232
+    },
+    {
+      "path": "figures/time_to_first_batch_full.png",
+      "sha256": "822e23f73d5816288bba280d5035154438e1f00d17c37c7da03fb1803e463926",
+      "size_bytes": 86360
+    },
+    {
+      "path": "figures/time_to_first_batch_pilot.pdf",
+      "sha256": "de235ef37c5ab497011c629e4cb55dce70cc9ea91e086536c0f4e44f2467510f",
+      "size_bytes": 14596
+    },
+    {
+      "path": "figures/time_to_first_batch_pilot.png",
+      "sha256": "6f438c1dd6ff4afda9c46aea844da1b7dace2ce25a80e9d708d804870d0afa5c",
+      "size_bytes": 95661
+    },
+    {
+      "path": "figures/token_retention_by_language.pdf",
+      "sha256": "6f594008cc9ddc00b80fdcbe04af10386f6268fd81c0eaab62a0218a734ccd52",
+      "size_bytes": 14841
+    },
+    {
+      "path": "figures/token_retention_by_language.png",
+      "sha256": "90229e355c8de11ccb2ce31ece39ab9659a6a0e1ad7a324755fc592a09082c14",
+      "size_bytes": 93063
+    },
+    {
+      "path": "figures/truncation_rate_by_maximum_length.pdf",
+      "sha256": "952904fa7e5b93fc3b8b5f94d4fde1cfb63ee555361e759a19dd948f2bdc0d03",
+      "size_bytes": 16310
+    },
+    {
+      "path": "figures/truncation_rate_by_maximum_length.png",
+      "sha256": "ef5b7cac73700330fccd81457faaf77752120a65b85934c5ce23ee1703288eca",
+      "size_bytes": 252909
+    },
+    {
+      "path": "figures/unknown_token_rate_by_language.pdf",
+      "sha256": "e99ab40533461e593ae7975b322902fa809aeebf086777e40210763d458b1be6",
+      "size_bytes": 16186
+    },
+    {
+      "path": "figures/unknown_token_rate_by_language.png",
+      "sha256": "cbe4a9d49aab0b598352b583e50f92ffa01e9934fc2b4bab3956783f608fb440",
+      "size_bytes": 106460
+    },
+    {
+      "path": "figures/unknown_token_rate_by_minimum_frequency.pdf",
+      "sha256": "53b1c67d5624630fcdfe46e0f4ae97e53b6023c1bc57b1c185f162a48ee88520",
+      "size_bytes": 15210
+    },
+    {
+      "path": "figures/unknown_token_rate_by_minimum_frequency.png",
+      "sha256": "c9e433e91e2369b87eec920c5bff02a5dbe73e0a61cd109af4f02f0cd4515c8e",
+      "size_bytes": 175548
+    },
+    {
+      "path": "figures/vocabulary_size_by_minimum_frequency.pdf",
+      "sha256": "8034b834c97faa33e5d6067bd34a22ce17e6c121729f4b5101611f8aac02ca06",
+      "size_bytes": 14049
+    },
+    {
+      "path": "figures/vocabulary_size_by_minimum_frequency.png",
+      "sha256": "6537293e4ee8e5fd60c7574571bab96a075cb3748642f5a922108e595a1e8a15",
+      "size_bytes": 131631
+    },
+    {
+      "path": "full/label_encoder.json",
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c",
+      "size_bytes": 2655
+    },
+    {
+      "path": "full/preprocessing_config.json",
+      "sha256": "0120c31a20003923c6063aafc0bec1c9598bd7fd85e936e7fee7f2ca243db3e6",
+      "size_bytes": 598
+    },
+    {
+      "path": "full/vocabulary.json",
+      "sha256": "de120bf463cbbcf5c0e717a2b4bc419c51c34c49f6e0d94d4a5e17c7f8b02a22",
+      "size_bytes": 112918
+    },
+    {
+      "path": "metadata/environment.json",
+      "sha256": "16f4362df0269de304b7132675ffe4cacc59afb1a2dabaad7a1065c839f18799",
+      "size_bytes": 781
+    },
+    {
+      "path": "metadata/experiment_config.json",
+      "sha256": "1a52520f98e1319b4464c784694c74255ff0c9505def1c1fb3927e31447322fb",
+      "size_bytes": 4447
+    },
+    {
+      "path": "metadata/validation_summary.json",
+      "sha256": "df17d7fbaee7968ef6b4fb8c5fb8352a41eb62471b757c548cac9d2ce5ec7cba",
+      "size_bytes": 1313
+    },
+    {
+      "path": "pilot/label_encoder.json",
+      "sha256": "06977dc2fee162eb44e9ea9b3eb7170a8ef312fe13d5feed1c631b406d868cb1",
+      "size_bytes": 269
+    },
+    {
+      "path": "pilot/preprocessing_config.json",
+      "sha256": "5281bebcc5618af745265630e65f358ddc4849f0903069430e1a656a31481502",
+      "size_bytes": 596
+    },
+    {
+      "path": "pilot/vocabulary.json",
+      "sha256": "60b259c3e5fff1630bd4c8f3ed634f05294db9b0ccd23ff452ed4bc2c4251c0f",
+      "size_bytes": 6984
+    },
+    {
+      "path": "tables/batch_configuration_validation.csv",
+      "sha256": "93cfd54b6f231c1250a0023aa500d37a5af5f9da25fd88476129aec0b47c4a61",
+      "size_bytes": 1199
+    },
+    {
+      "path": "tables/batch_size_sequence_comparison.csv",
+      "sha256": "32be77564c48e7e838fb68a46332f0883b9e29370011e2e31adffb4bf7efabcd",
+      "size_bytes": 1968
+    },
+    {
+      "path": "tables/character_frequency_summary.csv",
+      "sha256": "fa3819fab6ae0a0cdb41446dffb8d0a5de5bd1ab2da13bd518382877379c2407",
+      "size_bytes": 146
+    },
+    {
+      "path": "tables/cross_worker_summary.csv",
+      "sha256": "acf102dce66a27c4104262c962a72416b641793c92aa20e77b0396a311008698",
+      "size_bytes": 890
+    },
+    {
+      "path": "tables/full_batch_validation.csv",
+      "sha256": "e09c157d3deab50493f39937ced8c34e0c47fe3f3c439ea17e1f4adbff13d96b",
+      "size_bytes": 263
+    },
+    {
+      "path": "tables/full_character_frequencies.csv",
+      "sha256": "5bc7a3c3b1e0b9be1cbe61b0c052a5fd885c184519eed30b8a2054fc97256ad8",
+      "size_bytes": 600953
+    },
+    {
+      "path": "tables/full_class_support.csv",
+      "sha256": "d03dacb7fce0074cc6173425bd091a8298dec8cd1697aedb1e0964a4676a7e0a",
+      "size_bytes": 153
+    },
+    {
+      "path": "tables/full_dataset_validation.csv",
+      "sha256": "cb1ef0d0921baae445897f86e800609b728a8978930ecee09852cc18e0078274",
+      "size_bytes": 231
+    },
+    {
+      "path": "tables/full_partition_summary.csv",
+      "sha256": "96028370820c048148501abb4a07e205edee4a509f79329e3d0c9f454d31245c",
+      "size_bytes": 204
+    },
+    {
+      "path": "tables/loader_reproducibility.csv",
+      "sha256": "101675eb98a0faa44e0cacd13f9c8737de0eb450adcd0fed7c4743f83a98ba44",
+      "size_bytes": 739
+    },
+    {
+      "path": "tables/mapping_reproducibility.csv",
+      "sha256": "5d247b49213956023087a91559b0a43c80abb17a6089ac841a98b183e45ce77b",
+      "size_bytes": 920
+    },
+    {
+      "path": "tables/normalization_length_changes.csv",
+      "sha256": "cfb52d6bc465c9edce7fd554d9f943785b15cf0503c106f348f53da7cc14a66e",
+      "size_bytes": 208
+    },
+    {
+      "path": "tables/padding_batch_details.csv",
+      "sha256": "e6c11ce5dd48e86c366d3a56356e941c41ad38c792874b2ad55da48c420bad49",
+      "size_bytes": 938898
+    },
+    {
+      "path": "tables/padding_efficiency_summary.csv",
+      "sha256": "9377ff9b5821d54171f2be564ace62fefc59c34e595e665d8154a77424f24b6d",
+      "size_bytes": 4380
+    },
+    {
+      "path": "tables/partition_consistency.csv",
+      "sha256": "8dabaab2f4e1d698563916c1b57e9d3976bb259f639b650c86724baf66d5f56d",
+      "size_bytes": 355
+    },
+    {
+      "path": "tables/per_language_lengths.csv",
+      "sha256": "1fe67446fcb8010daea59eb833a5acbbc054a2e15e8764a5de25b819146df14b",
+      "size_bytes": 132998
+    },
+    {
+      "path": "tables/per_language_truncation.csv",
+      "sha256": "c2a12e30c2e02e96ecc1c0ff18563429de3823840f16ef7f153f6ddba70c6eeb",
+      "size_bytes": 137799
+    },
+    {
+      "path": "tables/per_language_unknown.csv",
+      "sha256": "58b8325e35c960167ceef1407827ae2d6130d34c6917b2934ace9d753ceebd7e",
+      "size_bytes": 315259
+    },
+    {
+      "path": "tables/pilot_batch_validation.csv",
+      "sha256": "d93e5c80374d3a2184d321e78b40c189cd4ce0fff3709ddc8c6df031df1de516",
+      "size_bytes": 259
+    },
+    {
+      "path": "tables/pilot_character_frequencies.csv",
+      "sha256": "47db4356bb6b055e207913acf14143c945216077a10a7473ea5bd27d776cab39",
+      "size_bytes": 39045
+    },
+    {
+      "path": "tables/pilot_class_support.csv",
+      "sha256": "7ecd226acc20c94287cc3c27e5f226be3f783396b5496cd45a8d28fdf459d36a",
+      "size_bytes": 150
+    },
+    {
+      "path": "tables/pilot_dataset_validation.csv",
+      "sha256": "a346e6394a2c1809a8c1b1752dccb0fecc4a81b0db2b6e51cd824f67d4820b38",
+      "size_bytes": 221
+    },
+    {
+      "path": "tables/pilot_partition_summary.csv",
+      "sha256": "867fa7381ffb217dd8f8fbb38cffd3a94c672645272fac5d45b22c5810425534",
+      "size_bytes": 190
+    },
+    {
+      "path": "tables/pipeline_consistency.csv",
+      "sha256": "f4d37433be7781ae7c8b2a743399ad25d9474e1401397b0707167dd7dd01786a",
+      "size_bytes": 288
+    },
+    {
+      "path": "tables/prefix_collision_summary.csv",
+      "sha256": "79682b576222cda6cec5976fea8b0260d387ec09a5acbc8e9d245b60925e8375",
+      "size_bytes": 757
+    },
+    {
+      "path": "tables/preprocessing_tradeoff_summary.csv",
+      "sha256": "d3bc7e708e9284fa66256e46490f8829865e55608fb31958704c5a13fb0fab04",
+      "size_bytes": 6235
+    },
+    {
+      "path": "tables/raw_dataset_summary.csv",
+      "sha256": "eba7563867e12a9542415dfab237bb3636c40bf60abfc4afafe0c62d505d7768",
+      "size_bytes": 183
+    },
+    {
+      "path": "tables/reproducibility_validation_summary.csv",
+      "sha256": "850bcbb1aee4993dd210e455dbdaa5b00b1282eb29b75bf4e97ccdfad40eb966",
+      "size_bytes": 235
+    },
+    {
+      "path": "tables/selected_configuration.csv",
+      "sha256": "a674172129888c67a5d8eb8af1b9fdb4921e1cf0b9fc0f34f37ca6d1b39cc779",
+      "size_bytes": 109
+    },
+    {
+      "path": "tables/selected_tradeoff_summary.csv",
+      "sha256": "edce0e5e348f7d1cfccd9ef34cd3200704659e0ee5923a3059c0fae03a6e8f91",
+      "size_bytes": 1885
+    },
+    {
+      "path": "tables/sequence_length_summary.csv",
+      "sha256": "d47f114911c4d07fd2845c77c3470f0b1fc57226613874abe942b4fadf49b66c",
+      "size_bytes": 1017
+    },
+    {
+      "path": "tables/test_per_language_truncation.csv",
+      "sha256": "4f0838a126ab66c3fac7279198d24c51f5b927c2547bc4c7726b273e161cbdc7",
+      "size_bytes": 65820
+    },
+    {
+      "path": "tables/test_per_language_unknown.csv",
+      "sha256": "48e6d623b7d559f237ef75b2c6fadd28f3ea398ea24dabbdb070f7da094d8b6a",
+      "size_bytes": 82542
+    },
+    {
+      "path": "tables/test_sequence_length_summary.csv",
+      "sha256": "f34602357dc9ea1edfeb5351e224b0cefd4c4a0f96b1b64ec9cf530ac2544f1f",
+      "size_bytes": 1155
+    },
+    {
+      "path": "tables/test_truncation_summary.csv",
+      "sha256": "a77493ee19c6df3e9154701fe945e79e061be5e92052f8161148fd50aa67ca1b",
+      "size_bytes": 817
+    },
+    {
+      "path": "tables/test_unknown_statistics.csv",
+      "sha256": "310ed0a46264f1b693f47766b06c812fe3d3cf5d9ca783ce76ba4f33dc3ba827",
+      "size_bytes": 1184
+    },
+    {
+      "path": "tables/truncation_summary.csv",
+      "sha256": "ba3efe86f84beb721ecf526a93fe532d2595b64ddc6cbe3d5598d9c1de262df3",
+      "size_bytes": 1404
+    },
+    {
+      "path": "tables/unknown_statistics.csv",
+      "sha256": "35f93c08b5aeff111b3602f8542371aac80448e9a773ff4d90172030a76f5c74",
+      "size_bytes": 4045
+    },
+    {
+      "path": "tables/vocabulary_comparison.csv",
+      "sha256": "67dbb069a8aa3fd3993dcd4aabc1ace7f3ce61a746caad7f90fb2d2e510214fc",
+      "size_bytes": 593
+    },
+    {
+      "path": "tables/vocabulary_tradeoff.csv",
+      "sha256": "75ebd09748a597f265cf1f764f34fba0530c8825bcce2616b845e699895c43e3",
+      "size_bytes": 940
+    }
+  ],
+  "checksum_algorithm": "SHA-256",
+  "created_at_utc": "2026-12-15T18:22:15.827484+00:00",
+  "dataset_md5": "3dc5bd41587811ad6b0d04ae2f235f84",
+  "dataset_source": "https://zenodo.org/records/841984/files/wili-2018.zip?download=1",
+  "notebook_source_commit": null,
+  "path_base": "results/preprocessing",
+  "pipeline_commit": "1ca37f0991711099d919a87f45c3eb920caae90c",
+  "schema_version": 1
+}

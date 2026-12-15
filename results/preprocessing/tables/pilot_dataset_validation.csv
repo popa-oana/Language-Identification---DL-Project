@@ -1,0 +1,5 @@
+Partition,Expected samples,Observed samples,Shared mappings,Source order and labels
+training,8016,8016,PASS,PASS
+validation,1984,1984,PASS,PASS
+official_test,10000,10000,PASS,PASS
+non_overlapping_test,9989,9989,PASS,PASS

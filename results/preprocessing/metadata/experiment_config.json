@@ -1,0 +1,165 @@
+{
+  "benchmark": {
+    "configurations": [
+      {
+        "batch_size": 32,
+        "max_length": 512,
+        "num_workers": 0
+      },
+      {
+        "batch_size": 64,
+        "max_length": 512,
+        "num_workers": 0
+      },
+      {
+        "batch_size": 128,
+        "max_length": 512,
+        "num_workers": 0
+      },
+      {
+        "batch_size": 32,
+        "max_length": 256,
+        "num_workers": 0
+      },
+      {
+        "batch_size": 32,
+        "max_length": 512,
+        "num_workers": 2
+      }
+    ],
+    "device": "cpu",
+    "memory_measurement": "separate_sampled_rss",
+    "memory_sampling_interval_batches": 16,
+    "memory_unit": "MiB",
+    "min_frequency": 1,
+    "multiprocessing": {
+      "Available methods": "fork, spawn, forkserver",
+      "PyTorch version": "2.14.1+cpu",
+      "Start method": "fork"
+    },
+    "partition": "validation",
+    "repetitions": 5,
+    "steady_state_intervals": {
+      "full": {
+        "end": 23168,
+        "measured_samples": 21888,
+        "start": 1280
+      },
+      "pilot": {
+        "end": 1920,
+        "measured_samples": 640,
+        "start": 1280
+      }
+    },
+    "warmup_batches": 10
+  },
+  "candidate_configuration": {
+    "batch_size": [
+      32,
+      64,
+      128
+    ],
+    "max_length": [
+      256,
+      512
+    ],
+    "min_frequency": [
+      1,
+      2,
+      5
+    ],
+    "num_workers": [
+      0,
+      2
+    ]
+  },
+  "dataset": {
+    "archive_md5": "3dc5bd41587811ad6b0d04ae2f235f84",
+    "eda_manifest_sha256": "0ec0a3b930c664721ee727de5b2654babdec2b3ba62004635ba0593069a6b141",
+    "manifest_checksums": {
+      "data/splits/pilot_test_manifest.csv": {
+        "sha256": "071acccd8c4afb34e377000645fdc8a011a802f21ccb9349d1df12531981f5a9",
+        "size_bytes": 220032
+      },
+      "data/splits/pilot_train_validation_manifest.csv": {
+        "sha256": "f3c84bc15ff7286d98481798d6f84cd54c8b6231b7d52958f2ec8ef540f4e379",
+        "size_bytes": 889962
+      },
+      "data/splits/test_overlap_manifest.csv": {
+        "sha256": "924844dace2cc4757377ef698b6c5ae496ce86654d1dc0b97ba158b922c3cd64",
+        "size_bytes": 2111890
+      },
+      "data/splits/train_validation_manifest.csv": {
+        "sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832",
+        "size_bytes": 10466922
+      }
+    },
+    "name": "WiLI-2018",
+    "official_test_samples": 117500,
+    "official_training_samples": 117500,
+    "source": "https://zenodo.org/records/841984/files/wili-2018.zip?download=1",
+    "source_file_sha256": {
+      "x_test.txt": "c06db2b42ae5a29428aca5ab9505c5117cbdeb82538eb1b087f55a6627c45556",
+      "x_train.txt": "afac7e069450ec7ac2995c7b8203ae9445404a68dbc7a66fedb0f64d3720a12e",
+      "y_test.txt": "2fbc58bc6f34c8cea1587396d82986a2637adf5ecb2b5cbd8f2a20be0f81ad11",
+      "y_train.txt": "bd0d63a9ab19cb15594588d1bb1b43c4b1b39d7f102656a391c259ca862e0753"
+    }
+  },
+  "experimental_scopes": {
+    "full": {
+      "non_overlapping_test": 114353,
+      "num_classes": 235,
+      "official_test": 117500,
+      "training": 94224,
+      "validation": 23276
+    },
+    "pilot": {
+      "non_overlapping_test": 9989,
+      "num_classes": 20,
+      "official_test": 10000,
+      "training": 8016,
+      "validation": 1984
+    }
+  },
+  "figures": {
+    "export_dpi": 300,
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "primary_color": "#527A86",
+    "secondary_color": "#B57648"
+  },
+  "notebook": "notebooks/02_data_preprocessing.ipynb",
+  "notebook_source_commit": null,
+  "pipeline_commit": "1ca37f0991711099d919a87f45c3eb920caae90c",
+  "project": "Language Identification",
+  "reference_configuration": {
+    "batch_size": 32,
+    "max_length": 512,
+    "min_frequency": 1,
+    "num_workers": 0,
+    "pin_memory": false
+  },
+  "repository_url": "https://github.com/popa-oana/Language-Identification---DL-Project.git",
+  "schema_version": 1,
+  "seed": 42,
+  "selected_configuration": {
+    "batch_size": 32,
+    "max_length": 512,
+    "min_frequency": 1,
+    "num_workers": 0,
+    "pin_memory": false
+  },
+  "selection_basis": [
+    "Training-only character coverage",
+    "Validation unknown token rates",
+    "Validation sequence length and token retention",
+    "Dynamic padding efficiency",
+    "CPU DataLoader performance",
+    "Reproducibility validation"
+  ],
+  "selection_status": "initial_training_configuration",
+  "test_used_for_configuration_selection": false,
+  "topic": "5.6 Language Identification"
+}

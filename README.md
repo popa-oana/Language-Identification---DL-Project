@@ -56,7 +56,7 @@ Transformer operating at character level.
 
 The architecture is intended to include:
 
-- Character-level tokenization;
+- Character-level tokenization through the validated preprocessing pipeline;
 - Trainable character embeddings;
 - Positional encoding;
 - Multi-head self-attention;
@@ -68,15 +68,19 @@ The architecture is intended to include:
 The exploratory data analysis supports NFC normalization,
 whitespace standardization and preservation of letter case,
 diacritics, combining marks, punctuation and digits.
-The reference tokenizer will use PAD and UNK tokens and
-retain all characters observed in the effective training
-subset (minimum frequency 1).
+The implemented character tokenizer uses PAD and UNK tokens and
+retains all characters observed in the effective training subset
+at the selected minimum frequency of one.
 
-A maximum sequence length of 512 Unicode code points is
-the primary candidate, with 256 as an efficiency alternative.
+Preprocessing validation selected an initial maximum sequence length
+of 512 Unicode code points, with 256 evaluated as an efficiency alternative.
 The final architecture and hyperparameters will be
 established through preliminary experiments and
 validation results.
+
+The preprocessing pipeline has been validated on the pilot and full
+WiLI-2018 partitions. Its initial configuration is documented under
+[Preprocessing and Reproduction](#preprocessing-and-reproduction).
 
 ## 4. Dataset
 
@@ -268,6 +272,10 @@ recorded in `requirements-local-lock.txt`.
 
 ### Supporting Documentation
 
+- [Data Preprocessing](docs/data_preprocessing.md)
+- [Software Quality](docs/software_quality.md)
+- [Preprocessing Notebook](notebooks/02_data_preprocessing.ipynb)
+- [Preprocessing Export Inventory](results/preprocessing/export_manifest.json)
 - [Research Plan](docs/research_plan.md)
 - [Dataset Analysis](docs/dataset_analysis.md)
 - [Computational Environment and Setup Instructions](docs/computational_environment.md)
@@ -338,35 +346,57 @@ When reading language identifiers with Pandas, use
 language label `nan`. Convert boolean fields separately.
 
 The notebook and exported results have undergone static
-integrity and consistency checks. Full re-execution in a fresh
-Colab runtime remains to be verified before final submission.
+integrity and consistency checks. The recorded execution and
+integrated artifacts have been audited. A fresh-runtime rerun
+can be used to check reproducibility on a future Colab image.
 Differences in software versions may affect regenerated
 partitions and outputs; the preserved manifests remain the
 reference for model comparisons.
 
+### Preprocessing and Reproduction
+
+[02 — Data Preprocessing](notebooks/02_data_preprocessing.ipynb) records the
+pilot and full validation. At minimum frequencies 1, 2 and 5, vocabulary
+sizes are 679, 466 and 379 for pilot and 10,363, 8,768 and 6,993 for full.
+The initial configuration uses
+`min_frequency=1`, `max_length=512`, `batch_size=32`, `num_workers=0`, `pin_memory=False` and
+`seed=42`. Predictive optimization remains pending.
+
+The consolidated suite passed 531 tests. Recorded statement, branch and
+combined coverage were 96.95%, 93.75% and 95.99%. The preprocessing export
+contains 87 files including the inventory.
+
+To reproduce preprocessing, open notebook 02 in a Colab CPU runtime and run
+the cells in order. Setup verifies the pinned pipeline revision and obtains
+the official dataset outside the checkout. Save the executed notebook and
+exports before the runtime ends. Timings and runtime versions may differ.
+See [Data Preprocessing](docs/data_preprocessing.md) for the protocol and
+[Software Quality](docs/software_quality.md) for coverage provenance.
+
 ### Current Repository Structure
 
 ```text
-.
-├── data/
-│   └── splits/                  # Fixed experimental manifests
-├── docs/                       # Research, environment and dataset documentation
-├── notebooks/
-│   ├── 00_environment_setup.ipynb
-│   └── 01_dataset_analysis.ipynb
-├── results/
-│   ├── environment/             # Initial environment validation
-│   └── eda/
-│       ├── figures/             # Scientific figures (PNG and PDF)
-│       ├── tables/              # Statistical tables and metadata
-│       └── export_manifest.json
-├── scripts/
-│   └── check_environment.py
-├── .gitignore
-├── pyproject.toml
-├── README.md
-├── requirements.txt
-└── requirements-local-lock.txt
+data/splits/                     # Fixed experimental manifests
+docs/                            # Research, environment and technical reports
+notebooks/
+  00_environment_setup.ipynb
+  01_dataset_analysis.ipynb
+  02_data_preprocessing.ipynb
+src/language_identification/
+  data/                          # Loading, manifests, datasets and batching
+  preprocessing/                 # Normalization, mappings and tokenization
+  language_codes.py              # Label validation
+tests/
+  unit/
+  integration/
+results/
+  environment/                   # Initial diagnostics
+  eda/                           # EDA tables, figures and inventory
+  preprocessing/                 # Validated mappings, tables, figures and metadata
+scripts/check_environment.py
+pyproject.toml
+requirements.txt
+requirements-local-lock.txt
 ```
 
 ## 9. Development Roadmap
@@ -389,7 +419,7 @@ reference for model comparisons.
 - [x] Group-aware experimental partitioning
 - [x] Pilot dataset definition
 - [x] EDA documentation and reference artifact preservation
-- [ ] Text preprocessing and tokenization
+- [x] Text preprocessing, tokenization and technical validation
 - [ ] Transformer implementation
 - [ ] Model training and evaluation
 - [ ] FastText baseline
@@ -427,16 +457,10 @@ reference for model comparisons.
 
 ## Project Status
 
-Under development — research methodology specification,
-initial computational environment validation and exploratory
-data analysis completed. The experimental partitions and
-pilot dataset have been established, and the reference EDA
-artifacts have been preserved.
+Stage 4 is complete for preprocessing implementation and technical validation.
+The [preprocessing report](docs/data_preprocessing.md) and
+[notebook 02](notebooks/02_data_preprocessing.ipynb) document the validated pipeline.
 
-The next development stage focuses on reusable dataset
-loading, text preprocessing, character-level tokenization
-and automated tests. No language identification model has
-been trained or evaluated yet.
-
-The implementation and experimental results will be
-documented progressively throughout the development process.
+Transformer implementation, training, FastText comparison, quantization and
+browser inference remain planned. No language identification model has been
+trained or evaluated in the preprocessing stage.

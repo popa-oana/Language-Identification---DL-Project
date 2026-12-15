@@ -1,0 +1,27 @@
+{
+  "attention_mask": {
+    "padding": false,
+    "valid_token": true
+  },
+  "batch_size": 32,
+  "max_length": 512,
+  "min_frequency": 1,
+  "normalization": {
+    "preserve_case": true,
+    "unicode_form": "NFC",
+    "whitespace": "collapse_and_strip"
+  },
+  "num_classes": 235,
+  "num_workers": 0,
+  "pad_id": 0,
+  "padding": "dynamic_right",
+  "pin_memory": false,
+  "pipeline_commit": "1ca37f0991711099d919a87f45c3eb920caae90c",
+  "schema_version": 1,
+  "scope": "full",
+  "seed": 42,
+  "tokenization": "unicode_code_point",
+  "truncation": "prefix",
+  "unk_id": 1,
+  "vocabulary_size": 10363
+}

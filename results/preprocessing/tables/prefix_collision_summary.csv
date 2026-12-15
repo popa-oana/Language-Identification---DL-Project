@@ -1,0 +1,13 @@
+Scope,Minimum frequency,Maximum length,Validation samples,Exact prefix matches,Exact prefix match rate,Distinct shared prefixes,Same-label matches,Different-label matches,Additional UNK matches,Additional UNK match rate
+Pilot,1,256,1984,0,0.0,0,0,0,0,0.0
+Pilot,1,512,1984,0,0.0,0,0,0,0,0.0
+Pilot,2,256,1984,0,0.0,0,0,0,0,0.0
+Pilot,2,512,1984,0,0.0,0,0,0,0,0.0
+Pilot,5,256,1984,0,0.0,0,0,0,0,0.0
+Pilot,5,512,1984,0,0.0,0,0,0,0,0.0
+Full,1,256,23276,14,0.0006014779171678983,11,12,2,0,0.0
+Full,1,512,23276,1,4.296270836913559e-05,1,1,0,0,0.0
+Full,2,256,23276,14,0.0006014779171678983,11,12,2,0,0.0
+Full,2,512,23276,1,4.296270836913559e-05,1,1,0,0,0.0
+Full,5,256,23276,14,0.0006014779171678983,11,12,2,0,0.0
+Full,5,512,23276,1,4.296270836913559e-05,1,1,0,0,0.0

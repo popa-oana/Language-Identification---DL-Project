@@ -1,0 +1,27 @@
+{
+  "architecture": "x86_64",
+  "cpu_logical_cores": 2,
+  "cpu_physical_cores": 1,
+  "cuda_available": false,
+  "disk_available_bytes": 115524009984,
+  "disk_total_bytes": 115658190848,
+  "notebook_source_commit": null,
+  "operating_system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "package_versions": {
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "psutil": "5.9.5",
+    "seaborn": "0.13.2",
+    "torch": "2.14.1+cpu"
+  },
+  "pipeline_commit": "1ca37f0991711099d919a87f45c3eb920caae90c",
+  "python_version": "3.13.18",
+  "ram_available_bytes": 11888238592,
+  "ram_total_bytes": 13605818368,
+  "seed": 42,
+  "selected_device": "cpu",
+  "timestamp_utc": "2026-12-15T17:17:10.527142+00:00",
+  "torch_cpu_threads": 1,
+  "unicode_version": "15.1.0"
+}
