@@ -1,4 +1,4 @@
-"""Masked sequence pooling and a linear logits classification head."""
+"""Masked mean pooling, a linear classification head and a complete character Transformer classifier."""
 
 from __future__ import annotations
 

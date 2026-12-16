@@ -106,7 +106,7 @@ def test_nonfinite_inputs_are_not_silently_sanitized() -> None:
 @pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
 def test_pytorch_reference_and_gradients(dtype) -> None:
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(29)
+        torch.random.default_generator.manual_seed(29)
         tensors = [torch.randn(2, 3, 4, 5, dtype=dtype, requires_grad=True) for _ in range(3)]
     q, k, v = tensors
     mask = torch.tensor([[True, True, False, True], [False, True, True, False]])
@@ -123,7 +123,7 @@ def test_pytorch_reference_and_gradients(dtype) -> None:
 
 def test_gradcheck_and_masked_gradients() -> None:
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(12)
+        torch.random.default_generator.manual_seed(12)
         tensors = tuple(torch.randn(1, 2, 3, 2, dtype=torch.float64, requires_grad=True)
                         for _ in range(3))
     mask = torch.tensor([[True, False, True]])
@@ -142,7 +142,7 @@ def test_gradcheck_and_masked_gradients() -> None:
 
 def test_padding_invariance_with_nonzero_values() -> None:
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(7)
+        torch.random.default_generator.manual_seed(7)
         q, k, v = (torch.randn(2, 2, 3, 4, dtype=torch.float64) for _ in range(3))
         extra = [torch.randn(2, 2, 2, 4, dtype=torch.float64) + 10 for _ in range(3)]
     mask = torch.tensor([[True, True, False], [True, False, True]])
@@ -166,9 +166,9 @@ def test_dropout_matches_pytorch_without_renormalization() -> None:
     mask = torch.tensor([[True, False, True]])
     _, weights = scaled_dot_product_attention(q, q, v, mask, return_weights=True)
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(17)
+        torch.random.default_generator.manual_seed(17)
         dropped = F.dropout(weights, p=0.5, training=True)
-        torch.manual_seed(17)
+        torch.random.default_generator.manual_seed(17)
         output, returned = scaled_dot_product_attention(q, q, v, mask, dropout_p=0.5,
                                                          training=True, return_weights=True)
     torch.testing.assert_close(output, dropped @ v)
@@ -260,11 +260,15 @@ def test_invalid_control_flags(inputs, field, value) -> None:
 def test_cuda_attention_and_gradients(inputs) -> None:
     q, k, v = (tensor.cuda().requires_grad_() for tensor in inputs[:3])
     mask = inputs[3].cuda()
+    mask[:, 1] = False
     out = scaled_dot_product_attention(q, k, v, mask)
-    assert out.device.type == "cuda"
+    assert out.device == q.device and torch.isfinite(out).all()
     out.sum().backward()
     for tensor in (q, k, v):
-        assert tensor.grad is not None and torch.isfinite(tensor.grad).all()
+        assert tensor.grad is not None and tensor.grad.device == q.device
+        assert torch.isfinite(tensor.grad).all()
+    for tensor in (k, v):
+        assert torch.count_nonzero(tensor.grad.transpose(1, 2)[~mask]) == 0
 
 
 # Multi-head self-attention tests
@@ -316,9 +320,9 @@ def test_mha_controlled_scalar_reference() -> None:
 def test_mha_parameter_counts_and_initialization(profile, scope) -> None:
     cfg = getattr(TransformerConfig, profile)(*scope)
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(42)
+        torch.random.default_generator.manual_seed(42)
         first = MultiHeadSelfAttention(cfg)
-        torch.manual_seed(42)
+        torch.random.default_generator.manual_seed(42)
         second = MultiHeadSelfAttention(cfg)
     d = cfg.d_model
     assert sum(p.numel() for p in first.parameters()) == 4 * d * d + 4 * d
@@ -375,8 +379,10 @@ def test_mha_pytorch_reference_outputs_weights_and_gradients(dtype) -> None:
 
 
 def test_mha_gradcheck_and_padding_invariance() -> None:
-    module = MultiHeadSelfAttention(_mha_config()).double().eval()
-    x = torch.randn(1, 2, 4, dtype=torch.float64, requires_grad=True)
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(81)
+        module = MultiHeadSelfAttention(_mha_config()).double().eval()
+        x = torch.randn(1, 2, 4, dtype=torch.float64, requires_grad=True)
     mask = torch.tensor([[True, True]])
     assert torch.autograd.gradcheck(lambda z: module(z, mask), (x,))
     extended = torch.cat((x.detach(), torch.full((1, 2, 4), 17., dtype=x.dtype)), dim=1)
@@ -397,17 +403,19 @@ def test_mha_gradcheck_and_padding_invariance() -> None:
 
 def test_mha_training_dropout_reference() -> None:
     cfg = _mha_config(dropout=0.5)
-    module = MultiHeadSelfAttention(cfg).train()
-    x = torch.randn(1, 3, 4)
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(82)
+        module = MultiHeadSelfAttention(cfg).train()
+        x = torch.randn(1, 3, 4)
     mask = torch.tensor([[True, False, True]])
     q, k, v = [layer(x).reshape(1, 3, 2, 2).transpose(1, 2) for layer in _projections(module)[:3]]
     scores = (q @ k.transpose(-2, -1)) / math.sqrt(2)
     weights = scores.masked_fill(~mask[:, None, None, :], -math.inf).softmax(-1)
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(31)
+        torch.random.default_generator.manual_seed(31)
         dropped = F.dropout(weights, p=0.5, training=True)
         expected = module.output_projection((dropped @ v).transpose(1, 2).reshape(1, 3, 4))
-        torch.manual_seed(31)
+        torch.random.default_generator.manual_seed(31)
         actual, returned = module(x, mask, return_weights=True)
     torch.testing.assert_close(actual, expected)
     torch.testing.assert_close(returned, weights)
@@ -507,8 +515,11 @@ def test_mha_invalid_config_mask_and_return_flag() -> None:
 def test_mha_cuda_forward_backward() -> None:
     module = MultiHeadSelfAttention(_mha_config()).cuda()
     x = torch.randn(2, 3, 4, device="cuda", requires_grad=True)
-    output = module(x, torch.ones(2, 3, dtype=torch.bool, device="cuda"))
+    mask = torch.tensor([[True, False, True], [True, True, False]], device="cuda")
+    output, weights = module(x, mask, return_weights=True)
+    assert torch.count_nonzero(weights.masked_select(~mask[:, None, None, :])) == 0
     output.sum().backward()
-    assert output.device.type == "cuda"
-    assert torch.isfinite(x.grad).all()
-    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in module.parameters())
+    assert output.device == x.device and torch.isfinite(output).all()
+    assert x.grad is not None and x.grad.device == x.device and torch.isfinite(x.grad).all()
+    assert all(p.grad is not None and p.grad.device == x.device and torch.isfinite(p.grad).all()
+               for p in module.parameters())

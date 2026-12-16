@@ -78,8 +78,24 @@ def test_synthetic_pipeline_to_transformer_backward(tmp_path: Path) -> None:
         num_heads=2, num_layers=2, ff_dim=11, dropout=0.,
     )
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(42)
+        torch.random.default_generator.manual_seed(42)
         model = CharacterTransformerClassifier(cfg)
+
+    model.eval()
+    with torch.no_grad():
+        validation_logits = model(batch["input_ids"], batch["attention_mask"])
+        assert validation_logits.shape == (len(batch["sample_ids"]), cfg.num_classes)
+        assert not validation_logits.requires_grad and torch.isfinite(validation_logits).all()
+        validation_loss = nn.CrossEntropyLoss()(validation_logits, batch["labels"])
+        assert torch.isfinite(validation_loss)
+        for sample_id, label in zip(batch["sample_ids"], batch["labels"].tolist(), strict=True):
+            source = train.samples[int(sample_id.split(":")[1]) - 1]
+            assert datasets.label_encoder.get_label(label) == source.label
+        short_length = int(batch["lengths"][0])
+        short_logits = model(batch["input_ids"][:1, :short_length], batch["attention_mask"][:1, :short_length])
+        torch.testing.assert_close(short_logits, validation_logits[:1], atol=2e-6, rtol=2e-5)
+
+    model.train()
     training_batch = next(iter(loaders.training))
     assert training_batch["attention_mask"].equal(training_batch["input_ids"] != cfg.pad_id)
     assert all(0 <= label < cfg.num_classes for label in training_batch["labels"].tolist())

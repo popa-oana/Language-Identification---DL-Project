@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 import torch
+from torch.nn import functional as F
 
 from language_identification.data.dataloaders import LanguageIdentificationCollator
 from language_identification.data.dataset import EncodedSample
@@ -43,9 +44,9 @@ def test_embedding_shape_initialization_and_count(
 ) -> None:
     cfg = replace(config, d_model=dimension, num_heads=1)
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(42)
+        torch.random.default_generator.manual_seed(42)
         first = CharacterEmbedding(cfg)
-        torch.manual_seed(42)
+        torch.random.default_generator.manual_seed(42)
         second = CharacterEmbedding(cfg)
     assert torch.equal(first.embedding.weight, second.embedding.weight)
     assert first.embedding.weight.shape == (11, dimension)
@@ -105,6 +106,33 @@ def test_sinusoidal_formula_independently(config: TransformerConfig, dimension: 
     assert torch.equal(module.positional_encoding, other.positional_encoding)
 
 
+def test_position_buffer_conversions_preserve_stored_values(config: TransformerConfig) -> None:
+    config = replace(config, max_length=512, d_model=7, num_heads=1)
+    original = SinusoidalPositionalEncoding(config)
+    stored = original.positional_encoding.clone()
+    expected = torch.tensor([
+        [((math.sin if d % 2 == 0 else math.cos)
+          (position / (10000 ** ((2 * (d // 2)) / config.d_model))))
+         for d in range(config.d_model)]
+        for position in range(config.max_length)
+    ], dtype=torch.float64).unsqueeze(0)
+    epsilon = torch.finfo(stored.dtype).eps
+    torch.testing.assert_close(stored.double(), expected, atol=epsilon, rtol=0)
+    assert torch.equal(stored, SinusoidalPositionalEncoding(config).positional_encoding)
+    for conversion, dtype in (("double", torch.float64), ("half", torch.float16),
+                              ("bfloat16", torch.bfloat16)):
+        converted = getattr(SinusoidalPositionalEncoding(config), conversion)()
+        buffer = converted.positional_encoding
+        assert buffer.dtype == dtype
+        assert torch.equal(buffer, stored.to(dtype=dtype))
+        # Conversion retains the precision of the original stored buffer.
+        tolerance = epsilon + torch.finfo(dtype).eps
+        torch.testing.assert_close(buffer.double(), expected, atol=tolerance, rtol=0)
+        assert "positional_encoding" not in converted.state_dict()
+        assert "positional_encoding" in dict(converted.named_buffers())
+    assert torch.equal(original.positional_encoding, stored)
+
+
 @pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16, torch.float32, torch.float64])
 def test_position_dtype_broadcast_and_gradient(config: TransformerConfig, dtype) -> None:
     module = SinusoidalPositionalEncoding(config).to(dtype=dtype)
@@ -155,13 +183,15 @@ def test_integrated_formula_and_padding_in_evaluation(config: TransformerConfig)
 
 
 def test_integrated_dropout_and_backward(config: TransformerConfig) -> None:
-    module = CharacterInputEmbedding(replace(config, dropout=0.5)).train()
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(122)
+        module = CharacterInputEmbedding(replace(config, dropout=0.5)).train()
     ids = torch.tensor([[1, 3, 2], [4, 5, 2]])
     mask = ids != 2
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(123)
+        torch.random.default_generator.manual_seed(123)
         first = module(ids, mask)
-        torch.manual_seed(123)
+        torch.random.default_generator.manual_seed(123)
         second = module(ids, mask)
     assert torch.equal(first, second)
     assert torch.count_nonzero(first[~mask]) == 0
@@ -171,6 +201,32 @@ def test_integrated_dropout_and_backward(config: TransformerConfig) -> None:
     assert grad is not None and torch.isfinite(grad).all()
     assert torch.count_nonzero(grad[2]) == 0
     assert torch.count_nonzero(grad[1]) > 0
+
+
+def test_integrated_dropout_matches_controlled_reference(config: TransformerConfig) -> None:
+    cfg = replace(config, dropout=0.5)
+    ids = torch.tensor([[1, 3, 2, 2], [4, 5, 6, 2]])
+    mask = ids != cfg.pad_id
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(123)
+        module = CharacterInputEmbedding(cfg).train()
+        scaled = module.character_embedding.embedding.weight[ids] * math.sqrt(cfg.d_model)
+        positioned = scaled + module.positional_encoding.positional_encoding[:, :ids.shape[1]]
+        torch.random.default_generator.manual_seed(456)
+        expected = F.dropout(positioned, p=cfg.dropout, training=True).masked_fill(~mask.unsqueeze(-1), 0.0)
+        torch.random.default_generator.manual_seed(456)
+        actual = module(ids, mask)
+        torch.testing.assert_close(actual, expected, atol=0, rtol=0)
+        assert torch.count_nonzero(actual[~mask]) == 0
+        assert not torch.equal(actual[mask], positioned[mask])
+
+        module.eval()
+        expected_eval = positioned.masked_fill(~mask.unsqueeze(-1), 0.0)
+        torch.testing.assert_close(module(ids, mask), expected_eval, atol=0, rtol=0)
+
+        no_dropout = CharacterInputEmbedding(replace(cfg, dropout=0.0)).train()
+        no_dropout.load_state_dict(module.state_dict(), strict=True)
+        torch.testing.assert_close(no_dropout(ids, mask), expected_eval, atol=0, rtol=0)
 
 
 @pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16, torch.float32, torch.float64])
@@ -258,4 +314,7 @@ def test_cuda_transfer_and_gradients(config: TransformerConfig) -> None:
     output = module(ids, ids != 2)
     assert output.device.type == "cuda"
     output.sum().backward()
-    assert torch.isfinite(module.character_embedding.embedding.weight.grad).all()
+    gradient = module.character_embedding.embedding.weight.grad
+    assert gradient is not None and gradient.device == ids.device
+    assert torch.isfinite(gradient).all()
+    assert torch.count_nonzero(gradient[module.config.pad_id]) == 0

@@ -132,9 +132,9 @@ def test_block_scalar_reference_post_ln() -> None:
 def test_parameter_counts_and_initialization(profile, scope) -> None:
     cfg = getattr(TransformerConfig, profile)(*scope)
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(42)
+        torch.random.default_generator.manual_seed(42)
         first = TransformerEncoderBlock(cfg)
-        torch.manual_seed(42)
+        torch.random.default_generator.manual_seed(42)
         second = TransformerEncoderBlock(cfg)
     d, f = cfg.d_model, cfg.ff_dim
     count = lambda module: sum(p.numel() for p in module.parameters() if p.requires_grad)
@@ -220,9 +220,11 @@ def test_pytorch_encoder_reference_outputs_and_gradients(dtype) -> None:
 
 @pytest.mark.parametrize("kind", ["ffn", "block"])
 def test_gradcheck_and_backward(kind) -> None:
-    module = (PositionwiseFeedForward(config()) if kind == "ffn"
-              else TransformerEncoderBlock(config())).double().eval()
-    x = torch.randn(1, 3, 4, dtype=torch.float64, requires_grad=True)
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(83)
+        module = (PositionwiseFeedForward(config()) if kind == "ffn"
+                  else TransformerEncoderBlock(config())).double().eval()
+        x = torch.randn(1, 3, 4, dtype=torch.float64, requires_grad=True)
     mask = torch.tensor([[True, False, True]])
     function = (lambda z: module(z)) if kind == "ffn" else (lambda z: module(z, mask))
     assert torch.autograd.gradcheck(function, (x,))
@@ -259,16 +261,18 @@ def training_reference(block, x, mask):
 
 
 def test_training_dropout_order_and_eval() -> None:
-    block = TransformerEncoderBlock(config(dropout=0.4)).train()
-    x = torch.randn(2, 4, 4)
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(84)
+        block = TransformerEncoderBlock(config(dropout=0.4)).train()
+        x = torch.randn(2, 4, 4)
     mask = torch.tensor([[True, False, True, True], [False, True, False, True]])
     saved_mask = mask.clone()
     assert block.self_attention.config.dropout == block.feed_forward.dropout.p == 0.4
     assert block.attention_output_dropout.p == block.ffn_output_dropout.p == 0.4
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(123)
+        torch.random.default_generator.manual_seed(123)
         expected = training_reference(block, x, mask)
-        torch.manual_seed(123)
+        torch.random.default_generator.manual_seed(123)
         actual = block(x, mask)
     torch.testing.assert_close(actual, expected)
     assert torch.count_nonzero(actual[~mask]) == 0
@@ -276,9 +280,9 @@ def test_training_dropout_order_and_eval() -> None:
     block.eval()
     assert all(not module.training for module in block.modules())
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(7)
+        torch.random.default_generator.manual_seed(7)
         first = block(x, mask)
-        torch.manual_seed(8)
+        torch.random.default_generator.manual_seed(8)
         second = block(x, mask)
     torch.testing.assert_close(first, second, atol=0, rtol=0)
 
@@ -491,5 +495,10 @@ def test_cuda_forward_backward(kind) -> None:
     mask = torch.tensor([[True, False, True], [True, True, False]], device="cuda")
     output = module(x) if kind == "ffn" else module(x, mask)
     output.square().sum().backward()
-    assert output.device.type == "cuda" and torch.isfinite(x.grad).all()
-    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in module.parameters())
+    assert output.device == x.device and torch.isfinite(output).all()
+    assert x.grad is not None and x.grad.device == x.device and torch.isfinite(x.grad).all()
+    assert all(p.grad is not None and p.grad.device == x.device and torch.isfinite(p.grad).all()
+               for p in module.parameters())
+    if kind == "block":
+        assert torch.count_nonzero(output[~mask]) == 0
+        assert torch.count_nonzero(x.grad[~mask]) == 0

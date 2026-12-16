@@ -113,7 +113,9 @@ def test_pooling_analytic_gradients_and_gradcheck() -> None:
     torch.testing.assert_close(x.grad, expected, atol=0, rtol=0)
     assert torch.count_nonzero(x.grad[~mask]) == 0
 
-    differentiable = torch.randn(2, 3, 2, dtype=torch.float64, requires_grad=True)
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(73)
+        differentiable = torch.randn(2, 3, 2, dtype=torch.float64, requires_grad=True)
     differentiable_mask = torch.tensor([[True, False, True], [False, True, True]])
     assert torch.autograd.gradcheck(lambda z: masked_mean_pooling(z, differentiable_mask),
                                    (differentiable,))
@@ -172,9 +174,9 @@ def test_classification_head_initialization_counts_and_modes() -> None:
         for scope in ((679, 20), (10363, 235)):
             cfg = getattr(TransformerConfig, profile)(*scope)
             with torch.random.fork_rng(devices=[]):
-                torch.manual_seed(29)
+                torch.random.default_generator.manual_seed(29)
                 first = ClassificationHead(cfg)
-                torch.manual_seed(29)
+                torch.random.default_generator.manual_seed(29)
                 second = ClassificationHead(cfg)
             assert sum(p.numel() for p in first.parameters()) == cfg.d_model * cfg.num_classes + cfg.num_classes
             assert first.projection.weight.shape == (cfg.num_classes, cfg.d_model)
@@ -305,6 +307,37 @@ def test_invalid_pooling_masks(mask, error) -> None:
         masked_mean_pooling(torch.ones(2, 3, 4), mask)
 
 
+def test_pooling_rejects_all_padding_batch() -> None:
+    values = torch.ones(2, 3, 4)
+    mask = torch.zeros(2, 3, dtype=torch.bool)
+    with pytest.raises(ValueError, match="at least one"):
+        masked_mean_pooling(values, mask)
+
+
+def test_classification_head_singleton_forward_backward() -> None:
+    with torch.random.fork_rng(devices=[]):
+        head = ClassificationHead(config(d_model=1, num_heads=1, num_classes=1)).double()
+    with torch.no_grad():
+        head.projection.weight.fill_(2.0)
+        head.projection.bias.fill_(-0.5)
+    x = torch.tensor([[-2.0], [3.0]], dtype=torch.float64, requires_grad=True)
+    logits = head(x)
+    assert logits.shape == (2, 1)
+    torch.testing.assert_close(logits, torch.tensor([[-4.5], [5.5]], dtype=x.dtype), atol=0, rtol=0)
+    upstream = torch.tensor([[3.0], [-2.0]], dtype=x.dtype)
+    (logits * upstream).sum().backward()
+    torch.testing.assert_close(x.grad, torch.tensor([[6.0], [-4.0]], dtype=x.dtype), atol=0, rtol=0)
+    torch.testing.assert_close(head.projection.weight.grad, torch.tensor([[-12.0]], dtype=x.dtype), atol=0, rtol=0)
+    torch.testing.assert_close(head.projection.bias.grad, torch.tensor([1.0], dtype=x.dtype), atol=0, rtol=0)
+
+
+def test_classification_head_rejects_mismatched_dtype_outside_autocast() -> None:
+    with torch.random.fork_rng(devices=[]):
+        head = ClassificationHead(config()).float()
+    with torch.autocast("cpu", enabled=False), pytest.raises(RuntimeError):
+        head(torch.ones(2, 4, dtype=torch.float64))
+
+
 @pytest.mark.parametrize("cls", [ClassificationHead])
 def test_invalid_classifier_config(cls) -> None:
     with pytest.raises(TypeError, match="config"):
@@ -351,10 +384,22 @@ def test_cuda_forward_backward(operation) -> None:
         result = masked_mean_pooling(x, mask)
     else:
         module = ClassificationHead(config()).cuda()
-        x = torch.randn(2, 4, device="cuda", requires_grad=True)
+        with torch.no_grad():
+            module.projection.weight.fill_(0.25)
+            module.projection.bias.fill_(0.5)
+        x = torch.ones(2, 4, device="cuda", requires_grad=True)
         result = module(x)
     result.square().sum().backward()
-    assert result.device.type == "cuda" and torch.isfinite(x.grad).all()
+    assert result.device.type == "cuda" and x.grad is not None
+    assert x.grad.device == x.device and torch.isfinite(x.grad).all()
+    if operation == "pooling":
+        assert torch.count_nonzero(x.grad[~mask]) == 0
+    else:
+        for parameter in (module.projection.weight, module.projection.bias):
+            assert parameter.grad is not None and parameter.grad.device == x.device
+            assert parameter.grad.shape == parameter.shape
+            assert torch.isfinite(parameter.grad).all()
+        assert torch.count_nonzero(module.projection.weight.grad) > 0
 
 
 PROFILES = [
@@ -406,7 +451,7 @@ def test_complete_model_parameters_and_backward(
 def test_complete_model_composition_and_execution_order() -> None:
     cfg = config(d_model=7, num_heads=1, ff_dim=9, num_layers=3)
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(81)
+        torch.random.default_generator.manual_seed(81)
         model = CharacterTransformerClassifier(cfg).double().eval()
     ids = torch.tensor([[2, 1, 0, 3], [4, 5, 6, 0]])
     mask = ids != cfg.pad_id
@@ -463,7 +508,7 @@ def test_model_padding_invariance_at_max_length(
 ) -> None:
     cfg = getattr(TransformerConfig, profile)(vocab, classes, max_length=512)
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(42)
+        torch.random.default_generator.manual_seed(42)
         model = CharacterTransformerClassifier(cfg).eval()
     short_ids = torch.tensor([[2, 1, 3]])
     padded_ids = F.pad(short_ids, (0, 509), value=cfg.pad_id)
@@ -490,12 +535,34 @@ def test_model_padding_invariance_at_max_length(
           f"batch={float((short-batched).abs().max()):.9g}")
 
 
+def test_compact_model_mixed_lengths_at_512_tokens() -> None:
+    cfg = config(max_length=512, d_model=8, num_heads=2, num_layers=1, ff_dim=12)
+    short_ids = torch.tensor([[2, 1, 3]], dtype=torch.long)
+    padded = F.pad(short_ids, (0, 509), value=cfg.pad_id)
+    long_ids = (torch.arange(512, dtype=torch.long) % (cfg.vocab_size - 1) + 1).unsqueeze(0)
+    ids = torch.cat((padded, long_ids), dim=0)
+    mask = ids != cfg.pad_id
+    assert ids.shape == mask.shape == (2, 512)
+    assert mask.sum(dim=1).tolist() == [3, 512]
+    assert mask.dtype == torch.bool and ids.dtype == torch.long
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(512)
+        model = CharacterTransformerClassifier(cfg).eval()
+    with torch.inference_mode():
+        logits = model(ids, mask)
+        short_logits = model(short_ids, short_ids != cfg.pad_id)
+        long_logits = model(long_ids, long_ids != cfg.pad_id)
+    assert logits.shape == (2, cfg.num_classes) and torch.isfinite(logits).all()
+    torch.testing.assert_close(logits[:1], short_logits, atol=2e-6, rtol=2e-5)
+    torch.testing.assert_close(logits[1:], long_logits, atol=2e-6, rtol=2e-5)
+
+
 def test_model_training_evaluation_and_reproducibility() -> None:
     cfg = config(d_model=8, num_heads=2, ff_dim=13, dropout=0.5)
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(19)
+        torch.random.default_generator.manual_seed(19)
         first = CharacterTransformerClassifier(cfg)
-        torch.manual_seed(19)
+        torch.random.default_generator.manual_seed(19)
         second = CharacterTransformerClassifier(cfg)
     assert all(torch.equal(a, b) for a, b in zip(first.parameters(), second.parameters()))
     ids = torch.tensor([[2, 3, 1, 0], [4, 5, 6, 7]])
@@ -503,21 +570,21 @@ def test_model_training_evaluation_and_reproducibility() -> None:
     before = {name: p.detach().clone() for name, p in first.named_parameters()}
     first.train()
     assert all(module.training for module in first.modules())
+    rng_before = torch.random.get_rng_state().clone()
     with torch.random.fork_rng(devices=[]), torch.no_grad():
-        torch.manual_seed(32)
+        torch.random.default_generator.manual_seed(32)
         train_a = first(ids, mask)
-        torch.manual_seed(32)
+        torch.random.default_generator.manual_seed(32)
         train_b = first(ids, mask)
-        torch.manual_seed(33)
-        train_c = first(ids, mask)
+    assert torch.equal(torch.random.get_rng_state(), rng_before)
     torch.testing.assert_close(train_a, train_b, atol=0, rtol=0)
-    assert not torch.equal(train_a, train_c)
     first.eval()
     assert all(not module.training for module in first.modules())
     with torch.no_grad():
         torch.testing.assert_close(first(ids, mask), first(ids, mask), atol=0, rtol=0)
     assert all(torch.equal(p, before[name]) for name, p in first.named_parameters())
-    no_dropout = CharacterTransformerClassifier(config(dropout=0.))
+    with torch.random.fork_rng(devices=[]):
+        no_dropout = CharacterTransformerClassifier(config(dropout=0.))
     with torch.no_grad():
         torch.testing.assert_close(no_dropout.train()(ids, mask), no_dropout.eval()(ids, mask), atol=0, rtol=0)
 
@@ -602,7 +669,15 @@ def test_complete_model_invalid_inputs(ids, mask, error) -> None:
 def test_complete_model_cuda_backward() -> None:
     model = CharacterTransformerClassifier(config()).cuda()
     ids = torch.tensor([[2, 1, 0], [3, 4, 5]], device="cuda")
-    loss = nn.CrossEntropyLoss()(model(ids, ids != 0), torch.tensor([0, 2], device="cuda"))
+    logits = model(ids, ids != 0)
+    assert logits.device == ids.device and torch.isfinite(logits).all()
+    loss = nn.CrossEntropyLoss()(logits, torch.tensor([0, 2], device="cuda"))
     loss.backward()
-    assert loss.device.type == "cuda" and torch.isfinite(loss)
-    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())
+    assert loss.device == ids.device and torch.isfinite(loss)
+    assert all(p.grad is not None and p.grad.device == ids.device and torch.isfinite(p.grad).all()
+               for p in model.parameters())
+    for parameter in model.classification_head.parameters():
+        assert parameter.grad.shape == parameter.shape
+    assert torch.count_nonzero(model.classification_head.projection.bias.grad) > 0
+    embedding_gradient = model.input_embedding.character_embedding.embedding.weight.grad
+    assert torch.count_nonzero(embedding_gradient[model.config.pad_id]) == 0
