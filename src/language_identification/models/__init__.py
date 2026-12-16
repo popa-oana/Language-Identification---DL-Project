@@ -11,11 +11,17 @@ __all__ = [
     "MultiHeadSelfAttention",
     "PositionwiseFeedForward",
     "TransformerEncoderBlock",
+    "masked_mean_pooling",
+    "ClassificationHead",
 ]
 
 
 def __getattr__(name: str) -> object:
     """Load PyTorch components only when explicitly requested."""
+    if name in {"masked_mean_pooling", "ClassificationHead"}:
+        from language_identification.models import classifier
+
+        return getattr(classifier, name)
     if name in {"PositionwiseFeedForward", "TransformerEncoderBlock"}:
         from language_identification.models import encoder
 
