@@ -9,11 +9,17 @@ __all__ = [
     "SinusoidalPositionalEncoding",
     "scaled_dot_product_attention",
     "MultiHeadSelfAttention",
+    "PositionwiseFeedForward",
+    "TransformerEncoderBlock",
 ]
 
 
 def __getattr__(name: str) -> object:
     """Load PyTorch components only when explicitly requested."""
+    if name in {"PositionwiseFeedForward", "TransformerEncoderBlock"}:
+        from language_identification.models import encoder
+
+        return getattr(encoder, name)
     if name == "scaled_dot_product_attention":
         from language_identification.models.attention import scaled_dot_product_attention
 
