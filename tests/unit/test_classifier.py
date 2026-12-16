@@ -10,9 +10,11 @@ from pathlib import Path
 import pytest
 import torch
 from torch import nn
+from torch.nn import functional as F
 
 from language_identification.models import (
     CharacterInputEmbedding,
+    CharacterTransformerClassifier,
     ClassificationHead,
     TransformerConfig,
     TransformerEncoderBlock,
@@ -327,8 +329,9 @@ def test_lazy_exports_and_config_import_without_torch() -> None:
     assert all(getattr(models, name) is not None for name in models.__all__)
     assert models.masked_mean_pooling is masked_mean_pooling
     assert models.ClassificationHead is ClassificationHead
+    assert models.CharacterTransformerClassifier is CharacterTransformerClassifier
     with pytest.raises(AttributeError):
-        getattr(models, "CharacterTransformerClassifier")
+        getattr(models, "UnknownTransformerComponent")
     result = subprocess.run(
         [sys.executable, "-B", "-c",
          "import sys; sys.path.insert(0, sys.argv[1]); "
@@ -352,3 +355,254 @@ def test_cuda_forward_backward(operation) -> None:
         result = module(x)
     result.square().sum().backward()
     assert result.device.type == "cuda" and torch.isfinite(x.grad).all()
+
+
+PROFILES = [
+    ("tiny", 679, 20, 43_456, 33_472, 1_300, 78_228),
+    ("small", 679, 20, 86_912, 264_960, 2_580, 354_452),
+    ("medium", 679, 20, 173_824, 2_108_416, 5_140, 2_287_380),
+    ("tiny", 10_363, 235, 663_232, 33_472, 15_275, 711_979),
+    ("small", 10_363, 235, 1_326_464, 264_960, 30_315, 1_621_739),
+    ("medium", 10_363, 235, 2_652_928, 2_108_416, 60_395, 4_821_739),
+]
+
+
+@pytest.mark.parametrize(("profile", "vocab", "classes", "embedding_count", "stack_count",
+                          "head_count", "total_count"), PROFILES)
+def test_complete_model_parameters_and_backward(
+    profile, vocab, classes, embedding_count, stack_count, head_count, total_count
+) -> None:
+    cfg = getattr(TransformerConfig, profile)(vocab, classes)
+    model = CharacterTransformerClassifier(cfg).eval()
+    count = lambda module: sum(p.numel() for p in module.parameters())
+    d, f = cfg.d_model, cfg.ff_dim
+    block_count = 4 * d**2 + 2 * d * f + 9 * d + f
+    assert len(model.encoder_blocks) == cfg.num_layers
+    assert count(model.input_embedding) == embedding_count == vocab * d
+    assert all(count(block) == block_count for block in model.encoder_blocks)
+    assert count(model.encoder_blocks) == stack_count == cfg.num_layers * block_count
+    assert count(model.classification_head) == head_count == classes * (d + 1)
+    assert count(model) == total_count == embedding_count + stack_count + head_count
+    assert sum(p.numel() for p in model.parameters() if p.requires_grad) == total_count
+    buffers = list(model.buffers())
+    assert len(buffers) == 1 and buffers[0].shape == (1, cfg.max_length, d)
+    assert not buffers[0].requires_grad
+    pointers = [{p.data_ptr() for p in block.parameters()} for block in model.encoder_blocks]
+    assert sum(map(len, pointers)) == len(set().union(*pointers))
+    ids = torch.tensor([[2, 1, 3, 0], [4, 5, 0, 0]])
+    mask = ids != cfg.pad_id
+    labels = torch.tensor([0, classes - 1], dtype=torch.long)
+    logits = model(ids, mask)
+    assert logits.shape == (2, classes) and torch.isfinite(logits).all()
+    loss = nn.CrossEntropyLoss()(logits, labels)
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())
+    weights = model.input_embedding.character_embedding.embedding.weight
+    assert torch.count_nonzero(weights.grad[cfg.pad_id]) == 0
+    assert torch.count_nonzero(weights[cfg.pad_id]) == 0
+
+
+def test_complete_model_composition_and_execution_order() -> None:
+    cfg = config(d_model=7, num_heads=1, ff_dim=9, num_layers=3)
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(81)
+        model = CharacterTransformerClassifier(cfg).double().eval()
+    ids = torch.tensor([[2, 1, 0, 3], [4, 5, 6, 0]])
+    mask = ids != cfg.pad_id
+    events = []
+    handles = []
+    for index, block in enumerate(model.encoder_blocks):
+        def capture(module, args, index=index):
+            events.append(index)
+            assert args[1] is mask
+        handles.append(block.register_forward_pre_hook(capture))
+    try:
+        actual = model(ids, mask)
+    finally:
+        for handle in handles:
+            handle.remove()
+    assert events == [0, 1, 2]
+    x = model.input_embedding(ids, mask)
+    for block in model.encoder_blocks:
+        x = block(x, mask)
+    pooled = torch.stack([x[row, mask[row]].mean(dim=0) for row in range(ids.shape[0])])
+    expected = F.linear(pooled, model.classification_head.projection.weight,
+                        model.classification_head.projection.bias)
+    torch.testing.assert_close(actual, expected, atol=1e-12, rtol=1e-12)
+    print(f"composition max_abs={float((actual - expected).detach().abs().max()):.9g}")
+    wrong = model.input_embedding(ids, mask)
+    for block in reversed(model.encoder_blocks):
+        wrong = block(wrong, mask)
+    assert not torch.allclose(actual, model.classification_head(masked_mean_pooling(wrong, mask)))
+
+
+@pytest.mark.parametrize(("d", "heads", "ff", "layers", "classes", "length"), [
+    (1, 1, 1, 1, 1, 1), (3, 1, 7, 1, 2, 6), (9, 3, 4, 3, 5, 4),
+])
+def test_custom_model_configurations(d, heads, ff, layers, classes, length) -> None:
+    cfg = config(d_model=d, num_heads=heads, ff_dim=ff, num_layers=layers,
+                 num_classes=classes, pad_id=7)
+    model = CharacterTransformerClassifier(cfg).eval()
+    ids = torch.full((2, length), 7, dtype=torch.long)
+    ids[:, 0] = 1  # UNK is a valid token.
+    if length > 2:
+        ids[1, 2] = 2
+    mask = ids != cfg.pad_id
+    logits = model(ids, mask)
+    assert logits.shape == (2, classes) and torch.isfinite(logits).all()
+    logits.square().sum().backward()
+    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())
+    assert torch.count_nonzero(model.input_embedding.character_embedding.embedding.weight.grad[7]) == 0
+
+
+@pytest.mark.parametrize(("profile", "vocab", "classes", "embedding_count", "stack_count",
+                          "head_count", "total_count"), PROFILES)
+def test_model_padding_invariance_at_max_length(
+    profile, vocab, classes, embedding_count, stack_count, head_count, total_count
+) -> None:
+    cfg = getattr(TransformerConfig, profile)(vocab, classes, max_length=512)
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(42)
+        model = CharacterTransformerClassifier(cfg).eval()
+    short_ids = torch.tensor([[2, 1, 3]])
+    padded_ids = F.pad(short_ids, (0, 509), value=cfg.pad_id)
+    batch_ids = torch.tensor([[2, 1, 3, 0, 0, 0, 0], [4, 5, 6, 7, 8, 9, 10]])
+    pad_checks = []
+    def check_padding(module, args, output):
+        mask = args[1]
+        assert torch.count_nonzero(output[~mask]) == 0
+        pad_checks.append(True)
+    handles = [module.register_forward_hook(check_padding)
+               for module in (model.input_embedding, *model.encoder_blocks)]
+    try:
+        with torch.no_grad():
+            short = model(short_ids, short_ids != cfg.pad_id)
+            padded = model(padded_ids, padded_ids != cfg.pad_id)
+            batched = model(batch_ids, batch_ids != cfg.pad_id)[:1]
+    finally:
+        for handle in handles:
+            handle.remove()
+    assert len(pad_checks) == 3 * (1 + cfg.num_layers)
+    torch.testing.assert_close(short, padded, atol=2e-6, rtol=2e-5)
+    torch.testing.assert_close(short, batched, atol=2e-6, rtol=2e-5)
+    print(f"{profile} V={vocab}: right={float((short-padded).abs().max()):.9g}, "
+          f"batch={float((short-batched).abs().max()):.9g}")
+
+
+def test_model_training_evaluation_and_reproducibility() -> None:
+    cfg = config(d_model=8, num_heads=2, ff_dim=13, dropout=0.5)
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(19)
+        first = CharacterTransformerClassifier(cfg)
+        torch.manual_seed(19)
+        second = CharacterTransformerClassifier(cfg)
+    assert all(torch.equal(a, b) for a, b in zip(first.parameters(), second.parameters()))
+    ids = torch.tensor([[2, 3, 1, 0], [4, 5, 6, 7]])
+    mask = ids != cfg.pad_id
+    before = {name: p.detach().clone() for name, p in first.named_parameters()}
+    first.train()
+    assert all(module.training for module in first.modules())
+    with torch.random.fork_rng(devices=[]), torch.no_grad():
+        torch.manual_seed(32)
+        train_a = first(ids, mask)
+        torch.manual_seed(32)
+        train_b = first(ids, mask)
+        torch.manual_seed(33)
+        train_c = first(ids, mask)
+    torch.testing.assert_close(train_a, train_b, atol=0, rtol=0)
+    assert not torch.equal(train_a, train_c)
+    first.eval()
+    assert all(not module.training for module in first.modules())
+    with torch.no_grad():
+        torch.testing.assert_close(first(ids, mask), first(ids, mask), atol=0, rtol=0)
+    assert all(torch.equal(p, before[name]) for name, p in first.named_parameters())
+    no_dropout = CharacterTransformerClassifier(config(dropout=0.))
+    with torch.no_grad():
+        torch.testing.assert_close(no_dropout.train()(ids, mask), no_dropout.eval()(ids, mask), atol=0, rtol=0)
+
+
+def test_complete_model_state_dict_and_json_config() -> None:
+    cfg = config()
+    model = CharacterTransformerClassifier(cfg).eval()
+    state = model.state_dict()
+    assert "input_embedding.character_embedding.embedding.weight" in state
+    assert all(any(name.startswith(f"encoder_blocks.{i}.") for name in state)
+               for i in range(cfg.num_layers))
+    assert set(name for name in state if name.startswith("classification_head.")) == {
+        "classification_head.projection.weight", "classification_head.projection.bias"
+    }
+    assert not any("positional_encoding" in name or "weights" in name for name in state)
+    assert set(state) == set(dict(model.named_parameters()))
+    restored = CharacterTransformerClassifier(TransformerConfig.from_json(cfg.to_json())).eval()
+    restored.load_state_dict(state, strict=True)
+    assert all(torch.equal(p, restored.state_dict()[name]) for name, p in state.items())
+    assert torch.equal(model.input_embedding.positional_encoding.positional_encoding,
+                       restored.input_embedding.positional_encoding.positional_encoding)
+    pointers = [{p.data_ptr() for p in block.parameters()} for block in restored.encoder_blocks]
+    assert sum(map(len, pointers)) == len(set().union(*pointers))
+    ids = torch.tensor([[2, 1, 0], [3, 0, 4]])
+    mask = ids != cfg.pad_id
+    with torch.no_grad():
+        torch.testing.assert_close(model(ids, mask), restored(ids, mask), atol=0, rtol=0)
+
+
+@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16, torch.float32, torch.float64])
+def test_complete_model_cpu_dtype_backward(dtype) -> None:
+    model = CharacterTransformerClassifier(config()).to(dtype=dtype).eval()
+    ids = torch.tensor([[2, 1, 0], [3, 4, 5]], dtype=torch.long)
+    mask = ids != 0
+    logits = model(ids, mask)
+    assert logits.dtype == dtype and torch.isfinite(logits).all()
+    nn.CrossEntropyLoss()(logits, torch.tensor([0, 2])).backward()
+    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())
+    assert ids.dtype == torch.long and mask.dtype == torch.bool
+
+
+def test_complete_model_cpu_autocast() -> None:
+    model = CharacterTransformerClassifier(config()).eval()
+    ids = torch.tensor([[2, 1, 0], [3, 4, 5]])
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        logits = model(ids, ids != 0)
+        loss = nn.CrossEntropyLoss()(logits, torch.tensor([0, 2]))
+    assert logits.dtype == torch.bfloat16 and loss.dtype == torch.float32
+    loss.backward()
+    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())
+
+
+def test_complete_model_invalid_config() -> None:
+    with pytest.raises(TypeError, match="config"):
+        CharacterTransformerClassifier(None)
+
+
+@pytest.mark.parametrize(("ids", "mask", "error"), [
+    (None, None, TypeError),
+    (torch.ones(2, dtype=torch.long), None, ValueError),
+    (torch.empty(0, 2, dtype=torch.long), None, ValueError),
+    (torch.empty(1, 0, dtype=torch.long), None, ValueError),
+    (torch.ones(1, 2), None, TypeError),
+    (torch.tensor([[-1, 2]]), None, ValueError),
+    (torch.tensor([[12, 2]]), None, ValueError),
+    (torch.ones(1, 7, dtype=torch.long), None, ValueError),
+    (torch.tensor([[2, 0]]), None, TypeError),
+    (torch.tensor([[2, 0]]), torch.tensor([[1, 0]]), TypeError),
+    (torch.tensor([[2, 0]]), torch.ones(1, 3, dtype=torch.bool), ValueError),
+    (torch.tensor([[2, 0]]), torch.ones(1, 2, dtype=torch.bool, device="meta"), ValueError),
+    (torch.ones(1, 2, dtype=torch.long, device="meta"), None, ValueError),
+    (torch.tensor([[2, 0]]), torch.tensor([[True, True]]), ValueError),
+    (torch.tensor([[0, 0]]), torch.tensor([[False, False]]), ValueError),
+    (torch.tensor([[2, 0], [0, 0]]), torch.tensor([[True, False], [False, False]]), ValueError),
+])
+def test_complete_model_invalid_inputs(ids, mask, error) -> None:
+    with pytest.raises(error):
+        CharacterTransformerClassifier(config())(ids, mask)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA is unavailable")
+def test_complete_model_cuda_backward() -> None:
+    model = CharacterTransformerClassifier(config()).cuda()
+    ids = torch.tensor([[2, 1, 0], [3, 4, 5]], device="cuda")
+    loss = nn.CrossEntropyLoss()(model(ids, ids != 0), torch.tensor([0, 2], device="cuda"))
+    loss.backward()
+    assert loss.device.type == "cuda" and torch.isfinite(loss)
+    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())

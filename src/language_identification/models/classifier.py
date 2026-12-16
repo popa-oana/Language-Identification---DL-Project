@@ -6,6 +6,8 @@ import torch
 from torch import Tensor, nn
 
 from language_identification.models.config import TransformerConfig
+from language_identification.models.embeddings import CharacterInputEmbedding
+from language_identification.models.encoder import TransformerEncoderBlock
 
 
 def masked_mean_pooling(x: Tensor, attention_mask: Tensor) -> Tensor:
@@ -71,3 +73,31 @@ class ClassificationHead(nn.Module):
         if x.device != self.projection.weight.device:
             raise ValueError("x must be on the projection device.")
         return self.projection(x)
+
+
+class CharacterTransformerClassifier(nn.Module):
+    """Classify character sequences with independent Post-LN encoder blocks."""
+
+    def __init__(self, config: TransformerConfig) -> None:
+        super().__init__()
+        if not isinstance(config, TransformerConfig):
+            raise TypeError("config must be a TransformerConfig.")
+        self.config = config
+        self.input_embedding = CharacterInputEmbedding(config)
+        self.encoder_blocks = nn.ModuleList(
+            TransformerEncoderBlock(config) for _ in range(config.num_layers)
+        )
+        self.classification_head = ClassificationHead(config)
+
+    def forward(self, input_ids: Tensor, attention_mask: Tensor) -> Tensor:
+        """Return raw logits [B, C] for IDs and their Boolean [B, T] mask.
+
+        The embedding validates IDs, mask consistency and nonempty sequences.
+        Encoder blocks and pooling also validate their mask contracts. On
+        accelerators these checks can synchronize with the host at each layer.
+        """
+        x = self.input_embedding(input_ids, attention_mask)
+        for encoder_block in self.encoder_blocks:
+            x = encoder_block(x, attention_mask)
+        pooled = masked_mean_pooling(x, attention_mask)
+        return self.classification_head(pooled)
