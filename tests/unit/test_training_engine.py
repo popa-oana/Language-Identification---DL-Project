@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import math
+import sys
 from dataclasses import FrozenInstanceError
 
 import pytest
@@ -271,15 +272,61 @@ def test_validation_preserves_existing_optimizer_state():
 
 def test_explicit_cpu_does_not_query_or_initialize_cuda(monkeypatch):
     model = ToyClassifier()
-    optimizer = build_optimizer(model, OptimizerConfig())
+    initial_parameters = {name: parameter.detach().clone() for name, parameter in model.named_parameters()}
+    initially_initialized = torch.cuda.is_initialized()
+    original_available = torch.cuda.is_available
+    in_step = False
 
     def forbid(*args, **kwargs):
-        raise AssertionError("CPU execution must not access CUDA.")
+        raise AssertionError("CPU execution must not initialize or synchronize CUDA.")
 
-    for name in ("is_available", "_lazy_init", "synchronize"):
+    def checked_available():
+        caller = sys._getframe(1).f_globals.get("__name__", "")
+        if not in_step or not caller.startswith("torch."):
+            raise AssertionError("CUDA availability queried outside the PyTorch AdamW step.")
+        return original_available()
+
+    monkeypatch.setattr(torch.cuda, "is_available", checked_available)
+    for name in ("init", "_lazy_init", "synchronize"):
         monkeypatch.setattr(torch.cuda, name, forbid)
-    train_one_epoch(model, _loader(), optimizer, build_criterion(), device="cpu", num_classes=3)
-    validate_one_epoch(model, _loader(), build_criterion(), device="cpu", num_classes=3)
+    optimizer = build_optimizer(model, OptimizerConfig())
+    original_step = optimizer.step
+
+    def observed_step(*args, **kwargs):
+        nonlocal in_step
+        assert not in_step
+        in_step = True
+        try:
+            return original_step(*args, **kwargs)
+        finally:
+            in_step = False
+
+    monkeypatch.setattr(optimizer, "step", observed_step)
+    training = train_one_epoch(model, _loader(), optimizer, build_criterion(), device="cpu", num_classes=3)
+    validation = validate_one_epoch(model, _loader(), build_criterion(), device="cpu", num_classes=3)
+    assert training.optimizer_updates == training.num_batches > 0
+    assert validation.num_samples == training.num_samples
+    assert any(not torch.equal(parameter, initial_parameters[name]) for name, parameter in model.named_parameters())
+    assert all(parameter.device.type == "cpu" and parameter.grad is not None
+               and parameter.grad.device.type == "cpu" for parameter in model.parameters())
+    assert len(optimizer.state) == len(list(model.parameters()))
+    for state in optimizer.state.values():
+        assert {"step", "exp_avg", "exp_avg_sq"} <= state.keys()
+        assert all(value.device.type == "cpu" for value in state.values() if isinstance(value, torch.Tensor))
+    assert all(ids == mask == "cpu" for _, _, _, ids, mask in model.calls)
+    assert torch.cuda.is_initialized() == initially_initialized
+    assert not in_step
+
+    # A query introduced into the engine's CPU path must still be detected.
+    from language_identification.training import engine
+
+    def unexpected_query(*args, **kwargs):
+        torch.cuda.is_available()
+
+    with monkeypatch.context() as context:
+        context.setattr(engine, "_check_model", unexpected_query)
+        with pytest.raises(AssertionError, match="outside the PyTorch AdamW step"):
+            validate_one_epoch(model, _loader(), build_criterion(), device="cpu", num_classes=3)
 
 
 def test_autocast_is_rejected_for_fp32_protocol():
