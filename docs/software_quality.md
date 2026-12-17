@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-The automated suite validates language-code handling, source loading, manifest relationships, normalization, vocabulary and label mappings, tokenization, collation, datasets and DataLoaders. Unit tests use small controlled inputs. Integration tests exercise connected pipeline components and repository manifests. Synthetic end-to-end fixtures test the path from records to batches without downloading the corpus.
+The automated suite validates language-code handling, source loading, manifest relationships, normalization, vocabulary and label mappings, tokenization, collation, datasets, DataLoaders and the character Transformer components. Unit tests use small controlled inputs. Integration tests exercise connected pipeline components and repository manifests. Synthetic end-to-end fixtures test the path from records to batches without downloading the corpus.
 
 ## 2. Test strategy
 
@@ -22,6 +22,35 @@ Statement coverage measures executed statements. Branch coverage measures exerci
 
 These are the recorded Stage 4.9 measurements. The original coverage archive and reports were not available during the documentation audit, so their bytes and checksum could not be independently verified here. No coverage report was reconstructed or remeasured.
 
+### Stage 5 evidence
+
+The [historical coverage table](../results/model_architecture/tables/historical_coverage.csv)
+records identical counts for the baseline and post-consolidation Windows
+CPU audits. Production code covered 1,476 of 1,509 statements and 627 of
+660 branches. No lines were excluded.
+
+| Scope | Statement coverage | Branch coverage |
+|---|---:|---:|
+| Production code | 97.81% | 95.00% |
+| Model components | 100.00% | 97.96% |
+
+Combined production coverage was 96.96%, calculated from covered statements
+and branches together. Model coverage included 427 of 427 statements and
+192 of 196 branches. These figures come from the historical CPU audit.
+
+The post-consolidation audit collected 1,030 cases, with 1,022 passed and
+8 CUDA-dependent cases skipped. The 8 selected cases passed separately on
+a Colab Tesla T4. The [CUDA results](../results/model_architecture/tables/cuda_test_validation.csv)
+and [validation metadata](../results/model_architecture/metadata/validation.json)
+record the dedicated run. Together the executions cover the consolidated
+case inventory. They do not represent a single full-suite run or a CUDA
+coverage measurement.
+
+The model tests include masking, numerical references, gradients,
+serialization and seeded behavior. The [functional validation table](../results/model_architecture/tables/functional_validation.csv)
+records the separate synthetic architecture checks. Predictive quality
+and training convergence remain to be evaluated.
+
 ## 4. Running tests
 
 From the repository root in the existing virtual environment, run
@@ -30,7 +59,7 @@ From the repository root in the existing virtual environment, run
 python -m pytest -p no:cacheprovider -q
 ```
 
-The final documentation audit passed all 531 tests on Python 3.12.10 and PyTorch 2.9.1+cpu. The audit used a temporary directory outside the checkout for pytest files. No tests were skipped or failed.
+The Stage 4 documentation audit passed all 531 tests on Python 3.12.10 and PyTorch 2.9.1+cpu. The audit used a temporary directory outside the checkout for pytest files. No tests were skipped or failed.
 
 ## 5. Interpretation
 

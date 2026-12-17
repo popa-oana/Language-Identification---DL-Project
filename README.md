@@ -49,38 +49,42 @@ The main objectives of this research are:
 - Ensure experimental reproducibility through documented
   configurations, source code and computational notebooks.
 
-## 3. Proposed Methodology
+## 3. Model Methodology
 
-The proposed approach consists of a custom encoder-only
-Transformer operating at character level.
+The implemented classifier is a character-level, encoder-only Transformer.
+The preprocessing pipeline supplies token IDs and a Boolean validity mask.
+Trainable character embeddings are combined with sinusoidal positional
+encoding and dropout. Stacked encoder blocks apply multi-head self-attention,
+residual connections, layer normalization and position-wise feed-forward
+networks with GELU and dropout. Masked mean pooling feeds a linear
+classification head that returns raw logits.
 
-The architecture is intended to include:
+The model components are separated from data loading and batching. The
+training-fitted vocabulary and label mappings are reused across partitions.
+The collator right-pads sequences and marks valid positions with `True`.
+Attention and pooling exclude padding. The initial maximum length is
+512 Unicode code points, with 256 retained as an efficiency alternative.
+The reference preprocessing configuration uses minimum frequency 1, batch
+size 32, zero workers, disabled pinning and seed 42. Predictive optimization
+remains pending.
 
-- Character-level tokenization through the validated preprocessing pipeline;
-- Trainable character embeddings;
-- Positional encoding;
-- Multi-head self-attention;
-- Feed-forward neural networks;
-- Residual connections and layer normalization;
-- Masked pooling;
-- Multiclass classification.
+Normalization uses NFC and standardized whitespace, preserving case,
+diacritics and punctuation. The character vocabulary reserves PAD and UNK.
 
-The exploratory data analysis supports NFC normalization,
-whitespace standardization and preservation of letter case,
-diacritics, combining marks, punctuation and digits.
-The implemented character tokenizer uses PAD and UNK tokens and
-retains all characters observed in the effective training subset
-at the selected minimum frequency of one.
+Tiny, Small and Medium profiles are instantiated for Pilot and Full.
+Pilot covers 20 languages with 679 vocabulary entries. Full covers 235
+languages with 10,363 entries. Each profile uses dropout 0.1 and a head
+dimension of 32.
 
-Preprocessing validation selected an initial maximum sequence length
-of 512 Unicode code points, with 256 evaluated as an efficiency alternative.
-The final architecture and hyperparameters will be
-established through preliminary experiments and
-validation results.
+| Profile | Model width | Heads | Encoder blocks | Feed-forward width |
+|---|---:|---:|---:|---:|
+| Tiny | 64 | 2 | 1 | 128 |
+| Small | 128 | 4 | 2 | 256 |
+| Medium | 256 | 8 | 4 | 512 |
 
-The preprocessing pipeline has been validated on the pilot and full
-WiLI-2018 partitions. Its initial configuration is documented under
-[Preprocessing and Reproduction](#preprocessing-and-reproduction).
+Small is the initial primary experimental configuration. Its predictive
+superiority has not been established. The architecture and validation
+evidence are summarized in [Architectural and computational analysis](#architectural-and-computational-analysis).
 
 ## 4. Dataset
 
@@ -362,7 +366,7 @@ The initial configuration uses
 `min_frequency=1`, `max_length=512`, `batch_size=32`, `num_workers=0`, `pin_memory=False` and
 `seed=42`. Predictive optimization remains pending.
 
-The consolidated suite passed 531 tests. Recorded statement, branch and
+The Stage 4 consolidated suite passed 531 tests. Recorded statement, branch and
 combined coverage were 96.95%, 93.75% and 95.99%. The preprocessing export
 contains 87 files including the inventory.
 
@@ -373,6 +377,69 @@ exports before the runtime ends. Timings and runtime versions may differ.
 See [Data Preprocessing](docs/data_preprocessing.md) for the protocol and
 [Software Quality](docs/software_quality.md) for coverage provenance.
 
+### Testing and Software Quality
+
+The historical Windows CPU audit collected 1,030 cases, with 1,022 passed
+and 8 CUDA-dependent cases skipped. The 8 dedicated CUDA cases subsequently
+passed on a Colab Tesla T4. Evidence for all 1,030 cases comes from these
+separate executions.
+
+| Scope | Statement coverage | Branch coverage |
+|---|---:|---:|
+| Production code | 97.81% | 95.00% |
+| Model components | 100.00% | 97.96% |
+
+Combined production-code coverage was 96.96%. The coverage values are from
+the historical CPU audit. See [Software Quality](docs/software_quality.md)
+and the [coverage summary](results/model_architecture/tables/historical_coverage.csv).
+
+### Architectural and Computational Analysis
+
+All six candidates passed structural validation. Theoretical and empirical
+parameter counts agreed exactly.
+
+| Profile | Pilot parameters | Full parameters |
+|---|---:|---:|
+| Tiny | 78,228 | 711,979 |
+| Small | 354,452 | 1,621,739 |
+| Medium | 2,287,380 | 4,821,739 |
+
+The analysis included matrix-operation complexity and theoretical memory
+estimates, 38/38 functional and numerical checks, 4/4 initialization and
+4/4 stochastic reproducibility checks, and 8/8 dedicated CUDA tests.
+The synthetic FP32 benchmarks completed 60 groups and 420 measured
+observations, with 30 compatible CPU–CUDA comparisons. Timing depends on
+the recorded hardware, software, input shape and operation. Theoretical
+storage estimates do not measure peak memory. No predictive performance
+has been established.
+
+### Model Architecture and Reproduction
+
+[03 - Model Architecture](notebooks/03_model_architecture.ipynb) documents
+the design, numerical checks, resource estimates and compute-only benchmarks.
+It imports the versioned model components and verifies the saved Pilot and
+Full preprocessing mappings. Raw WiLI-2018 files are unnecessary for this
+analysis.
+
+Open notebook 03 in Google Colab and run the cells in order. Setup creates
+a dedicated checkout of the pinned implementation revision
+`99c7c604ad37c9abb56093ff350f9773c53cd5a3` and checks dependency
+compatibility and preprocessing hashes. Use a GPU runtime for the CUDA
+checks and comparisons. CPU-only runs cannot reproduce the CUDA evidence.
+The reference benchmarks used one PyTorch CPU thread and an NVIDIA Tesla
+T4, with three warm-ups and seven timed repetitions per group. Forward and
+forward-and-backward workloads use synthetic inputs and exclude data loading
+and optimizer updates. Record runtime differences when interpreting timings.
+
+The exported [model architecture results](results/model_architecture/)
+contain 91 files, including the [SHA-256 manifest](results/model_architecture/export_manifest.json).
+The manifest records 90 artifacts and excludes itself. The 18 figures are
+available in PNG and PDF formats. The manifest supports size and byte-integrity
+checks. Save the executed notebook and export before the Colab session ends.
+The notebook provides `download_model_archive()` for an explicit download.
+See [Computational Environment](docs/computational_environment.md) for
+runtime and local execution details.
+
 ### Current Repository Structure
 
 ```text
@@ -382,9 +449,11 @@ notebooks/
   00_environment_setup.ipynb
   01_dataset_analysis.ipynb
   02_data_preprocessing.ipynb
+  03_model_architecture.ipynb
 src/language_identification/
   data/                          # Loading, manifests, datasets and batching
   preprocessing/                 # Normalization, mappings and tokenization
+  models/                        # Configuration and Transformer components
   language_codes.py              # Label validation
 tests/
   unit/
@@ -392,7 +461,8 @@ tests/
 results/
   environment/                   # Initial diagnostics
   eda/                           # EDA tables, figures and inventory
-  preprocessing/                 # Validated mappings, tables, figures and metadata
+  preprocessing/                 # Mappings, analysis and metadata
+  model_architecture/            # Configurations, checks, benchmarks and figures
 scripts/check_environment.py
 pyproject.toml
 requirements.txt
@@ -420,7 +490,7 @@ requirements-local-lock.txt
 - [x] Pilot dataset definition
 - [x] EDA documentation and reference artifact preservation
 - [x] Text preprocessing, tokenization and technical validation
-- [ ] Transformer implementation
+- [x] Transformer implementation and architectural validation
 - [ ] Model training and evaluation
 - [ ] FastText baseline
 - [ ] Comparative experimental analysis
@@ -457,10 +527,10 @@ requirements-local-lock.txt
 
 ## Project Status
 
-Stage 4 is complete for preprocessing implementation and technical validation.
-The [preprocessing report](docs/data_preprocessing.md) and
-[notebook 02](notebooks/02_data_preprocessing.ipynb) document the validated pipeline.
-
-Transformer implementation, training, FastText comparison, quantization and
-browser inference remain planned. No language identification model has been
-trained or evaluated in the preprocessing stage.
+Stage 5 is complete for Transformer implementation, functional and
+computational validation, and documentation. The [preprocessing report](docs/data_preprocessing.md)
+and [notebook 03](notebooks/03_model_architecture.ipynb) document the
+implemented pipeline and architecture. Model training and predictive
+evaluation are next. FastText comparison, quantization and browser inference
+remain planned. No language identification model has been trained or
+predictively evaluated in Stage 5.

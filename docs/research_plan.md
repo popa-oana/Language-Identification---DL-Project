@@ -5,7 +5,7 @@
 - **Master's programme:** Software Engineering
 - **Course:** Deep Learning, 2026–2027
 - **Assigned topic:** 5.6 — Language Identification
-- **Status:** Research protocol revised after EDA; preprocessing implementation and technical validation completed. Predictive evaluation remains pending.
+- **Status:** The research protocol, preprocessing, Transformer implementation and technical validation are complete. Predictive evaluation remains pending.
 
 ## 1. Research scope and motivation
 
@@ -62,19 +62,19 @@ The implemented text normalization uses Unicode NFC followed by whitespace stand
 
 The validated pipeline uses Unicode code-point tokens, with a deterministic vocabulary constructed exclusively from the effective fitting partition for the corresponding experiment. A minimum character frequency of one is the reference candidate: the exploratory inventory of 10,806 characters plus padding (`PAD`) and unknown (`UNK`) tokens would require approximately 5.28 MiB for a 128-dimensional FP32 embedding matrix. A global frequency threshold of 10 yielded a corpus-level unknown occurrence rate of 0.0330%, but 3.1239% for Literary Chinese. This motivates avoiding aggressive global filtering; thresholds of two and five remain optional compression candidates. Vocabulary sizes and unknown rates were measured on the effective training and validation data. No vocabulary is constructed from the official test or validation partition.
 
-The vocabulary, label mapping, maximum input length and truncation rule will be saved with the model. Padding will be excluded from attention and pooling. The same text normalization and character indexing will be reproduced in JavaScript for browser inference.
+The vocabulary, label mapping, maximum input length and truncation rule are recorded in the preprocessing artifacts and will be retained with trained models. Padding is excluded from attention and pooling. The same text normalization and character indexing will be reproduced in JavaScript for browser inference.
 
 The initial maximum sequence length is 512 Unicode code points, selected after comparing it with the 256-character alternative. The EDA found that these limits cover 82.20% and 46.42% of the original official training texts in full, respectively. These are exploratory coverage estimates rather than evidence of classification performance. The initial configuration uses minimum frequency 1, maximum length 512, batch size 32, zero workers, disabled pinning and seed 42. Selection used development data and CPU loading measurements. Truncation rates and prefix collisions were audited by scope and language where applicable. Predictive optimization remains subject to subsequent model validation. FastText receives the same normalized source text; for controlled accuracy comparisons both models will receive the same character-limited text, without additional model-specific content removal. Native unrestricted-input results may be reported separately and clearly labeled.
 
 ## 4. Deep learning methodology
 
-### 4.1 Proposed Transformer
+### 4.1 Implemented Transformer
 
-A custom encoder-only Transformer classifier will be implemented using PyTorch tensor operations and neural-network modules, following the attention principles introduced by Vaswani et al. [3]. It will be trained from randomly initialized parameters, rather than relying solely on an existing pretrained language identification model.
+The character-level encoder-only classifier is implemented in PyTorch, following the attention principles introduced by Vaswani et al. [3]. It is designed for training from randomly initialized parameters. No predictive training has been performed at this stage.
 
-The proposed processing stages are character tokenization, learned character embeddings, positional encoding, stacked Transformer encoder blocks, masked mean pooling and a linear multiclass classification head. Each encoder block will include scaled dot-product multi-head self-attention, residual connections, layer normalization and a feed-forward network with GELU activation and dropout. The initial design uses post-normalization and sinusoidal positional encoding; changes will be justified during implementation.
+The pipeline supplies character IDs and a Boolean mask of valid positions. Scaled, trainable character embeddings are combined with fixed sinusoidal positions and dropout. Independent Post-LN encoder blocks apply multi-head self-attention, residual connections, layer normalization and position-wise feed-forward networks with GELU and dropout. Padding is excluded from attention and masked mean pooling. The linear head returns logits.
 
-The attention operation is computed as `softmax(Q K^T / sqrt(d_k)) V`, with an appropriate padding mask applied before softmax. The Query, Key and Value projections, head dimensions, attention masks and tensor shapes will be documented and tested explicitly. The classifier returns logits; cross-entropy is calculated from logits during training and softmax is used when probabilities are needed for inference. These probabilities will not be interpreted as calibrated confidence without further evaluation.
+Attention uses `softmax(Q K^T / sqrt(d_k)) V` with invalid keys masked before softmax. The head dimension is `d_model / num_heads`. Cross-entropy will be computed from logits during training. Softmax probabilities will require separate calibration assessment before interpretation as confidence.
 
 ### 4.2 Candidate configurations
 
@@ -87,6 +87,20 @@ The attention operation is computed as `softmax(Q K^T / sqrt(d_k)) V`, with an a
 | Dropout | 0.1 | 0.1 | 0.1 |
 
 These are candidate configurations, not validated optimal settings. The Medium model is conditional on pilot resource measurements. Since these profiles change several variables together, their comparison measures the combined effect of model capacity, not the isolated effect of one hyperparameter. If resources permit, an additional controlled ablation will vary encoder depth alone while keeping other settings fixed.
+
+#### 4.2.1 Architectural and computational validation
+
+The three profiles were instantiated with the training-derived Pilot and Full mappings. Small is the initial primary candidate. Its predictive suitability remains to be determined using validation data.
+
+For vocabulary size `V`, model width `D`, feed-forward width `F`, depth `N` and class count `C`, the implemented trainable parameter count is `VD + N(4D² + 2DF + 9D + F) + DC + C`. Theoretical and empirical counts agree for all six configurations.
+
+Counts range from 78,228 for Pilot Tiny to 4,821,739 for Full Medium. The [parameter table](../results/model_architecture/tables/parameter_counts.csv) records each configuration.
+
+For batch size `B` and sequence length `T`, the encoder matrix operations scale as `N B (4TD² + 2TDF + 2T²D)` MACs. The classification projection adds `BDC` MACs. One MAC is counted as two estimated FLOPs. These estimates omit non-matrix operations and memory-access costs.
+
+The theoretical memory analysis separates parameter and buffer storage, intermediate tensors and optimizer-related storage. Full Small requires an estimated 6.44 MiB for FP32 parameters and buffers and 24.75 MiB for static FP32 AdamW training storage. A single FP32 attention matrix at `B=16` and `T=512` has a 64 MiB payload for Small. These values are not measured peak memory.
+
+[Notebook 03](../notebooks/03_model_architecture.ipynb) records 6/6 structural validations, 38/38 functional and numerical checks, 4/4 initialization and 4/4 stochastic reproducibility checks. The synthetic FP32 benchmarks completed 60 groups and 420 observations, yielding 30 compatible CPU–CUDA comparisons. They used three warm-ups and seven timed repetitions per group on a Colab CPU with one PyTorch thread and a Tesla T4. Forward-and-backward timing includes loss and gradient computation and excludes optimizer updates and data loading. These results characterize computational feasibility under the recorded conditions. Predictive effectiveness remains unmeasured.
 
 ### 4.3 Training procedure
 
@@ -156,13 +170,17 @@ PyCharm is the principal development environment and Colab is the intended GPU t
 
 Each final experiment will record its identifier, UTC execution timestamp, Git commit, dataset checksum and split identifiers, configuration, seed, Python and library versions, hardware/device, training history, evaluation metrics, timing settings and model artifact references. Raw CSV/JSON results will be preserved and figures generated from these results. Checkpoints will be saved to persistent storage during long training runs, with a documented resume procedure.
 
-Automated preprocessing tests cover loading, manifest isolation, normalization, vocabulary consistency, label mapping, tokenization, collation and seeded DataLoaders. Model tests will cover attention shapes and masking, pooling, loss/gradient behavior and model serialization. Integration tests will cover a small training run and ONNX/browser parity when those components are introduced. Public notebooks will provide a documented route to reproduce the experiments from a fixed revision of the source code. Dataset and model distribution will respect applicable licenses.
+Automated tests cover preprocessing, model component contracts, tensor shapes and masking, numerical references, gradients, serialization and synthetic pipeline integration. The historical Windows CPU audit collected 1,030 cases, with 1,022 passed and 8 CUDA-dependent cases skipped. Those eight cases passed separately on a Colab Tesla T4. Historical production coverage was 97.81% for statements and 95.00% for branches, with 96.96% combined coverage. See [Software Quality](software_quality.md) for the scope of this evidence.
+
+The architecture analysis uses the pinned implementation revision and the saved preprocessing mappings. Its [export manifest](../results/model_architecture/export_manifest.json) records 90 artifacts in a 91-file export, including 18 figures in PNG and PDF formats. The [provenance metadata](../results/model_architecture/metadata/provenance.json) records the source revision, configuration, seed and preprocessing hashes. Runtime and benchmark conditions are preserved with the results. Reproduction instructions are in [Computational Environment](computational_environment.md).
+
+Implementation correctness and computational feasibility were investigated in Stage 5. Predictive effectiveness, training convergence and generalization require subsequent experiments. Dataset and model distribution will respect applicable licenses.
 
 ## 9. Development milestones and completion criteria
 
 1. Initial environment validation, research plan, dependency configuration and Git setup — completed and published.
 2. Dataset acquisition, integrity checks, exploratory analysis and fixed split preparation - executed, documented and artifacts validated.
-3. Character tokenizer and Transformer implementation, with unit tests and pilot training - tokenizer and preprocessing validation completed; Transformer implementation and pilot training remain pending. See [Data Preprocessing](data_preprocessing.md).
+3. Character tokenizer and Transformer implementation, with unit tests and pilot training - preprocessing and Transformer implementation and technical validation are complete. Pilot training remains pending. See [Data Preprocessing](data_preprocessing.md) and [Notebook 03](../notebooks/03_model_architecture.ipynb).
 4. Full-scope training where feasible, validation-based selection and held-out evaluation.
 5. FastText baseline and controlled efficiency comparison.
 6. Text-length sensitivity experiments.

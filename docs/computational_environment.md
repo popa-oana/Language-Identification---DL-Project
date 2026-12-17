@@ -2,7 +2,7 @@
 
 ## 1. Purpose and status
 
-This document records the environments used for initial development, diagnostic validation, exploratory data analysis (EDA) and preprocessing validation. It does not specify measured minimum system requirements or the final model training environment. The WiLI-2018 exploratory analysis was executed on 12 December 2026 in Google Colab; no language identification model has yet been trained or evaluated. The research protocol is described in [research_plan.md](research_plan.md), the original diagnostic outputs are in [00_environment_setup.ipynb](../notebooks/00_environment_setup.ipynb), and the EDA findings are summarized in [dataset_analysis.md](dataset_analysis.md).
+This document records the environments used for initial development, diagnostic validation, exploratory data analysis (EDA), preprocessing and architecture analysis. It does not specify measured minimum system requirements or the final model training environment. The WiLI-2018 exploratory analysis was executed on 12 December 2026 in Google Colab. The architecture analysis used synthetic inputs and did not measure predictive performance. The research protocol is described in [research_plan.md](research_plan.md), the original diagnostic outputs are in [00_environment_setup.ipynb](../notebooks/00_environment_setup.ipynb), and the EDA findings are summarized in [dataset_analysis.md](dataset_analysis.md).
 
 ## 2. Observed initial environments
 
@@ -168,7 +168,7 @@ A complete independent rerun of the notebook in a fresh Colab session remains a 
 
 ## 9. Reproducibility policy
 
-For each final experiment, preserve the code commit, dataset checksum and fixed split manifests, configuration and seed, device, exact dependency snapshot, metrics and raw outputs. Record Unicode and preprocessing conventions when they affect input representations. Record any environment changes and differences between runs. Matching seeds do not guarantee bitwise-identical results across hardware and library versions. Timing comparisons must use a common benchmark platform and controlled conditions. The initial compatibility checks do not prove that the final model, FastText or ONNX export will work in both environments; those checks belong to later milestones.
+For each final experiment, preserve the code commit, dataset checksum and fixed split manifests, configuration and seed, device, exact dependency snapshot, metrics and raw outputs. Record Unicode and preprocessing conventions when they affect input representations. Record any environment changes and differences between runs. Matching seeds do not guarantee bitwise-identical results across hardware and library versions. Timing comparisons must use a common benchmark platform and controlled conditions. Stage 5 evaluated the implemented Transformer on CPU and CUDA. FastText and ONNX compatibility checks remain part of the corresponding milestones.
 
 ## 10. Recorded preprocessing environment
 
@@ -184,3 +184,20 @@ pipeline revision and verifies the dataset and manifests. The
 [technical report](data_preprocessing.md) describes the configuration and
 output inventory. Record runtime differences and save outputs before the
 Colab session ends.
+
+## 11. Recorded architecture analysis environment
+
+[Notebook 03](../notebooks/03_model_architecture.ipynb) records the analysis of the six candidate configurations. The [runtime record](../results/model_architecture/metadata/runtime.json) identifies Google Colab with Linux x86_64, Python 3.13.18, PyTorch 2.14.1+cu130, NumPy 2.4.6 and one PyTorch CPU thread. The recorded GPU was a Tesla T4 with 15,637,086,208 bytes of device memory. The [benchmark environment record](../results/model_architecture/benchmark/environments.json) contains the CPU and CUDA comparison settings. These observations describe the analysis runtime.
+
+The FP32 benchmark used synthetic valid character IDs, three warm-ups and seven measured repetitions per group. Forward inference and forward-and-backward workloads were timed separately. CUDA operations were synchronized around timing. Data loading, model construction and optimizer updates were outside the timed interval. The results do not measure end-to-end inference or complete training iterations.
+
+### Reproducing notebook 03
+
+1. Open [notebook 03](https://colab.research.google.com/github/popa-oana/Language-Identification---DL-Project/blob/ada071807b9531df4d523c14d37dd0aa6ba1123c/notebooks/03_model_architecture.ipynb) from the published revision in Google Colab. Select a GPU runtime for the CUDA checks and comparisons.
+2. Run the cells in order. Setup creates a dedicated checkout of implementation revision `99c7c604ad37c9abb56093ff350f9773c53cd5a3`, checks the dependency ranges and verifies the saved preprocessing files. Python 3.12 or newer and the required packages are needed. The CUDA test subprocess also requires pytest.
+3. Review the recorded runtime, validation statuses and benchmark protocol. CPU-only execution cannot reproduce the CUDA results. Hardware, software versions and timing values can differ between sessions.
+4. Save the executed notebook and export before the session ends. The notebook writes the export under its external `model_architecture_exports` run directory. Call `download_model_archive()` to download the ZIP and SHA-256 sidecar in Colab.
+
+For local execution, the notebook setup requires an existing clean checkout at the pinned implementation revision and a kernel whose working directory is in that checkout. Open the published notebook separately if it is absent at that revision. The source checkout must contain `results/preprocessing/` and the fixed manifests. No raw WiLI-2018 download is required for architecture analysis. The notebook writes its outputs outside the checkout.
+
+The [export manifest](../results/model_architecture/export_manifest.json) records sizes and SHA-256 digests for 90 artifacts. The manifest is the 91st file and excludes itself from the inventory. The [provenance record](../results/model_architecture/metadata/provenance.json) identifies the implementation revision, seed and preprocessing hashes. Compare these records when assessing a reproduction. Runtime-dependent figures and measurements may differ.
