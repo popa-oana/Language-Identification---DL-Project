@@ -5,7 +5,7 @@
 - **Master's programme:** Software Engineering
 - **Course:** Deep Learning, 2026–2027
 - **Assigned topic:** 5.6 — Language Identification
-- **Status:** The research protocol, preprocessing, Transformer implementation and technical validation are complete. Predictive evaluation remains pending.
+- **Status:** The research protocol, preprocessing, Transformer implementation, training infrastructure validation and preliminary deployment feasibility are complete. Pilot training and predictive evaluation remain pending.
 
 ## 1. Research scope and motivation
 
@@ -108,6 +108,14 @@ Initial candidates are AdamW, learning rate 0.0003, batch size 32 or 64, cross-e
 
 Seeds 42, 123 and 2026 are proposed for repeated final training runs where computationally feasible. The data split remains fixed across runs. Repeated results will be reported as mean and sample standard deviation; single-run results will be explicitly marked. Seeds do not guarantee bitwise reproducibility across hardware and software versions.
 
+Stage 6.8 validated the training and evaluation infrastructure on Windows,
+independently on Linux, and on Kaggle CUDA. Synthetic checkpoint experiments
+confirmed deterministic epoch-boundary resumption across independent Kaggle
+sessions. The final Kaggle suite and coverage are reported in
+[Software Quality](software_quality.md). These checks establish infrastructure
+behavior under the recorded conditions. They do not establish convergence or
+predictive performance.
+
 ### 4.4 FastText baseline
 
 A supervised FastText classifier will be trained on the same fitting data and language labels as the Transformer [4, 5]. Character n-grams will be enabled explicitly (initial candidates: `minn=2`, `maxn=5`), rather than relying on library defaults. Embedding dimension, word n-grams, hash bucket size, learning rate, number of epochs and thread count will be documented and selected using validation data. No external pretrained embeddings are planned for the primary comparison. A majority-class baseline provides a minimal sanity check.
@@ -154,6 +162,45 @@ The quantized graph will be checked for compatibility with ONNX Runtime Web usin
 
 Both FP32 and quantized models will be evaluated on the same held-out examples, with absolute accuracy and macro-F1 differences, file size reduction, prediction agreement and runtime measurements. Browser tests will record browser version, runtime version, execution provider, thread settings, loading time and warm inference latency. A minimal HTML/JavaScript page will demonstrate client-side inference without sending the input text to a prediction server. Tokenization and label mapping parity will be verified using shared test cases, including non-Latin characters and supplementary Unicode code points.
 
+### 6.1 Preliminary feasibility results
+
+The unchanged Full Small Transformer was exported through the legacy ONNX
+exporter at opset 18 after modern graph capture failed. FP32 PyTorch-ONNX Runtime
+CPU parity passed all 54 cases. Dynamic INT8 produced executable linear-only
+Variant A and linear-plus-embedding Variant B, reducing serialized size by
+12.402% and 71.042%, respectively.
+
+ONNX Runtime Web 1.23.2 completed 162/162 Chrome cases using single-threaded
+WASM SIMD. FP32 passed all 54 cases and 9/9 browser structural comparisons.
+The maximum absolute Chrome-CPU error was 2.145767211914062e-6 at
+atol=2e-5 and rtol=1e-4. The 284 sample evaluations include eight additional
+sample evaluations from repeated cases relative to the 276 in Stage 6.8.1.3.
+
+Both quantized graphs executed successfully. Strict same-graph CPU-WASM
+parity failed, and each variant passed 8/9 browser structural comparisons,
+with sensitivity to batch composition. Repeated outputs were bitwise
+identical. Within Chrome, agreement with Chrome FP32 was 280/284 and 272/284
+for top-1 and 269/284 and 253/284 for top-5 sets for A and B, respectively.
+The corresponding CPU top-1 agreements with CPU FP32 were 226/284 and
+227/284. The cause of the runtime differences has not been established.
+
+These experiments used untrained models and synthetic inputs. Agreement
+does not measure predictive accuracy. FP32 is the preliminary deployment
+reference. The inference interface must validate matching rank-two int64
+IDs and Boolean masks, the ID range 0-10362, PAD ID 0 mask consistency,
+lengths 1-512 and at least one valid token per row. Edge did not reach
+inference, so its portability remains unverified and the original full
+browser matrix remains incomplete.
+Stage 7 will investigate quantization optimization, trained-model evaluation,
+tokenization parity and cross-browser behavior.
+
+The supplementary closure record is
+`Language-Identification-Stage-6.8.1.4-Closure-Audit.zip`
+(SHA-256
+`8d8ae665499fb7a3d0dc9f6d52dfd19781991b441edf199ad8d70ba16c175ef3`).
+It preserves the original experimental limitations and distinguishes
+same-graph comparisons from comparisons against FP32.
+
 ## 7. Original contribution and limitations
 
 The planned original contribution is the design and implementation of a compact character-level Transformer for this task, an explicitly tested attention mechanism, a controlled comparative protocol, and empirical analysis of model capacity, text length and quantized deployment. Diacritic robustness is an optional additional investigation, to be performed after the assigned extensions are complete. No claim of global methodological novelty is made.
@@ -166,7 +213,7 @@ The local development environment has been validated: Windows 10 x64, AMD Ryzen 
 
 The reference EDA run used a Colab CPU runtime with Python 3.13.18, Unicode 15.1.0 and Scikit-learn 1.6.1. The [EDA export inventory](../results/eda/export_manifest.json) records the exact package versions, source checksum, and sizes and SHA-256 fingerprints of 62 artifacts (63 files including the inventory). The saved outputs and integrated artifacts have been audited; a fresh-runtime end-to-end rerun remains pending before final submission. The preserved manifests are authoritative even if a different library version generates a different candidate split.
 
-PyCharm is the principal development environment and Colab is the intended GPU training environment. The initial local dependency inventory is recorded in `requirements-local-lock.txt`. Separate installation instructions will account for CPU/GPU and Windows/Linux differences. Final experiment dependency versions will be fixed after compatibility testing; Colab packages will not be changed indiscriminately.
+PyCharm is the principal development environment. Colab was used for earlier GPU validation and Kaggle for the Stage 6.8 CUDA validation. The initial local dependency inventory is recorded in `requirements-local-lock.txt`. Separate installation instructions will account for CPU/GPU and Windows/Linux differences. Final experiment dependency versions will be fixed after compatibility testing; Colab packages will not be changed indiscriminately.
 
 Each final experiment will record its identifier, UTC execution timestamp, Git commit, dataset checksum and split identifiers, configuration, seed, Python and library versions, hardware/device, training history, evaluation metrics, timing settings and model artifact references. Raw CSV/JSON results will be preserved and figures generated from these results. Checkpoints will be saved to persistent storage during long training runs, with a documented resume procedure.
 
@@ -174,9 +221,13 @@ Automated tests cover preprocessing, model component contracts, tensor shapes an
 
 The architecture analysis uses the pinned implementation revision and the saved preprocessing mappings. Its [export manifest](../results/model_architecture/export_manifest.json) records 90 artifacts in a 91-file export, including 18 figures in PNG and PDF formats. The [provenance metadata](../results/model_architecture/metadata/provenance.json) records the source revision, configuration, seed and preprocessing hashes. Runtime and benchmark conditions are preserved with the results. Reproduction instructions are in [Computational Environment](computational_environment.md).
 
-Implementation correctness and computational feasibility were investigated in Stage 5. Predictive effectiveness, training convergence and generalization require subsequent experiments. Dataset and model distribution will respect applicable licenses.
+Implementation correctness and computational feasibility were investigated in Stage 5. Stages 6.8 and 6.8.1 validated training infrastructure and preliminary deployment feasibility. Predictive effectiveness, training convergence and generalization require subsequent experiments. Dataset and model distribution will respect applicable licenses.
 
 ## 9. Development milestones and completion criteria
+
+Stage 6.9, Pilot Training and Hyperparameter Validation, is next. The
+approved experimental protocol remains unchanged. Stage 7 will assess
+trained models, quantization and cross-browser deployment.
 
 1. Initial environment validation, research plan, dependency configuration and Git setup — completed and published.
 2. Dataset acquisition, integrity checks, exploratory analysis and fixed split preparation - executed, documented and artifacts validated.

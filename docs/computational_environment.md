@@ -2,7 +2,7 @@
 
 ## 1. Purpose and status
 
-This document records the environments used for initial development, diagnostic validation, exploratory data analysis (EDA), preprocessing and architecture analysis. It does not specify measured minimum system requirements or the final model training environment. The WiLI-2018 exploratory analysis was executed on 12 December 2026 in Google Colab. The architecture analysis used synthetic inputs and did not measure predictive performance. The research protocol is described in [research_plan.md](research_plan.md), the original diagnostic outputs are in [00_environment_setup.ipynb](../notebooks/00_environment_setup.ipynb), and the EDA findings are summarized in [dataset_analysis.md](dataset_analysis.md).
+This document records the environments used for development, analysis, training infrastructure validation and preliminary deployment. It does not specify measured minimum system requirements or the final model training environment. The WiLI-2018 exploratory analysis was executed on 12 December 2026 in Google Colab. The architecture and preliminary deployment analyses used synthetic inputs and did not measure predictive performance. The research protocol is described in [research_plan.md](research_plan.md), the original diagnostic outputs are in [00_environment_setup.ipynb](../notebooks/00_environment_setup.ipynb), and the EDA findings are summarized in [dataset_analysis.md](dataset_analysis.md).
 
 ## 2. Observed initial environments
 
@@ -42,7 +42,7 @@ The initial observed versions are listed below. `requirements.txt` contains prov
 | psutil | 7.2.2 | 5.9.5 |
 | ipykernel | 7.4.0 | 6.17.1 |
 
-PyTorch provides differentiable tensor operations and neural-network training; NumPy, pandas and SciPy support numeric analysis and data preparation; scikit-learn provides split and evaluation utilities; matplotlib and seaborn support figures; pytest supports automated validation; PyYAML stores configurations; tqdm monitors progress; psutil records resources; ipykernel supports notebook execution. FastText and ONNX dependencies will be added and validated in their corresponding implementation stages.
+PyTorch provides differentiable tensor operations and neural-network training; NumPy, pandas and SciPy support numeric analysis and data preparation; scikit-learn provides split and evaluation utilities; matplotlib and seaborn support figures; pytest supports automated validation; PyYAML stores configurations; tqdm monitors progress; psutil records resources; ipykernel supports notebook execution. FastText remains planned. Preliminary ONNX validation used an isolated environment outside the project dependency files.
 
 ## 4. Windows setup (for a fresh checkout)
 
@@ -168,7 +168,7 @@ A complete independent rerun of the notebook in a fresh Colab session remains a 
 
 ## 9. Reproducibility policy
 
-For each final experiment, preserve the code commit, dataset checksum and fixed split manifests, configuration and seed, device, exact dependency snapshot, metrics and raw outputs. Record Unicode and preprocessing conventions when they affect input representations. Record any environment changes and differences between runs. Matching seeds do not guarantee bitwise-identical results across hardware and library versions. Timing comparisons must use a common benchmark platform and controlled conditions. Stage 5 evaluated the implemented Transformer on CPU and CUDA. FastText and ONNX compatibility checks remain part of the corresponding milestones.
+For each final experiment, preserve the code commit, dataset checksum and fixed split manifests, configuration and seed, device, exact dependency snapshot, metrics and raw outputs. Record Unicode and preprocessing conventions when they affect input representations. Record any environment changes and differences between runs. Matching seeds do not guarantee bitwise-identical results across hardware and library versions. Timing comparisons must use a common benchmark platform and controlled conditions. Stage 5 evaluated the implemented Transformer on CPU and CUDA. Stage 6.8.1 added preliminary ONNX and browser feasibility checks. FastText compatibility remains part of its corresponding milestone.
 
 ## 10. Recorded preprocessing environment
 
@@ -201,3 +201,31 @@ The FP32 benchmark used synthetic valid character IDs, three warm-ups and seven 
 For local execution, the notebook setup requires an existing clean checkout at the pinned implementation revision and a kernel whose working directory is in that checkout. Open the published notebook separately if it is absent at that revision. The source checkout must contain `results/preprocessing/` and the fixed manifests. No raw WiLI-2018 download is required for architecture analysis. The notebook writes its outputs outside the checkout.
 
 The [export manifest](../results/model_architecture/export_manifest.json) records sizes and SHA-256 digests for 90 artifacts. The manifest is the 91st file and excludes itself from the inventory. The [provenance record](../results/model_architecture/metadata/provenance.json) identifies the implementation revision, seed and preprocessing hashes. Compare these records when assessing a reproduction. Runtime-dependent figures and measurements may differ.
+
+## 12. Stage 6.8 training infrastructure environments
+
+Windows and independent Linux validation were completed before the final
+Kaggle CUDA run. Kaggle reported Linux x86_64, Python 3.13.16, PyTorch
+2.11.0+cu130, CUDA 13.0 and NumPy 2.1.3. The test and checkpoint runs used
+one visible NVIDIA Tesla T4 with CUBLAS_WORKSPACE_CONFIG=:4096:8. The final
+suite passed 1,654/1,654 tests. The checkpoint audit resumed from an
+epoch-boundary checkpoint across independent sessions and confirmed
+14/14 equivalence checks using synthetic data.
+
+Kaggle validation used the available native environment without reinstalling dependencies. NumPy 2.1.3, pytest 8.4.2 and PyYAML 6.0.3 were below the declared minimum versions in requirements.txt of 2.4.6, 9.2.0 and 6.0.4, respectively. The results confirm compatibility with the environment used. They do not establish full compliance with all declared minimum versions.
+
+These results apply to the recorded configurations. Reproducibility can
+vary across devices, operating systems and library versions. Record the
+actual environment, seeds, device and checkpoint provenance for each
+subsequent training run. See [Software Quality](software_quality.md) for
+coverage and checkpoint scope.
+
+## 13. Stage 6.8.1 deployment environment
+
+The ONNX feasibility study used an isolated Windows CPU environment with
+Python 3.12.10, PyTorch 2.9.1+cpu, ONNX 1.17.0 and ONNX Runtime 1.23.2.
+Chrome 158.0.8127.109 ran ONNX Runtime Web 1.23.2 with single-threaded WASM
+SIMD. All three graphs executed in Chrome. FP32 met the fixed numerical
+and structural criteria. Quantized CPU-WASM strict parity failed. Edge
+portability was not verified. These observations cover untrained models
+and synthetic inputs. FP32 is the preliminary deployment reference.

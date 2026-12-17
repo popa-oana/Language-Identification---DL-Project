@@ -203,13 +203,11 @@ experimental runs.
 - Seaborn
 - Pytest
 
-### Planned Extensions
+### Deployment and Comparison Tools
 
-- FastText
-- ONNX
-- ONNX Runtime
-- ONNX Runtime Web
-- JavaScript
+- ONNX, ONNX Runtime and ONNX Runtime Web for preliminary deployment validation
+- JavaScript for the browser feasibility harness
+- FastText for the planned baseline comparison
 
 ### Development Environments
 
@@ -440,6 +438,25 @@ The notebook provides `download_model_archive()` for an explicit download.
 See [Computational Environment](docs/computational_environment.md) for
 runtime and local execution details.
 
+### Training Infrastructure and Preliminary Deployment
+
+Stage 6.8 validated the training and evaluation infrastructure on Windows,
+independently on Linux, and on Kaggle CUDA. The final Kaggle suite passed
+1,654/1,654 tests. Synthetic checkpoint tests confirmed deterministic
+epoch-boundary resumption across independent sessions. See
+[Software Quality](docs/software_quality.md) and
+[Computational Environment](docs/computational_environment.md) for scope and
+coverage.
+
+Stage 6.8.1 validated legacy ONNX export, FP32 CPU parity and technical
+execution of both dynamic INT8 variants. Chrome completed 162/162 cases with
+single-threaded WASM. FP32 passed numerical and structural checks. Quantized
+CPU-WASM strict parity was not achieved, and Edge portability remains
+unverified. FP32 is the preliminary deployment reference. These experiments
+used untrained models and synthetic inputs. They do not measure predictive
+accuracy. The [Research Plan](docs/research_plan.md) records the limitations
+and Stage 7 follow-up work.
+
 ### Current Repository Structure
 
 ```text
@@ -491,12 +508,16 @@ requirements-local-lock.txt
 - [x] EDA documentation and reference artifact preservation
 - [x] Text preprocessing, tokenization and technical validation
 - [x] Transformer implementation and architectural validation
+- [x] Training and evaluation infrastructure validation
+- [x] Preliminary ONNX export and dynamic INT8 feasibility
+- [x] Preliminary Chrome WASM validation
+- [ ] Pilot training and hyperparameter validation
 - [ ] Model training and evaluation
 - [ ] FastText baseline
 - [ ] Comparative experimental analysis
 - [ ] Text length sensitivity analysis
-- [ ] Model quantization
-- [ ] Browser-based inference
+- [ ] Trained-model quantization evaluation
+- [ ] Cross-browser validation
 - [ ] Additional robustness experiments
 - [ ] Final technical report
 - [ ] Scientific presentation
@@ -527,10 +548,7 @@ requirements-local-lock.txt
 
 ## Project Status
 
-Stage 5 is complete for Transformer implementation, functional and
-computational validation, and documentation. The [preprocessing report](docs/data_preprocessing.md)
-and [notebook 03](notebooks/03_model_architecture.ipynb) document the
-implemented pipeline and architecture. Model training and predictive
-evaluation are next. FastText comparison, quantization and browser inference
-remain planned. No language identification model has been trained or
-predictively evaluated in Stage 5.
+Stages 6.8 and 6.8.1 are complete for training infrastructure and preliminary
+deployment feasibility. The [Research Plan](docs/research_plan.md) defines
+the remaining experiments. Stage 6.9, Pilot Training and Hyperparameter
+Validation, is next. Predictive training and evaluation have not started.

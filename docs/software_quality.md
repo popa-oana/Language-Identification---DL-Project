@@ -64,3 +64,25 @@ The Stage 4 documentation audit passed all 531 tests on Python 3.12.10 and PyTor
 ## 5. Interpretation
 
 Coverage measures execution of code paths and does not prove correctness for all inputs. Real-data validation is documented separately in [Data Preprocessing and Validation](data_preprocessing.md).
+
+## 6. Stage 6.8 training infrastructure validation
+
+The final Kaggle CUDA execution passed 1,654/1,654 tests with no failures or
+skips. Windows and independent Linux validation also completed. Coverage
+over the production package was 94.54% for statements, 88.31% for branches
+and 92.76% combined. These values describe the final Kaggle execution.
+Earlier CPU coverage figures above refer to different source and test scopes.
+
+The statement and branch results are below the historical 95% and 90%
+targets, respectively. Coverage measures executed paths and does not establish
+predictive quality. The audit used
+synthetic training and evaluation fixtures. Checkpoint persistence and
+epoch-boundary resumption across independent Kaggle sessions passed 14/14
+equivalence checks over three synthetic epochs. The comparison covered
+model and optimizer state, random state and numeric training history, excluding training and validation execution times. Exact
+equivalence applies to the recorded configuration and environment. It does
+not establish bitwise identity across hardware or library versions.
+
+The checkpoint evidence is preserved in
+`Stage-6.8-Kaggle-Checkpoint-Final-Audit.zip`. Predictive training and
+held-out evaluation remain pending.
