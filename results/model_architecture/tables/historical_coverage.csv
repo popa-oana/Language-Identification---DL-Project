@@ -1,0 +1,3 @@
+Stage,Branch coverage,Branches,Combined coverage,Commit,Covered branches,Covered model branches,Covered model statements,Covered statements,Environment,Excluded lines,Missing branches,Missing statements,Model branch coverage,Model branches,Model statement coverage,Model statements,Statement coverage,Statements
+5.9.1 baseline,95.0,660,96.95712309820193,3ffe1c75fb21910d1340a3d0309479e2bcdf30d4,627,192,427,1476,Historical Windows CPU,0,33,33,97.95918367346938,196,100.0,427,97.8131212723658,1509
+5.9.2 post-consolidation,95.0,660,96.95712309820193,99c7c604ad37c9abb56093ff350f9773c53cd5a3,627,192,427,1476,Historical Windows CPU,0,33,33,97.95918367346938,196,100.0,427,97.8131212723658,1509

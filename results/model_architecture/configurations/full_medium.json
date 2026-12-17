@@ -1,0 +1,13 @@
+{
+  "d_model": 256,
+  "dropout": 0.1,
+  "ff_dim": 512,
+  "layer_norm_eps": 1e-05,
+  "max_length": 512,
+  "num_classes": 235,
+  "num_heads": 8,
+  "num_layers": 4,
+  "pad_id": 0,
+  "schema_version": 1,
+  "vocab_size": 10363
+}

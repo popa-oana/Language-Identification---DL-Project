@@ -1,0 +1,90 @@
+{
+  "cpu": {
+    "common": {
+      "commit": "99c7c604ad37c9abb56093ff350f9773c53cd5a3",
+      "cpu_model": "x86_64",
+      "cuda_build": "13.0",
+      "cuda_matmul_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "cudnn_tf32": true,
+      "cudnn_version": 92900,
+      "default_dtype": "torch.float32",
+      "deterministic_algorithms": false,
+      "deterministic_warn_only": false,
+      "logical_cpus": 2,
+      "machine": "x86_64",
+      "matmul_precision": "highest",
+      "numpy": "2.4.6",
+      "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "ram_total_bytes": 13605818368,
+      "source_sha256": "0aa53bc47d403acac47816fae1c2b42ba107e68139338edea4605b0011d10be7",
+      "torch": "2.14.1+cu130",
+      "torch_build_sha256": "ea52faa8d67f452e5d5028e88af507b341da02042f8bd1f8deff459bb0cbb4bb",
+      "torch_interop_threads": 1,
+      "torch_threads": 1
+    },
+    "device": {
+      "device": "cpu",
+      "type": "cpu"
+    },
+    "device_identity": "c3943b06f0085a07e40a4838fcfeb7541b2d75140542a0e2658b86e8d7b9dd67",
+    "environment_identity": "7e6b608a89b6f68ca347352125cce205af043805149add36fb7c2665410c0e70",
+    "snapshot": {
+      "ram_available_bytes": 10617708544,
+      "ram_total_bytes": 13605818368,
+      "timestamp_utc": "2026-12-16T22:24:48.434930+00:00"
+    }
+  },
+  "cuda:0": {
+    "common": {
+      "commit": "99c7c604ad37c9abb56093ff350f9773c53cd5a3",
+      "cpu_model": "x86_64",
+      "cuda_build": "13.0",
+      "cuda_matmul_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "cudnn_tf32": true,
+      "cudnn_version": 92900,
+      "default_dtype": "torch.float32",
+      "deterministic_algorithms": false,
+      "deterministic_warn_only": false,
+      "logical_cpus": 2,
+      "machine": "x86_64",
+      "matmul_precision": "highest",
+      "numpy": "2.4.6",
+      "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "ram_total_bytes": 13605818368,
+      "source_sha256": "0aa53bc47d403acac47816fae1c2b42ba107e68139338edea4605b0011d10be7",
+      "torch": "2.14.1+cu130",
+      "torch_build_sha256": "ea52faa8d67f452e5d5028e88af507b341da02042f8bd1f8deff459bb0cbb4bb",
+      "torch_interop_threads": 1,
+      "torch_threads": 1
+    },
+    "device": {
+      "capability": [
+        7,
+        5
+      ],
+      "device": "cuda:0",
+      "driver_versions": [
+        "580.82.07"
+      ],
+      "multiprocessors": 40,
+      "name": "Tesla T4",
+      "total_memory_bytes": 15637086208,
+      "type": "cuda"
+    },
+    "device_identity": "f9d42a0125d1bf0a573d34a2b3c5e6ae554c44d7f8bb2bed038d492f46b39317",
+    "environment_identity": "7e6b608a89b6f68ca347352125cce205af043805149add36fb7c2665410c0e70",
+    "snapshot": {
+      "cuda_free_bytes": 15394996224,
+      "cuda_total_bytes": 15637086208,
+      "ram_available_bytes": 10545315840,
+      "ram_total_bytes": 13605818368,
+      "timestamp_utc": "2026-12-16T22:24:57.733599+00:00"
+    }
+  }
+}

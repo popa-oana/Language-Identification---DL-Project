@@ -1,0 +1,9 @@
+Node ID,Detail,Seconds,Status
+tests/unit/test_attention.py::test_cuda_attention_and_gradients,,0.213,passed
+tests/unit/test_attention.py::test_mha_cuda_forward_backward,,0.032,passed
+tests/unit/test_classifier.py::test_complete_model_cuda_backward,,0.047,passed
+tests/unit/test_classifier.py::test_cuda_forward_backward[classifier],,0.01,passed
+tests/unit/test_classifier.py::test_cuda_forward_backward[pooling],,0.047,passed
+tests/unit/test_embeddings.py::test_cuda_transfer_and_gradients,,0.003,passed
+tests/unit/test_encoder.py::test_cuda_forward_backward[block],,0.009,passed
+tests/unit/test_encoder.py::test_cuda_forward_backward[ffn],,0.003,passed

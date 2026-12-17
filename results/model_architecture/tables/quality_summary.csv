@@ -1,0 +1,5 @@
+Evidence,Scope,Provenance,Status
+CUDA test cases,Active runtime,Chapter 10 JUnit validation,passed
+Coverage.py,Historical Windows CPU,Stages 5.9.1 and 5.9.2,See count-based coverage table
+Current initialization and stochastic checks,Active runtime,Chapter 10 execution,See scenario results
+Software quality tests,Historical Windows CPU,Stage 5.9.2 audit,"1,022 passed, 8 skipped"

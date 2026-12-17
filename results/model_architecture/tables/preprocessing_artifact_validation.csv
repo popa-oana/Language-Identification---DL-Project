@@ -1,0 +1,3 @@
+Scope,Config SHA-256,Language classes,Mapping source,Maximum length,PAD ID,UNK ID,Vocabulary size
+Full,0120c31a20003923c6063aafc0bec1c9598bd7fd85e936e7fee7f2ca243db3e6,235,results/preprocessing/full,512,0,1,10363
+Pilot,5281bebcc5618af745265630e65f358ddc4849f0903069430e1a656a31481502,20,results/preprocessing/pilot,512,0,1,679

@@ -1,0 +1,67 @@
+{
+  "completeness": "complete",
+  "cuda_validation": {
+    "collected": 8,
+    "commit": "99c7c604ad37c9abb56093ff350f9773c53cd5a3",
+    "cuda_available": true,
+    "cuda_device": "Tesla T4",
+    "cuda_index": 0,
+    "detail": "All selected CUDA cases passed.",
+    "errors": 0,
+    "failed": 0,
+    "not_executed": 0,
+    "passed": 8,
+    "process_returncode": 0,
+    "process_seconds": 3.2853318160000526,
+    "pytest": "9.2.0",
+    "python": "3.13.18",
+    "seed_reference": 42,
+    "skipped": 0,
+    "status": "passed",
+    "test_sha256": {
+      "tests/unit/test_attention.py": "d8d7023ce623a070c2860a7e3dd9beb078c38dde6332e5fe84b35c64f636f989",
+      "tests/unit/test_classifier.py": "a0e3f68bb9696183a830d810ccb8cc0613884c519188e69f3c119167df274219",
+      "tests/unit/test_embeddings.py": "89964a56d0dd352119529715f2a4aef0e5015496b9d083a14f653d56eb729a86",
+      "tests/unit/test_encoder.py": "48eb90d6ea2d41ad901198c511ac66fd217d3fcbba66eb33b1df33b65a8c8564"
+    },
+    "timestamp_utc": "2026-12-16T22:26:18.594240+00:00",
+    "torch": "2.14.1+cu130",
+    "torch_cpu_threads": 1,
+    "unreported": 0
+  },
+  "gpu": {
+    "available": true,
+    "device": "Tesla T4",
+    "total_memory_bytes": 15637086208
+  },
+  "historical_quality": "See historical quality and coverage tables.",
+  "junit_export": {
+    "path": "metadata/cuda_junit.xml",
+    "status": "exported"
+  },
+  "runtime": {
+    "cuda_available": true,
+    "cuda_build": "13.0",
+    "cuda_device": "Tesla T4",
+    "cuda_validation_status": "passed",
+    "implementation_commit": "99c7c604ad37c9abb56093ff350f9773c53cd5a3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "pytest": "9.2.0",
+    "python": "3.13.18",
+    "reference_seed": 42,
+    "timestamp_utc": "2026-12-16T22:26:43.464496+00:00",
+    "torch": "2.14.1+cu130",
+    "torch_cpu_threads": 1
+  },
+  "status_counts": {
+    "cuda_tests": {
+      "passed": 8
+    },
+    "functional": {
+      "passed": 38
+    },
+    "reproducibility": {
+      "passed": 8
+    }
+  }
+}

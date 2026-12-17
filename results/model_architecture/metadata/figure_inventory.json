@@ -1,0 +1,182 @@
+[
+  {
+    "files": [
+      "figures/figure_01_end_to_end_transformer_architecture.png",
+      "figures/figure_01_end_to_end_transformer_architecture.pdf"
+    ],
+    "number": 1,
+    "reason": null,
+    "status": "exported",
+    "title": "End-to-End Transformer Architecture"
+  },
+  {
+    "files": [
+      "figures/figure_02_sinusoidal_positional_encoding_heatmap.png",
+      "figures/figure_02_sinusoidal_positional_encoding_heatmap.pdf"
+    ],
+    "number": 2,
+    "reason": null,
+    "status": "exported",
+    "title": "Sinusoidal Positional Encoding Heatmap"
+  },
+  {
+    "files": [
+      "figures/figure_03_positional_encoding_functions.png",
+      "figures/figure_03_positional_encoding_functions.pdf"
+    ],
+    "number": 3,
+    "reason": null,
+    "status": "exported",
+    "title": "Positional Encoding Functions"
+  },
+  {
+    "files": [
+      "figures/figure_04_multi_head_self_attention_visualization.png",
+      "figures/figure_04_multi_head_self_attention_visualization.pdf"
+    ],
+    "number": 4,
+    "reason": null,
+    "status": "exported",
+    "title": "Multi-Head Self-Attention Visualization"
+  },
+  {
+    "files": [
+      "figures/figure_05_padding_mask_and_attention_weight_distribution.png",
+      "figures/figure_05_padding_mask_and_attention_weight_distribution.pdf"
+    ],
+    "number": 5,
+    "reason": null,
+    "status": "exported",
+    "title": "Padding Mask and Attention Weight Distribution"
+  },
+  {
+    "files": [
+      "figures/figure_06_trainable_parameter_comparison.png",
+      "figures/figure_06_trainable_parameter_comparison.pdf"
+    ],
+    "number": 6,
+    "reason": null,
+    "status": "exported",
+    "title": "Trainable Parameter Comparison"
+  },
+  {
+    "files": [
+      "figures/figure_07_parameter_distribution_by_component.png",
+      "figures/figure_07_parameter_distribution_by_component.pdf"
+    ],
+    "number": 7,
+    "reason": null,
+    "status": "exported",
+    "title": "Parameter Distribution by Component"
+  },
+  {
+    "files": [
+      "figures/figure_08_computational_complexity_scaling.png",
+      "figures/figure_08_computational_complexity_scaling.pdf"
+    ],
+    "number": 8,
+    "reason": null,
+    "status": "exported",
+    "title": "Computational Complexity Scaling"
+  },
+  {
+    "files": [
+      "figures/figure_09_mac_distribution_by_operation.png",
+      "figures/figure_09_mac_distribution_by_operation.pdf"
+    ],
+    "number": 9,
+    "reason": null,
+    "status": "exported",
+    "title": "MAC Distribution by Operation"
+  },
+  {
+    "files": [
+      "figures/figure_10_batch_size_and_sequence_length_complexity.png",
+      "figures/figure_10_batch_size_and_sequence_length_complexity.pdf"
+    ],
+    "number": 10,
+    "reason": null,
+    "status": "exported",
+    "title": "Batch Size and Sequence Length Complexity"
+  },
+  {
+    "files": [
+      "figures/figure_11_parameter_and_buffer_memory_comparison.png",
+      "figures/figure_11_parameter_and_buffer_memory_comparison.pdf"
+    ],
+    "number": 11,
+    "reason": null,
+    "status": "exported",
+    "title": "Parameter and Buffer Memory Comparison"
+  },
+  {
+    "files": [
+      "figures/figure_12_intermediate_tensor_memory_distribution.png",
+      "figures/figure_12_intermediate_tensor_memory_distribution.pdf"
+    ],
+    "number": 12,
+    "reason": null,
+    "status": "exported",
+    "title": "Intermediate Tensor Memory Distribution"
+  },
+  {
+    "files": [
+      "figures/figure_13_attention_matrix_memory_scaling.png",
+      "figures/figure_13_attention_matrix_memory_scaling.pdf"
+    ],
+    "number": 13,
+    "reason": null,
+    "status": "exported",
+    "title": "Attention Matrix Memory Scaling"
+  },
+  {
+    "files": [
+      "figures/figure_14_theoretical_training_memory_comparison.png",
+      "figures/figure_14_theoretical_training_memory_comparison.pdf"
+    ],
+    "number": 14,
+    "reason": null,
+    "status": "exported",
+    "title": "Theoretical Training Memory Comparison"
+  },
+  {
+    "files": [
+      "figures/figure_15_cpu_forward_latency.png",
+      "figures/figure_15_cpu_forward_latency.pdf"
+    ],
+    "number": 15,
+    "reason": null,
+    "status": "exported",
+    "title": "CPU Forward Latency"
+  },
+  {
+    "files": [
+      "figures/figure_16_cpu_and_gpu_forward_backward_performance.png",
+      "figures/figure_16_cpu_and_gpu_forward_backward_performance.pdf"
+    ],
+    "number": 16,
+    "reason": null,
+    "status": "exported",
+    "title": "CPU and GPU Forward-Backward Performance"
+  },
+  {
+    "files": [
+      "figures/figure_17_computational_throughput_comparison.png",
+      "figures/figure_17_computational_throughput_comparison.pdf"
+    ],
+    "number": 17,
+    "reason": null,
+    "status": "exported",
+    "title": "Computational Throughput Comparison"
+  },
+  {
+    "files": [
+      "figures/figure_18_architecture_complexity_and_resource_trade_off.png",
+      "figures/figure_18_architecture_complexity_and_resource_trade_off.pdf"
+    ],
+    "number": 18,
+    "reason": null,
+    "status": "exported",
+    "title": "Architecture Complexity and Resource Trade-Off"
+  }
+]

@@ -1,0 +1,5 @@
+Scenario,Device,Status,Checks
+Model initialization,cpu,passed,2
+Model initialization,cuda:0,passed,2
+Stochastic operations,cpu,passed,2
+Stochastic operations,cuda:0,passed,2

@@ -1,0 +1,7 @@
+Historical addition,Purpose
+All-padding pooling,Invalid input rejection
+Classification dtype,Native dtype mismatch outside autocast
+Integrated dropout,Controlled seeded reference
+Maximum-length mixed inputs,"Shape, padding and separate-input agreement"
+Positional buffer conversion,Stored values across floating-point formats
+Singleton classification head,Forward and gradient contract

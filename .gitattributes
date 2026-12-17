@@ -2,3 +2,4 @@
 data/splits/** -text
 results/eda/** -text
 results/preprocessing/** -text
+results/model_architecture/** -text

@@ -1,0 +1,12 @@
+Tensor,Elements,Shape,Storage assumption
+Attention output,BTD,"[B,T,D]",Activation dtype assumption
+Attention probabilities,BHT²,"[B,H,T,T]",FP32 for FP16/BF16 inputs
+Attention scores,BHT²,"[B,H,T,T]",FP32 for FP16/BF16 inputs
+Embedding activations,BTD,"[B,T,D]",Activation dtype
+Encoder output,BTD,"[B,T,D]",Activation dtype assumption
+Feed-forward hidden,BTF,"[B,T,F]",Activation dtype assumption
+Key,BHTd_k = BTD,"[B,H,T,d_k]",Activation dtype before attention
+Logits,BC,"[B,C]",Projection output dtype assumption
+Pooled representation,BD,"[B,D]",Returned in input dtype
+Query,BHTd_k = BTD,"[B,H,T,d_k]",Activation dtype before attention
+Value,BHTd_k = BTD,"[B,H,T,d_k]",Activation dtype before attention

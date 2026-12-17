@@ -1,0 +1,7 @@
+Scope,Profile,Buffer elements,Empirical − theoretical,Non-trainable,Theoretical,Total parameters,Trainable
+Full,Medium,131072,0,0,4821739,4821739,4821739
+Full,Small,65536,0,0,1621739,1621739,1621739
+Full,Tiny,32768,0,0,711979,711979,711979
+Pilot,Medium,131072,0,0,2287380,2287380,2287380
+Pilot,Small,65536,0,0,354452,354452,354452
+Pilot,Tiny,32768,0,0,78228,78228,78228

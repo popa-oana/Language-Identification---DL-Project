@@ -1,0 +1,7 @@
+Scope,Profile,Device,"Embedding [B,T,D]",Encoder blocks,Head dimension,"Input [B,T]","Logits [B,C]",Structure
+Full,Medium,cuda,"[2,4,256]",4,32,"[2,4]","[2,235]",Passed
+Full,Small,cuda,"[2,4,128]",2,32,"[2,4]","[2,235]",Passed
+Full,Tiny,cuda,"[2,4,64]",1,32,"[2,4]","[2,235]",Passed
+Pilot,Medium,cuda,"[2,4,256]",4,32,"[2,4]","[2,20]",Passed
+Pilot,Small,cuda,"[2,4,128]",2,32,"[2,4]","[2,20]",Passed
+Pilot,Tiny,cuda,"[2,4,64]",1,32,"[2,4]","[2,20]",Passed

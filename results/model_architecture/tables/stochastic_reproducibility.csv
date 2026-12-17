@@ -1,0 +1,5 @@
+Scope,Profile,Device,Active dropout,Detail,Evaluation RNG unchanged,Evaluation logits within tolerance,Evaluation max absolute error,RNG restored,Scenario,Seed,Status,Training RNG advanced,Training logits within tolerance,Training max absolute error
+Full,Small,cpu,True,,True,True,0.0,True,Stochastic operations,2101091789,passed,True,True,0.0
+Full,Small,cuda:0,True,,True,True,0.0,True,Stochastic operations,2101091789,passed,True,True,0.0
+Pilot,Small,cpu,True,,True,True,0.0,True,Stochastic operations,2787308711,passed,True,True,0.0
+Pilot,Small,cuda:0,True,,True,True,0.0,True,Stochastic operations,2787308711,passed,True,True,0.0

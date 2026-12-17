@@ -1,0 +1,31 @@
+Scope,Profile,Component,Absolute parameters,Empirical,Percent of total,Theoretical
+Full,Medium,Character embeddings,2652928,2652928,55.02014936934579,2652928
+Full,Medium,Classification head,60395,60395,1.25255639096185,60395
+Full,Medium,Layer normalization,4096,4096,0.08494860464243295,4096
+Full,Medium,Multi-head self-attention,1052672,1052672,21.831791393105267,1052672
+Full,Medium,Position-wise feed-forward network,1051648,1051648,21.810554241944658,1051648
+Full,Small,Character embeddings,1326464,1326464,81.79269290557852,1326464
+Full,Small,Classification head,30315,30315,1.8692896945809405,30315
+Full,Small,Layer normalization,1024,1024,0.06314209623126779,1024
+Full,Small,Multi-head self-attention,132096,132096,8.145330413833545,132096
+Full,Small,Position-wise feed-forward network,131840,131840,8.129544889775728,131840
+Full,Tiny,Character embeddings,663232,663232,93.15330929704388,663232
+Full,Tiny,Classification head,15275,15275,2.1454284466255324,15275
+Full,Tiny,Layer normalization,256,256,0.03595611668321678,256
+Full,Tiny,Multi-head self-attention,16640,16640,2.3371475844090908,16640
+Full,Tiny,Position-wise feed-forward network,16576,16576,2.3281585552382866,16576
+Pilot,Medium,Character embeddings,173824,173824,7.599262037789961,173824
+Pilot,Medium,Classification head,5140,5140,0.2247112416826238,5140
+Pilot,Medium,Layer normalization,4096,4096,0.17906950309961617,4096
+Pilot,Medium,Multi-head self-attention,1052672,1052672,46.02086229660135,1052672
+Pilot,Medium,Position-wise feed-forward network,1051648,1051648,45.97609492082645,1051648
+Pilot,Small,Character embeddings,86912,86912,24.52010427363931,86912
+Pilot,Small,Classification head,2580,2580,0.7278841704941713,2580
+Pilot,Small,Layer normalization,1024,1024,0.2888966630178416,1024
+Pilot,Small,Multi-head self-attention,132096,132096,37.26766952930157,132096
+Pilot,Small,Position-wise feed-forward network,131840,131840,37.19544536354711,131840
+Pilot,Tiny,Character embeddings,43456,43456,55.5504422968758,43456
+Pilot,Tiny,Classification head,1300,1300,1.661809070920898,1300
+Pilot,Tiny,Layer normalization,256,256,0.32724855550442294,256
+Pilot,Tiny,Multi-head self-attention,16640,16640,21.271156107787494,16640
+Pilot,Tiny,Position-wise feed-forward network,16576,16576,21.189343968911388,16576

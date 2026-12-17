@@ -1,0 +1,12 @@
+Operation,Mapping,Principal output or intermediate,Time complexity
+Attention output projection,"[B,T,D] → [B,T,D]","[B,T,D]",O(BTD²)
+Attention scores,Q Kᵀ,"[B,H,T,T]",O(BT²D)
+Attention softmax,row-wise,"[B,H,T,T]",O(BHT²)
+Character embedding,"[B,T] → [B,T,D]","[B,T,D]",O(BTD)
+Classification head,"[B,D] → [B,C]","[B,C]",O(BDC)
+Feed-forward projections,D → F → D,"[B,T,F]",O(BTDF)
+Masked mean pooling,"[B,T,D] → [B,D]","[B,D]",O(BTD)
+Positional addition,"[B,T,D] → [B,T,D]","[B,T,D]",O(BTD)
+"Q, K, V projections","[B,T,D] → [B,H,T,d_k]","3 × [B,H,T,d_k]",O(BTD²)
+Residuals and layer normalization,"[B,T,D] → [B,T,D]","[B,T,D]",O(BTD)
+Weighted values,A V,"[B,H,T,d_k]",O(BT²D)

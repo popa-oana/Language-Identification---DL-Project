@@ -1,0 +1,31 @@
+{
+  "architecture": "x86_64",
+  "cpu_logical_cores": 2,
+  "cpu_physical_cores": 1,
+  "cpu_processor": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "cuda_available": true,
+  "cuda_device": "Tesla T4",
+  "demonstration_device": "cpu",
+  "implementation_commit": "99c7c604ad37c9abb56093ff350f9773c53cd5a3",
+  "notebook_source_commit": "Not independently recorded",
+  "operating_system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "package_versions": {
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "psutil": "5.9.5",
+    "seaborn": "0.13.2",
+    "torch": "2.14.1+cu130"
+  },
+  "python_version": "3.13.18",
+  "ram_available_bytes": 11449536512,
+  "ram_total_bytes": 13605818368,
+  "rng_policy": "CPU-only demonstrations use fork_rng(devices=[]).",
+  "seed": 42,
+  "selected_device": "cuda",
+  "storage_available_bytes": 120798433280,
+  "storage_total_bytes": 120942624768,
+  "timestamp_utc": "2026-12-16T22:18:21.634883+00:00",
+  "torch_cpu_threads": 1,
+  "unicode_version": "15.1.0"
+}

@@ -1,0 +1,5 @@
+Scope,Profile,Device,Detail,Evaluation RNG unchanged,Logits within tolerance,Max absolute error,Parameters equal,RNG restored,Scenario,Seed,Status
+Full,Small,cpu,,True,True,0.0,True,True,Model initialization,2877204094,passed
+Full,Small,cuda:0,,True,True,0.0,True,True,Model initialization,2877204094,passed
+Pilot,Small,cpu,,True,True,0.0,True,True,Model initialization,3594431940,passed
+Pilot,Small,cuda:0,,True,True,0.0,True,True,Model initialization,3594431940,passed

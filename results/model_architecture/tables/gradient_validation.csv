@@ -1,0 +1,13 @@
+Scope,Profile,Scenario,Detail,Gradient tensors,Head gradient norm,Loss,PAD gradient zero,Parameters unchanged,Status,Valid embedding gradient norm
+Full,Medium,Backward pass,One backward pass; no optimizer step.,67.0,,6.013674736022949,,,passed,
+Full,Medium,Gradient integrity,Reused gradients from the preceding backward pass.,,9.049830436706543,,True,True,passed,7.400357246398926
+Full,Small,Backward pass,One backward pass; no optimizer step.,35.0,,5.706162452697754,,,passed,
+Full,Small,Gradient integrity,Reused gradients from the preceding backward pass.,,5.998631477355957,,True,True,passed,2.765178918838501
+Full,Tiny,Backward pass,One backward pass; no optimizer step.,19.0,,5.609504699707031,,,passed,
+Full,Tiny,Gradient integrity,Reused gradients from the preceding backward pass.,,3.3931667804718018,,True,True,passed,1.2692832946777344
+Pilot,Medium,Backward pass,One backward pass; no optimizer step.,67.0,,1.892575740814209,,,passed,
+Pilot,Medium,Gradient integrity,Reused gradients from the preceding backward pass.,,7.896374702453613,,True,True,passed,7.476159572601318
+Pilot,Small,Backward pass,One backward pass; no optimizer step.,35.0,,3.7891428470611572,,,passed,
+Pilot,Small,Gradient integrity,Reused gradients from the preceding backward pass.,,5.79769229888916,,True,True,passed,5.0810017585754395
+Pilot,Tiny,Backward pass,One backward pass; no optimizer step.,19.0,,2.917933464050293,,,passed,
+Pilot,Tiny,Gradient integrity,Reused gradients from the preceding backward pass.,,3.093454360961914,,True,True,passed,2.4972846508026123

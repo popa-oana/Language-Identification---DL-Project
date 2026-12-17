@@ -1,0 +1,39 @@
+Scope,Profile,Scenario,ATOL,Detail,Device,Effective lengths,Finite logits,Gradient tensors,Head gradient norm,Input dtype,Input shape,Logits dtype,Loss,Mask dtype,Max absolute error,Output shape,PAD gradient zero,Parameters unchanged,RTOL,Seed,Status,Valid embedding gradient norm
+Full,Medium,Backward pass,,One backward pass; no optimizer step.,cuda,"[16,9]",True,67.0,,torch.int64,"[2,16]",torch.float32,6.013674736022949,torch.bool,,"[2,235]",,,,1702245982,passed,
+Full,Medium,Forward maximum,,,cuda,[512],True,,,torch.int64,"[1,512]",torch.float32,,torch.bool,,"[1,235]",,,,3762691568,passed,
+Full,Medium,Forward short,,,cuda,[8],True,,,torch.int64,"[1,8]",torch.float32,,torch.bool,,"[1,235]",,,,764870610,passed,
+Full,Medium,Gradient integrity,,Reused gradients from the preceding backward pass.,cuda,,,,9.049830436706543,,,,,,,,True,True,,3438886526,passed,7.400357246398926
+Full,Medium,Padding invariance,2e-05,Same weights and valid tokens; additional right padding.,cuda,[13],True,,,torch.int64,"[[1,13],[1,21]]",torch.float32,,torch.bool,7.152557373046875e-07,"[1,235]",,,0.0001,1276671867,passed,
+Full,Medium,Variable-length batch,,Maximum-length and short sequence.,cuda,"[512,11]",True,,,torch.int64,"[2,512]",torch.float32,,torch.bool,,"[2,235]",,,,3310654976,passed,
+Full,Small,Backward pass,,One backward pass; no optimizer step.,cuda,"[16,9]",True,35.0,,torch.int64,"[2,16]",torch.float32,5.706162452697754,torch.bool,,"[2,235]",,,,3718619433,passed,
+Full,Small,Forward maximum,,,cuda,[512],True,,,torch.int64,"[1,512]",torch.float32,,torch.bool,,"[1,235]",,,,2214523240,passed,
+Full,Small,Forward short,,,cuda,[8],True,,,torch.int64,"[1,8]",torch.float32,,torch.bool,,"[1,235]",,,,3229405879,passed,
+Full,Small,Gradient integrity,,Reused gradients from the preceding backward pass.,cuda,,,,5.998631477355957,,,,,,,,True,True,,2198801003,passed,2.765178918838501
+Full,Small,Padding invariance,2e-05,Same weights and valid tokens; additional right padding.,cuda,[13],True,,,torch.int64,"[[1,13],[1,21]]",torch.float32,,torch.bool,3.5762786865234375e-07,"[1,235]",,,0.0001,753832966,passed,
+Full,Small,Pipeline integration,,Synthetic text through the project pipeline.,cuda,"[11,24,6]",True,,,torch.int64,"[3,24]",torch.float32,,torch.bool,,"[3,235]",,,,1609427190,passed,
+Full,Small,Variable-length batch,,Maximum-length and short sequence.,cuda,"[512,11]",True,,,torch.int64,"[2,512]",torch.float32,,torch.bool,,"[2,235]",,,,515908679,passed,
+Full,Tiny,Backward pass,,One backward pass; no optimizer step.,cuda,"[16,9]",True,19.0,,torch.int64,"[2,16]",torch.float32,5.609504699707031,torch.bool,,"[2,235]",,,,1120466964,passed,
+Full,Tiny,Forward maximum,,,cuda,[512],True,,,torch.int64,"[1,512]",torch.float32,,torch.bool,,"[1,235]",,,,2463400701,passed,
+Full,Tiny,Forward short,,,cuda,[8],True,,,torch.int64,"[1,8]",torch.float32,,torch.bool,,"[1,235]",,,,3548991716,passed,
+Full,Tiny,Gradient integrity,,Reused gradients from the preceding backward pass.,cuda,,,,3.3931667804718018,,,,,,,,True,True,,2902061941,passed,1.2692832946777344
+Full,Tiny,Padding invariance,2e-05,Same weights and valid tokens; additional right padding.,cuda,[13],True,,,torch.int64,"[[1,13],[1,21]]",torch.float32,,torch.bool,2.384185791015625e-07,"[1,235]",,,0.0001,3744936185,passed,
+Full,Tiny,Variable-length batch,,Maximum-length and short sequence.,cuda,"[512,11]",True,,,torch.int64,"[2,512]",torch.float32,,torch.bool,,"[2,235]",,,,3630940492,passed,
+Pilot,Medium,Backward pass,,One backward pass; no optimizer step.,cuda,"[16,9]",True,67.0,,torch.int64,"[2,16]",torch.float32,1.892575740814209,torch.bool,,"[2,20]",,,,2876874279,passed,
+Pilot,Medium,Forward maximum,,,cuda,[512],True,,,torch.int64,"[1,512]",torch.float32,,torch.bool,,"[1,20]",,,,13432289,passed,
+Pilot,Medium,Forward short,,,cuda,[8],True,,,torch.int64,"[1,8]",torch.float32,,torch.bool,,"[1,20]",,,,1029556241,passed,
+Pilot,Medium,Gradient integrity,,Reused gradients from the preceding backward pass.,cuda,,,,7.896374702453613,,,,,,,,True,True,,3897247268,passed,7.476159572601318
+Pilot,Medium,Padding invariance,2e-05,Same weights and valid tokens; additional right padding.,cuda,[13],True,,,torch.int64,"[[1,13],[1,21]]",torch.float32,,torch.bool,7.152557373046875e-07,"[1,20]",,,0.0001,3487324194,passed,
+Pilot,Medium,Variable-length batch,,Maximum-length and short sequence.,cuda,"[512,11]",True,,,torch.int64,"[2,512]",torch.float32,,torch.bool,,"[2,20]",,,,4205941795,passed,
+Pilot,Small,Backward pass,,One backward pass; no optimizer step.,cuda,"[16,9]",True,35.0,,torch.int64,"[2,16]",torch.float32,3.7891428470611572,torch.bool,,"[2,20]",,,,3211422076,passed,
+Pilot,Small,Forward maximum,,,cuda,[512],True,,,torch.int64,"[1,512]",torch.float32,,torch.bool,,"[1,20]",,,,517482669,passed,
+Pilot,Small,Forward short,,,cuda,[8],True,,,torch.int64,"[1,8]",torch.float32,,torch.bool,,"[1,20]",,,,4186465152,passed,
+Pilot,Small,Gradient integrity,,Reused gradients from the preceding backward pass.,cuda,,,,5.79769229888916,,,,,,,,True,True,,2055562146,passed,5.0810017585754395
+Pilot,Small,Padding invariance,2e-05,Same weights and valid tokens; additional right padding.,cuda,[13],True,,,torch.int64,"[[1,13],[1,21]]",torch.float32,,torch.bool,3.5762786865234375e-07,"[1,20]",,,0.0001,240499059,passed,
+Pilot,Small,Pipeline integration,,Synthetic text through the project pipeline.,cuda,"[11,24,6]",True,,,torch.int64,"[3,24]",torch.float32,,torch.bool,,"[3,20]",,,,2473889885,passed,
+Pilot,Small,Variable-length batch,,Maximum-length and short sequence.,cuda,"[512,11]",True,,,torch.int64,"[2,512]",torch.float32,,torch.bool,,"[2,20]",,,,2615064944,passed,
+Pilot,Tiny,Backward pass,,One backward pass; no optimizer step.,cuda,"[16,9]",True,19.0,,torch.int64,"[2,16]",torch.float32,2.917933464050293,torch.bool,,"[2,20]",,,,790882748,passed,
+Pilot,Tiny,Forward maximum,,,cuda,[512],True,,,torch.int64,"[1,512]",torch.float32,,torch.bool,,"[1,20]",,,,1060356897,passed,
+Pilot,Tiny,Forward short,,,cuda,[8],True,,,torch.int64,"[1,8]",torch.float32,,torch.bool,,"[1,20]",,,,1859030493,passed,
+Pilot,Tiny,Gradient integrity,,Reused gradients from the preceding backward pass.,cuda,,,,3.093454360961914,,,,,,,,True,True,,3514837198,passed,2.4972846508026123
+Pilot,Tiny,Padding invariance,2e-05,Same weights and valid tokens; additional right padding.,cuda,[13],True,,,torch.int64,"[[1,13],[1,21]]",torch.float32,,torch.bool,2.384185791015625e-07,"[1,20]",,,0.0001,3620093990,passed,
+Pilot,Tiny,Variable-length batch,,Maximum-length and short sequence.,cuda,"[512,11]",True,,,torch.int64,"[2,512]",torch.float32,,torch.bool,,"[2,20]",,,,2950236961,passed,

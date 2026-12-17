@@ -1,0 +1,768 @@
+{
+  "artifact_count": 90,
+  "artifacts": [
+    {
+      "category": "benchmark",
+      "path": "benchmark/architecture_feasibility.csv",
+      "provenance": "Current latency joined to theoretical resource estimates",
+      "rows": 24,
+      "sha256": "7fc29ccf82ab9e603f5be82ae97cf9b531c9ddae74549ea1a8d22ba82740c9d3",
+      "size_bytes": 12918
+    },
+    {
+      "category": "benchmark",
+      "path": "benchmark/cpu/raw_measurements.csv",
+      "provenance": "Current CPU benchmark observations",
+      "rows": 210,
+      "sha256": "87c039f931e66cd2aef1b932af0c79cc247dbef197cf1e6ea1361f1c909344d5",
+      "size_bytes": 70328
+    },
+    {
+      "category": "benchmark",
+      "path": "benchmark/cpu/summary.csv",
+      "provenance": "Current CPU benchmark aggregation",
+      "rows": 30,
+      "sha256": "f362233397de8804c4b0c19e828faea65fda80fabcb0dbfc8e79f65dd5fa82d6",
+      "size_bytes": 13303
+    },
+    {
+      "category": "benchmark",
+      "path": "benchmark/cpu_cuda_comparison.csv",
+      "provenance": "Compatible current CPU and CUDA groups",
+      "rows": 30,
+      "sha256": "dc96fff64c0ef82acad2e814c46cc27576c6d236b243b9a3c2614d3cccfb1e08",
+      "size_bytes": 10577
+    },
+    {
+      "category": "benchmark",
+      "path": "benchmark/cuda/raw_measurements.csv",
+      "provenance": "Current CUDA benchmark observations",
+      "rows": 210,
+      "sha256": "13fa215d177c9fc350c5688956da99d709829340bdd599ed3f5788d772381a4a",
+      "size_bytes": 71044
+    },
+    {
+      "category": "benchmark",
+      "path": "benchmark/cuda/summary.csv",
+      "provenance": "Current CUDA benchmark aggregation",
+      "rows": 30,
+      "sha256": "7bc7b5c249c55a05d62625bfeebbabe9e87aa03110d7bc6dea92480086dfc1f8",
+      "size_bytes": 13458
+    },
+    {
+      "category": "metadata",
+      "path": "benchmark/environments.json",
+      "provenance": "Current benchmark environment identities",
+      "sha256": "299502bc383fb457cabc959b1d674ef010930bba453722a5cd71ebac2bebca0b",
+      "size_bytes": 3003
+    },
+    {
+      "category": "benchmark",
+      "path": "benchmark/experimental_grid.csv",
+      "provenance": "Approved benchmark grid",
+      "rows": 30,
+      "sha256": "79e2b1e072e63e43216fa35f68c8e5c9c4c7f16d6e5cfd4d7e174a7545aa485f",
+      "size_bytes": 1141
+    },
+    {
+      "category": "benchmark",
+      "path": "benchmark/group_status.csv",
+      "provenance": "Current benchmark group status",
+      "rows": 60,
+      "sha256": "a4998b3a4617cfef7261ce09025f318669598f19bb7327ae7cd9c3d59243ebd7",
+      "size_bytes": 3806
+    },
+    {
+      "category": "metadata",
+      "path": "benchmark/protocol.json",
+      "provenance": "Current benchmark protocol and status",
+      "sha256": "2f7d7336d43ec9be288e3e62c9ee15def0523cd823028d9bbff8d6b31a555e4e",
+      "size_bytes": 919
+    },
+    {
+      "category": "configuration",
+      "path": "configurations/architecture_index.json",
+      "provenance": "Derived configuration metadata",
+      "sha256": "71d60edb131e3e3f3b0432b7284fc5429d140f2076e504ee6ad89c5b9636c1d2",
+      "size_bytes": 2226
+    },
+    {
+      "category": "configuration",
+      "path": "configurations/full_medium.json",
+      "provenance": "Current approved configuration",
+      "sha256": "034d0a3c60de2caea39d8f1faf7ec95f9be9d76c5806fa32f615c096f4705eb2",
+      "size_bytes": 224
+    },
+    {
+      "category": "configuration",
+      "path": "configurations/full_small.json",
+      "provenance": "Current approved configuration",
+      "sha256": "653a695232ece87c04d03ddd7245836062e9fc7d9f04dea49b69e9fba8130221",
+      "size_bytes": 224
+    },
+    {
+      "category": "configuration",
+      "path": "configurations/full_tiny.json",
+      "provenance": "Current approved configuration",
+      "sha256": "413e0f4282b7c50c40278af779e1d4642c1cb2804c0bfc5bc14ca0e3d24fd24e",
+      "size_bytes": 223
+    },
+    {
+      "category": "configuration",
+      "path": "configurations/pilot_medium.json",
+      "provenance": "Current approved configuration",
+      "sha256": "46faeafa7b2b965bec4af7462fee67116052adfe8f4a0727c69b450abd82692b",
+      "size_bytes": 221
+    },
+    {
+      "category": "configuration",
+      "path": "configurations/pilot_small.json",
+      "provenance": "Current approved configuration",
+      "sha256": "0a70c16f791add5097f79a77cd2905663a1fac8601fd4f8760dfe8b729e92013",
+      "size_bytes": 221
+    },
+    {
+      "category": "configuration",
+      "path": "configurations/pilot_tiny.json",
+      "provenance": "Current approved configuration",
+      "sha256": "f2bea123b9bd1ec8f12de12d656ae47e8fca186c04017ece0749f1f5f867d6fb",
+      "size_bytes": 220
+    },
+    {
+      "category": "figure",
+      "figure_number": 1,
+      "format": "PDF",
+      "path": "figures/figure_01_end_to_end_transformer_architecture.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "0c95ebc808cd053d60aada6e98b1676aced281536b4818b93be412521dced169",
+      "size_bytes": 29555
+    },
+    {
+      "category": "figure",
+      "figure_number": 1,
+      "format": "PNG",
+      "path": "figures/figure_01_end_to_end_transformer_architecture.png",
+      "provenance": "Current notebook figure",
+      "sha256": "63059329ff9eb321186d911f3f75579826dff5e75960ea16690a8d4dd60c4398",
+      "size_bytes": 463861
+    },
+    {
+      "category": "figure",
+      "figure_number": 2,
+      "format": "PDF",
+      "path": "figures/figure_02_sinusoidal_positional_encoding_heatmap.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "83a4770dd0161ea12de458f3e0fc94a5c49ae52b8153e7e08b3f873a112745c3",
+      "size_bytes": 25697
+    },
+    {
+      "category": "figure",
+      "figure_number": 2,
+      "format": "PNG",
+      "path": "figures/figure_02_sinusoidal_positional_encoding_heatmap.png",
+      "provenance": "Current notebook figure",
+      "sha256": "9d5738103a0efc31dbc8f7675fe84e3c97452ea6cd54a0a41b668cbcefdff786",
+      "size_bytes": 111403
+    },
+    {
+      "category": "figure",
+      "figure_number": 3,
+      "format": "PDF",
+      "path": "figures/figure_03_positional_encoding_functions.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "0cb39ff336f92ec6d9fb5c64d5841866e508a1de2f80580bb0fe5d05721b781a",
+      "size_bytes": 15259
+    },
+    {
+      "category": "figure",
+      "figure_number": 3,
+      "format": "PNG",
+      "path": "figures/figure_03_positional_encoding_functions.png",
+      "provenance": "Current notebook figure",
+      "sha256": "0c366b5cdb348280352ff94563982895fac8f3c47af1077d98b37f8d1ed6890a",
+      "size_bytes": 322212
+    },
+    {
+      "category": "figure",
+      "figure_number": 4,
+      "format": "PDF",
+      "path": "figures/figure_04_multi_head_self_attention_visualization.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "e9512e12c7eb09c3a9fe1ce20f0c8ec9dae17cbd30db18dac928786ca654a8cf",
+      "size_bytes": 19484
+    },
+    {
+      "category": "figure",
+      "figure_number": 4,
+      "format": "PNG",
+      "path": "figures/figure_04_multi_head_self_attention_visualization.png",
+      "provenance": "Current notebook figure",
+      "sha256": "18928c7b3d78b10f8856842b45e0113b2d2bd629e818a71fe2a93d34265926b0",
+      "size_bytes": 211381
+    },
+    {
+      "category": "figure",
+      "figure_number": 5,
+      "format": "PDF",
+      "path": "figures/figure_05_padding_mask_and_attention_weight_distribution.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "85ba0479780645e99d7a1e78d68e101217e077c99bf86a7039e8fad957269329",
+      "size_bytes": 18951
+    },
+    {
+      "category": "figure",
+      "figure_number": 5,
+      "format": "PNG",
+      "path": "figures/figure_05_padding_mask_and_attention_weight_distribution.png",
+      "provenance": "Current notebook figure",
+      "sha256": "6c1d0e7520c97bcf000b3d1ff503137166ae99f4b728f604da08555d7d2ca7b6",
+      "size_bytes": 185969
+    },
+    {
+      "category": "figure",
+      "figure_number": 6,
+      "format": "PDF",
+      "path": "figures/figure_06_trainable_parameter_comparison.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "030b4da434981907e5df223eed348ab69a650c356d84b275beea2827347c811c",
+      "size_bytes": 15080
+    },
+    {
+      "category": "figure",
+      "figure_number": 6,
+      "format": "PNG",
+      "path": "figures/figure_06_trainable_parameter_comparison.png",
+      "provenance": "Current notebook figure",
+      "sha256": "c1587c1e310bc49e1ddb96ecda068a55d52e222e305a0759d4de7abb0311b2b5",
+      "size_bytes": 140805
+    },
+    {
+      "category": "figure",
+      "figure_number": 7,
+      "format": "PDF",
+      "path": "figures/figure_07_parameter_distribution_by_component.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "10b0beb2e1621f16e90933399a63bb642d5e46cebf7dd2e1d9c1bc794482b8ca",
+      "size_bytes": 18210
+    },
+    {
+      "category": "figure",
+      "figure_number": 7,
+      "format": "PNG",
+      "path": "figures/figure_07_parameter_distribution_by_component.png",
+      "provenance": "Current notebook figure",
+      "sha256": "b6da3b8b4b4a3a08c98a35c0a2b87857109563ecb749592b83c741885b346b9f",
+      "size_bytes": 203096
+    },
+    {
+      "category": "figure",
+      "figure_number": 8,
+      "format": "PDF",
+      "path": "figures/figure_08_computational_complexity_scaling.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "246a9df604e8147adbce970f27f31eaaae42c38f006171a754d35a4f20f2a55c",
+      "size_bytes": 19891
+    },
+    {
+      "category": "figure",
+      "figure_number": 8,
+      "format": "PNG",
+      "path": "figures/figure_08_computational_complexity_scaling.png",
+      "provenance": "Current notebook figure",
+      "sha256": "e4dca17b89ee751c93e847430225dc0ee93d0d75cb2e13ea42229753e4a080ef",
+      "size_bytes": 195960
+    },
+    {
+      "category": "figure",
+      "figure_number": 9,
+      "format": "PDF",
+      "path": "figures/figure_09_mac_distribution_by_operation.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "aa6c5b7c8da8042acccce9925d54761a0e91bc1fb0801dfd5cb86512833f3c6d",
+      "size_bytes": 32570
+    },
+    {
+      "category": "figure",
+      "figure_number": 9,
+      "format": "PNG",
+      "path": "figures/figure_09_mac_distribution_by_operation.png",
+      "provenance": "Current notebook figure",
+      "sha256": "e54848f863b55556f7348d4a7fc3a368716b3829a77b0d2769a6303edcf99902",
+      "size_bytes": 173149
+    },
+    {
+      "category": "figure",
+      "figure_number": 10,
+      "format": "PDF",
+      "path": "figures/figure_10_batch_size_and_sequence_length_complexity.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "a241ce4f983d7e202c534e0035d53b6feb7f24f3dfc81482492bf231dc298c6a",
+      "size_bytes": 26811
+    },
+    {
+      "category": "figure",
+      "figure_number": 10,
+      "format": "PNG",
+      "path": "figures/figure_10_batch_size_and_sequence_length_complexity.png",
+      "provenance": "Current notebook figure",
+      "sha256": "d6dce6a8447e9c27a065aa7cf9f0cf5e696e1eca6e49b30a98d11c7009b31cbe",
+      "size_bytes": 683170
+    },
+    {
+      "category": "figure",
+      "figure_number": 11,
+      "format": "PDF",
+      "path": "figures/figure_11_parameter_and_buffer_memory_comparison.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "248423152fc01d606641ac25048b6c684964bb1206fa3f970ad889babe44c80a",
+      "size_bytes": 54055
+    },
+    {
+      "category": "figure",
+      "figure_number": 11,
+      "format": "PNG",
+      "path": "figures/figure_11_parameter_and_buffer_memory_comparison.png",
+      "provenance": "Current notebook figure",
+      "sha256": "3f4eec657598fed2245ef33527b8c0ce9bb30a0a87b45d480e29aed041fc8947",
+      "size_bytes": 168027
+    },
+    {
+      "category": "figure",
+      "figure_number": 12,
+      "format": "PDF",
+      "path": "figures/figure_12_intermediate_tensor_memory_distribution.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "0da2a848611bbe7a6d3c5c6dd1a72eb6e35ed973ca064055a8906a27828bfac3",
+      "size_bytes": 20157
+    },
+    {
+      "category": "figure",
+      "figure_number": 12,
+      "format": "PNG",
+      "path": "figures/figure_12_intermediate_tensor_memory_distribution.png",
+      "provenance": "Current notebook figure",
+      "sha256": "4b58117e87c4742e813ae9d384f9b35de60aecb5311aa6825e11b19bf17f72d5",
+      "size_bytes": 196301
+    },
+    {
+      "category": "figure",
+      "figure_number": 13,
+      "format": "PDF",
+      "path": "figures/figure_13_attention_matrix_memory_scaling.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "6b8e54f75a03caa8637589b49aba8b095e1ff1ee6a3c83cd88872338ad04da65",
+      "size_bytes": 18231
+    },
+    {
+      "category": "figure",
+      "figure_number": 13,
+      "format": "PNG",
+      "path": "figures/figure_13_attention_matrix_memory_scaling.png",
+      "provenance": "Current notebook figure",
+      "sha256": "1ee758ea172a36fa78324a3d591d00dc4ed85353e51bddb937d7af404d9aa78e",
+      "size_bytes": 230257
+    },
+    {
+      "category": "figure",
+      "figure_number": 14,
+      "format": "PDF",
+      "path": "figures/figure_14_theoretical_training_memory_comparison.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "79fcee9190e56c5dcd587b7765bc10c50425df59b44ec9125b700e7630858bd7",
+      "size_bytes": 17612
+    },
+    {
+      "category": "figure",
+      "figure_number": 14,
+      "format": "PNG",
+      "path": "figures/figure_14_theoretical_training_memory_comparison.png",
+      "provenance": "Current notebook figure",
+      "sha256": "4f93cccfcf444414011d4ec8132e0ffb9ae09822d4d5c73545bfeb1901e55117",
+      "size_bytes": 148228
+    },
+    {
+      "category": "figure",
+      "figure_number": 15,
+      "format": "PDF",
+      "path": "figures/figure_15_cpu_forward_latency.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "9932215e787902ab8d04d4e686e316ee5f19f3a14991696bdb3f273c6a9cb115",
+      "size_bytes": 16641
+    },
+    {
+      "category": "figure",
+      "figure_number": 15,
+      "format": "PNG",
+      "path": "figures/figure_15_cpu_forward_latency.png",
+      "provenance": "Current notebook figure",
+      "sha256": "4e152cf93f331a93b5edd4fc781d122e344ecb8726f885cfb68d08ccadf5ea59",
+      "size_bytes": 308812
+    },
+    {
+      "category": "figure",
+      "figure_number": 16,
+      "format": "PDF",
+      "path": "figures/figure_16_cpu_and_gpu_forward_backward_performance.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "39828029cca33ba9422d22c7a35a0bfd85e9668dbcb95a71821a933cfc760561",
+      "size_bytes": 17689
+    },
+    {
+      "category": "figure",
+      "figure_number": 16,
+      "format": "PNG",
+      "path": "figures/figure_16_cpu_and_gpu_forward_backward_performance.png",
+      "provenance": "Current notebook figure",
+      "sha256": "38518a9d90ce66d11e855ab2918fff6da3330d23d13cfa0fa3c3df64cc8fd923",
+      "size_bytes": 298565
+    },
+    {
+      "category": "figure",
+      "figure_number": 17,
+      "format": "PDF",
+      "path": "figures/figure_17_computational_throughput_comparison.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "9a543c8d513eefc8f794168aa4dbc351e04079754e18750bc6e5c39d3961d37e",
+      "size_bytes": 20155
+    },
+    {
+      "category": "figure",
+      "figure_number": 17,
+      "format": "PNG",
+      "path": "figures/figure_17_computational_throughput_comparison.png",
+      "provenance": "Current notebook figure",
+      "sha256": "08880c0dc666601ae26dc89a272fd4993e7c27adf2a89ad960e9e437516804d5",
+      "size_bytes": 532338
+    },
+    {
+      "category": "figure",
+      "figure_number": 18,
+      "format": "PDF",
+      "path": "figures/figure_18_architecture_complexity_and_resource_trade_off.pdf",
+      "provenance": "Current notebook figure",
+      "sha256": "96f8710496451a1083fb16b6ed214a6b7285f476fa9ee6f274e900f3fe192c08",
+      "size_bytes": 20522
+    },
+    {
+      "category": "figure",
+      "figure_number": 18,
+      "format": "PNG",
+      "path": "figures/figure_18_architecture_complexity_and_resource_trade_off.png",
+      "provenance": "Current notebook figure",
+      "sha256": "7f4ca48c20336be1ec617a355ca1e61068365dcd934f5540bb180df6ec654522",
+      "size_bytes": 150476
+    },
+    {
+      "category": "metadata",
+      "path": "metadata/cuda_junit.xml",
+      "provenance": "Current CUDA JUnit validation",
+      "sha256": "0374a65c4f0b2f18dee171112f37154fe3f83d46172d8a24916c71c7f9f419d5",
+      "size_bytes": 1058
+    },
+    {
+      "category": "metadata",
+      "path": "metadata/figure_inventory.json",
+      "provenance": "Current figure registry",
+      "sha256": "77823d54c2dea52203d240a516e6e21222ca266ed88a921c65c57bd0c96b9971",
+      "size_bytes": 5046
+    },
+    {
+      "category": "metadata",
+      "path": "metadata/provenance.json",
+      "provenance": "Current notebook and implementation provenance",
+      "sha256": "4e2685010172090675e7f48738e10b336687a98f069126f99baed3fbd5b21f2a",
+      "size_bytes": 2480
+    },
+    {
+      "category": "metadata",
+      "path": "metadata/runtime.json",
+      "provenance": "Current runtime snapshot",
+      "sha256": "fb963971352971ddf9bb84eb2fb6e4f7318c346df248b875539e2b3b681ce7ca",
+      "size_bytes": 1003
+    },
+    {
+      "category": "metadata",
+      "path": "metadata/table_catalog.json",
+      "provenance": "Exported table catalog",
+      "sha256": "31cf7d27fadab2a0da27f0236f85991da07168f3edb8974f7e84edb77d64822f",
+      "size_bytes": 33348
+    },
+    {
+      "category": "metadata",
+      "path": "metadata/validation.json",
+      "provenance": "Current and historical validation provenance",
+      "sha256": "561b2617d8708e964d1706491177338cc07e03231bc20ebac19ee0433b19bbe6",
+      "size_bytes": 2005
+    },
+    {
+      "category": "table",
+      "path": "tables/attention_matrix_memory.csv",
+      "provenance": "Theoretical memory",
+      "rows": 450,
+      "sha256": "4704225f627247cde5d5dd58abf157537268769d8084eca4357a207152de9b81",
+      "size_bytes": 23375
+    },
+    {
+      "category": "table",
+      "path": "tables/candidate_architectures.csv",
+      "provenance": "Approved configuration",
+      "rows": 6,
+      "sha256": "b59625f63d68d67c32250729f22e46c758802a3d80d2d5c56def9f28331ceba3",
+      "size_bytes": 300
+    },
+    {
+      "category": "table",
+      "path": "tables/computational_complexity.csv",
+      "provenance": "Theoretical analysis",
+      "rows": 11,
+      "sha256": "e5d53da98d4f4a8fd579b42ab5d39c25611462cb521f26de47102d1b073af287",
+      "size_bytes": 702
+    },
+    {
+      "category": "table",
+      "path": "tables/compute_grid.csv",
+      "provenance": "Theoretical matrix costs",
+      "rows": 150,
+      "sha256": "f1c73628d9146f2012e41ae58daba3c1f63456a144041b4bde7edcc15f9154d1",
+      "size_bytes": 16739
+    },
+    {
+      "category": "table",
+      "path": "tables/cuda_test_validation.csv",
+      "provenance": "Current CUDA test validation",
+      "rows": 8,
+      "sha256": "8482e0c4b65471cd00d006e2b2af1a77fecaf294ce725685bdb6ed634794d4d2",
+      "size_bytes": 654
+    },
+    {
+      "category": "table",
+      "path": "tables/functional_validation.csv",
+      "provenance": "Current numerical validation",
+      "rows": 38,
+      "sha256": "e55ca3f53c726b735eab63e066d513d1dd81b1c00f44382569f175e90aa63f9b",
+      "size_bytes": 6628
+    },
+    {
+      "category": "table",
+      "path": "tables/functional_validation_status.csv",
+      "provenance": "Current numerical validation",
+      "rows": 3,
+      "sha256": "8c9c1bb8b5f8734766156b74c130b84723486af6850e149749c9e98b5fa717b9",
+      "size_bytes": 48
+    },
+    {
+      "category": "table",
+      "path": "tables/gradient_validation.csv",
+      "provenance": "Current numerical validation",
+      "rows": 12,
+      "sha256": "0dac0c98289a33e700fcce6130a0bb7665744650b747439d7db51a8a0802fe81",
+      "size_bytes": 1555
+    },
+    {
+      "category": "table",
+      "path": "tables/historical_coverage.csv",
+      "provenance": "Historical Windows CPU audit",
+      "rows": 2,
+      "sha256": "a2284bf7beed36ae5ca7df5c76e3ab2edd79b1d48f324a231e70a5e1d8455aed",
+      "size_bytes": 692
+    },
+    {
+      "category": "table",
+      "path": "tables/historical_software_quality.csv",
+      "provenance": "Historical Windows CPU audit",
+      "rows": 2,
+      "sha256": "c79f8ef4c7211efa6b3d59a7491cd6654e937b17c9f10e9d940b3b38fd4b983c",
+      "size_bytes": 359
+    },
+    {
+      "category": "table",
+      "path": "tables/historical_test_additions.csv",
+      "provenance": "Historical software quality audit",
+      "rows": 6,
+      "sha256": "6657a24815dda817909f23d9872a4089ad07249a2b427b16e8285566c560dd85",
+      "size_bytes": 386
+    },
+    {
+      "category": "table",
+      "path": "tables/intermediate_tensor_memory.csv",
+      "provenance": "Theoretical memory",
+      "rows": 450,
+      "sha256": "48f1728f17dffdb5150222ec9bfbf643c6631bc84f2a2af2a161ff7392c6bd51",
+      "size_bytes": 46295
+    },
+    {
+      "category": "table",
+      "path": "tables/model_initialization.csv",
+      "provenance": "Current reproducibility check",
+      "rows": 4,
+      "sha256": "ed70b2f89c38c6f2964f084d6908163ae2f5bfd6f8566b055deeeab521acdcef",
+      "size_bytes": 471
+    },
+    {
+      "category": "table",
+      "path": "tables/numerical_precision.csv",
+      "provenance": "Current dtype properties",
+      "rows": 3,
+      "sha256": "f2eb7ff2c1c060d9435210014324f24513708020ae39e00b563c7d4d2e359a82",
+      "size_bytes": 296
+    },
+    {
+      "category": "table",
+      "path": "tables/padding_overhead.csv",
+      "provenance": "Theoretical padding costs",
+      "rows": 2,
+      "sha256": "7606bd9b44417cf38e6f70f00abc4b70b543058e3c77991b9b32432f5101ec85",
+      "size_bytes": 140
+    },
+    {
+      "category": "table",
+      "path": "tables/parameter_and_buffer_storage.csv",
+      "provenance": "Theoretical storage",
+      "rows": 18,
+      "sha256": "69a0c82a099b4b158b2c49a6b54317dad6b8787855947178b846f62f6c28ea40",
+      "size_bytes": 1329
+    },
+    {
+      "category": "table",
+      "path": "tables/parameter_comparisons.csv",
+      "provenance": "Derived parameter analysis",
+      "rows": 9,
+      "sha256": "c4c77cd80e77a360864ff914463f46efe82d3df25d2c18f139202df28420ea90",
+      "size_bytes": 844
+    },
+    {
+      "category": "table",
+      "path": "tables/parameter_counts.csv",
+      "provenance": "Theoretical and current parameter counts",
+      "rows": 6,
+      "sha256": "edd0802142e7d88536a6b6c580396d58e416ae9b0c3d27e71a369bb3852ff05c",
+      "size_bytes": 372
+    },
+    {
+      "category": "table",
+      "path": "tables/parameter_distribution.csv",
+      "provenance": "Derived parameter analysis",
+      "rows": 30,
+      "sha256": "8ebf31a94038a3c0e4c169c4fb6276f652be07e4e682725a42eb030373acdee7",
+      "size_bytes": 2280
+    },
+    {
+      "category": "table",
+      "path": "tables/preprocessing_artifact_validation.csv",
+      "provenance": "Current preprocessing verification",
+      "rows": 2,
+      "sha256": "ec295f0744f386296fbeabb775a7e184790fbdadeceef0867f85426fb465a19c",
+      "size_bytes": 327
+    },
+    {
+      "category": "table",
+      "path": "tables/quality_summary.csv",
+      "provenance": "Current and historical quality evidence",
+      "rows": 4,
+      "sha256": "7170105d716bba84a1a76e4987208316c01fb7bbb28eb726b6eb933e4744cce6",
+      "size_bytes": 380
+    },
+    {
+      "category": "table",
+      "path": "tables/reproducibility_status.csv",
+      "provenance": "Current reproducibility checks",
+      "rows": 4,
+      "sha256": "f7f4fdf92a8b76127675aecdc5f6baf1987062b78b0b6b140c7bd951025d78d9",
+      "size_bytes": 174
+    },
+    {
+      "category": "table",
+      "path": "tables/resource_findings.csv",
+      "provenance": "Theoretical memory",
+      "rows": 6,
+      "sha256": "9a1f00ea4409e07024bd5164473ff66dee8ae90fd4dabbe648d331bf82f73a28",
+      "size_bytes": 421
+    },
+    {
+      "category": "table",
+      "path": "tables/sequence_cost.csv",
+      "provenance": "Theoretical matrix costs",
+      "rows": 30,
+      "sha256": "af796953bcc6dd81deef09b8d4c853e376964ae15ad860f3d37db14f98f8845c",
+      "size_bytes": 5822
+    },
+    {
+      "category": "table",
+      "path": "tables/sequence_length_comparison.csv",
+      "provenance": "Theoretical matrix costs",
+      "rows": 6,
+      "sha256": "5113a88226a887f11892f3c71fc3336aa00fdaf10fb639b315c6cecea62a978c",
+      "size_bytes": 350
+    },
+    {
+      "category": "table",
+      "path": "tables/state_tensor_payload.csv",
+      "provenance": "Theoretical state tensor payload",
+      "rows": 6,
+      "sha256": "7bc051b75cc72860344968689f3cb4f35cc034dcfc7f9845e0791988652635bd",
+      "size_bytes": 364
+    },
+    {
+      "category": "table",
+      "path": "tables/static_training_memory.csv",
+      "provenance": "Theoretical memory",
+      "rows": 6,
+      "sha256": "d57a3282fa3e6eeb60bdb221d9c34244aec2c612546834dcac9e57242760d586",
+      "size_bytes": 646
+    },
+    {
+      "category": "table",
+      "path": "tables/stochastic_reproducibility.csv",
+      "provenance": "Current reproducibility check",
+      "rows": 4,
+      "sha256": "f61f0069f92a1ec19207c00ecd075c34f66495895ce0be1aa1082e604d112e9d",
+      "size_bytes": 634
+    },
+    {
+      "category": "table",
+      "path": "tables/structural_validation.csv",
+      "provenance": "Current structural validation",
+      "rows": 6,
+      "sha256": "21e559e0367e2680c967949fb467ffc04bc2aeca06b375e51bbd7115e2d38a6f",
+      "size_bytes": 456
+    },
+    {
+      "category": "table",
+      "path": "tables/tensor_shapes.csv",
+      "provenance": "Theoretical tensor shapes",
+      "rows": 11,
+      "sha256": "2ef3782611fad7e2f39a995995db01016a36bd27c3ade18534f27b38c9d61d00",
+      "size_bytes": 710
+    },
+    {
+      "category": "table",
+      "path": "tables/training_memory_grid.csv",
+      "provenance": "Theoretical memory",
+      "rows": 150,
+      "sha256": "59a75bb495de5d12dfedf80d25e1f55233d5c92e3918ea29d4c930382efdd467",
+      "size_bytes": 18139
+    }
+  ],
+  "benchmark_state": {
+    "completed_groups": 60,
+    "cuda_observations_available": true,
+    "expected_groups": 60,
+    "reported_groups": 60,
+    "state": "complete",
+    "status_counts": {
+      "completed": 60
+    }
+  },
+  "category_counts": {
+    "benchmark": 8,
+    "configuration": 7,
+    "figure": 36,
+    "metadata": 8,
+    "table": 31
+  },
+  "created_utc": "2026-12-16T22:44:36.578257+00:00",
+  "figures_exported": 18,
+  "manifest_excluded_from_artifact_count": true,
+  "schema_version": 1,
+  "validation_completeness": "complete"
+}
