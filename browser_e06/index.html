@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Language Identification</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+  <header><p class="eyebrow">Character-level Transformer</p><h1>Language identification</h1><p>Classify text across 235 languages. Inference runs locally in your browser.</p></header>
+  <section class="panel"><label for="text">Text to identify</label><textarea id="text" dir="auto" placeholder="Enter text in any language" rows="8"></textarea>
+    <div class="controls"><div><label for="model">Model</label><select id="model"><option value="B">INT8 B · 0.89 MB</option><option value="FP32">FP32 reference · 3.00 MB</option></select></div><button id="predict" type="button">Identify language</button></div>
+    <p id="status" role="status" aria-live="polite">Ready. The first request loads the selected model.</p>
+    <p class="hint">The model uses the first 512 Unicode code points after NFC and whitespace normalization. Batch size 1; WASM, one thread.</p>
+  </section>
+  <section id="result" class="panel" hidden aria-live="polite"><h2>Prediction</h2><p id="label" class="prediction"></p><p id="details"></p><h3>Top five language codes</h3><ol id="rank"></ol><p class="hint">Model scores are logits, not calibrated probabilities.</p></section>
+</main><script type="module" src="demo.mjs"></script></body></html>

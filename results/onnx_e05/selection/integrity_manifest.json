@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "experiment": "E05",
+  "scope": "owner-approved selection closure and proposed E06 plan snapshot (no E06 execution)",
+  "date": "2026-12-19",
+  "artifacts": [
+    {
+      "path": "results/onnx_e05/selection/freeze_manifest.json",
+      "size_bytes": 15617,
+      "sha256": "b02ed575555b7e8eee5107cd572600a64f9dda627bb409ef71b22e5110a7528e"
+    },
+    {
+      "path": "results/onnx_e05/selection/freeze_manifest.json.sha256",
+      "size_bytes": 87,
+      "sha256": "056199441d072f335edcb033a2addcca5fc00c80f75ea55baf51e59df691e20f"
+    },
+    {
+      "path": "docs/onnx_e05_protocol.md",
+      "size_bytes": 12745,
+      "sha256": "775e3000f18ab6eccd384adf61dab071deb36cb18ebfe369f9650219554d5ebd"
+    },
+    {
+      "path": "docs/onnx_e05_validation_results.md",
+      "size_bytes": 12127,
+      "sha256": "f0e7e6267c496e019e4036ca22847bef25e0dd4f82f05efa99470c1d20e7664b"
+    },
+    {
+      "path": "docs/onnx_e06_plan.md",
+      "size_bytes": 11933,
+      "sha256": "e63b0b2ebd383eea51ec1d35cb12ffdbee4911ccb316750d8c1930fa2647a62a"
+    }
+  ]
+}

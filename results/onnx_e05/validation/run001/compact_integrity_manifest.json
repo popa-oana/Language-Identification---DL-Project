@@ -1,0 +1,39 @@
+{
+  "source_archive": {
+    "filename": "Stage-7-E05-Validation-Run001-Audit.zip",
+    "sha256": "c02d193f6cc318c18c5df49cc5f62904c25c3624533eefeb694b2cda6baf7cd0",
+    "size_bytes": 8300135
+  },
+  "artifacts": [
+    {
+      "path": "global_metrics.csv",
+      "size_bytes": 834,
+      "sha256": "c821aade25e1818531fce88245ce46ab2eef96a441d51d95777d30e6acb12bb2"
+    },
+    {
+      "path": "independent_audit.json",
+      "size_bytes": 2170,
+      "sha256": "61e0319f84f8bc1655ab867d7d85c975f2fdd68456213046ceb5bd79239006b1"
+    },
+    {
+      "path": "per_language_metrics.csv",
+      "size_bytes": 159824,
+      "sha256": "514a0adf06e7646d7c4ba63d7fd4d0f06457df2b6e6d52e891956c69b6955c88"
+    },
+    {
+      "path": "preflight.json",
+      "size_bytes": 3088,
+      "sha256": "af2ecf1e92d9eb5d2e24bb0a5c02381658082e010f99439302c5e8ef4f595ce3"
+    },
+    {
+      "path": "source_integrity_manifest.json",
+      "size_bytes": 2141,
+      "sha256": "6593f247371080053f627010b50d79ad23d7feb160d87ca5038e673e9c3a46ec"
+    },
+    {
+      "path": "validation_summary.json",
+      "size_bytes": 21283,
+      "sha256": "4a2d29fc18c3088e97bcec3f2dc38f5f866635b0af44b3871f29bd7562e4d605"
+    }
+  ]
+}

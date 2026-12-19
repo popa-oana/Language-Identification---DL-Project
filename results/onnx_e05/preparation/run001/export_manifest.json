@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "artifact_count": 7,
+  "artifacts": [
+    {
+      "path": "export_warnings.json",
+      "size_bytes": 20270,
+      "sha256": "422ca1b1085e9b2342140428c5615d05a615f5b132079f4e7801413626315a7f"
+    },
+    {
+      "path": "fp32_graph.json",
+      "size_bytes": 43933,
+      "sha256": "1ebb14c748eb83dc04119eebe950648cab67d5432b2df004dd587a004e7fe8f6"
+    },
+    {
+      "path": "integrity_manifest.json",
+      "size_bytes": 2776,
+      "sha256": "77898599bff8276b71078ad44885b8fd7c2ace6c5005efbcaf6080d657c564b6"
+    },
+    {
+      "path": "linear_embedding_graph.json",
+      "size_bytes": 69923,
+      "sha256": "685355037e50f158fa2a8746a42cb5def979f27eaf495a0b7964a244df18ae50"
+    },
+    {
+      "path": "linear_graph.json",
+      "size_bytes": 68541,
+      "sha256": "8aa3bfc9cf230b576186fb320b585d93808fe2aa1205622a55e7d729aaef84e6"
+    },
+    {
+      "path": "preparation_provenance.json",
+      "size_bytes": 1013,
+      "sha256": "9cb2d243c2c1310e434c4e30b8c8004cbf2640a24b1a8a8a9cc703897c85d3e0"
+    },
+    {
+      "path": "synthetic_report.json",
+      "size_bytes": 36799,
+      "sha256": "b0c0590c6f229cad6ef7280d74119831668a27e3e71da58985a5d963a6e85699"
+    }
+  ]
+}

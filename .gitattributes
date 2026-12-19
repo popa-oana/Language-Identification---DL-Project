@@ -26,3 +26,11 @@ docs/** whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 results/fasttext/metadata/audit/compiler.txt -whitespace
 results/fasttext/metadata/audit/fasttext_tests_initial_failed.txt -whitespace
 results/fasttext/metadata/audit/native_initialization_fix.diff -whitespace
+# Preserve E06 browser source and synthetic audit fingerprints.
+results/onnx_e06/** -text
+browser_e06/** -text
+docs/onnx_e06_validation_protocol.md -text
+docs/onnx_stage7_closure.md -text
+results/onnx_e05/** -text
+docs/onnx_e05*.md -text
+docs/onnx_e06*.md -text

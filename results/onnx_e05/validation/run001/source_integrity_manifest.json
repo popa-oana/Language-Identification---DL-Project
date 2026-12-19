@@ -1,0 +1,69 @@
+{
+  "artifacts": [
+    {
+      "path": "batch_1_metrics.json",
+      "size_bytes": 2693700,
+      "sha256": "27234f4c4d3abe0d9f6cb994e1473c6d49fab54edd2bcff7bc9ff07af49290e0"
+    },
+    {
+      "path": "batch_1_predictions.npz",
+      "size_bytes": 265617,
+      "sha256": "8733382beb68d40b96cfb70bfd83b839d7707ac015bee77118327f159a7a4d6a"
+    },
+    {
+      "path": "batch_1_timing.json",
+      "size_bytes": 319490,
+      "sha256": "5853575de3edc57814cba8302ed3f1983bdb4f55a3a64287564f125f6d941716"
+    },
+    {
+      "path": "batch_32_metrics.json",
+      "size_bytes": 2693858,
+      "sha256": "8390053f8a6efe48dee4bab60dc72b357eef92a7bb6739c7ee91f887d437e477"
+    },
+    {
+      "path": "batch_32_predictions.npz",
+      "size_bytes": 265614,
+      "sha256": "84da4d3bcc2ea12832d95a7bebf72afe93bd9d43993b72b35a4821eb44897d39"
+    },
+    {
+      "path": "batch_32_timing.json",
+      "size_bytes": 12303,
+      "sha256": "68b0ab71c4eb33b3bedc87f64004f1689166d7021eaf21aa3fa17227c916ef89"
+    },
+    {
+      "path": "composition_logits.npz",
+      "size_bytes": 6976037,
+      "sha256": "905707613177391dab3fca41f59a1dbcc2b1caa63f43ff5a2efd032bc4271be2"
+    },
+    {
+      "path": "global_metrics.csv",
+      "size_bytes": 834,
+      "sha256": "c821aade25e1818531fce88245ce46ab2eef96a441d51d95777d30e6acb12bb2"
+    },
+    {
+      "path": "per_language_metrics.csv",
+      "size_bytes": 159824,
+      "sha256": "514a0adf06e7646d7c4ba63d7fd4d0f06457df2b6e6d52e891956c69b6955c88"
+    },
+    {
+      "path": "preflight.json",
+      "size_bytes": 3088,
+      "sha256": "af2ecf1e92d9eb5d2e24bb0a5c02381658082e010f99439302c5e8ef4f595ce3"
+    },
+    {
+      "path": "selection_protocol.md",
+      "size_bytes": 3742,
+      "sha256": "6d177648aa525c25e3be445d12467232e2f1961e75ce0df66ac7bc5dee8c540f"
+    },
+    {
+      "path": "validation_metrics.json",
+      "size_bytes": 7677336,
+      "sha256": "ae62fc8c952726d95949c3b66be17a7ee6b7a408bcfa009c53385742d7f21988"
+    },
+    {
+      "path": "validation_predictions.npz",
+      "size_bytes": 419963,
+      "sha256": "00db4a470cfb57eff7e28c58a6597e107e52243f6b0931b6b790a6c110024e3f"
+    }
+  ]
+}

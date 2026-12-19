@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "stage": 7,
+  "experiments": [
+    "E05",
+    "E06"
+  ],
+  "date": "2026-12-20",
+  "scope": "Validation-only closure of the audited E05 and E06 experiments; final report pending owner approval.",
+  "decision": {
+    "primary": "INT8 B",
+    "batch_size": 1,
+    "reference_and_alternative": "ONNX FP32",
+    "documented_cpu_candidate": "INT8 A",
+    "runtime": "ONNX Runtime Web 1.23.2",
+    "execution_provider": "WASM SIMD",
+    "threads": 1,
+    "proxy": false,
+    "freeze_manifest": "results/onnx_e05/selection/freeze_manifest.json",
+    "primary_sha256": "62ebdcb59e475830450bfc5ed0490bffeacf425d637b5a0444b92d448983dfde",
+    "reference_sha256": "b53ea06697797fc2ffa6af06657231ff1bec23055249789f74f67cdfbba2d2ef"
+  },
+  "validation": {
+    "examples": 23276,
+    "classes": 235,
+    "e05_conditions": 8,
+    "e06_conditions": 12,
+    "validated_browsers": [
+      "Chrome",
+      "Edge"
+    ],
+    "firefox_validated": false,
+    "official_test_evaluation_performed": false,
+    "inference_repeated_at_closure": false,
+    "models_modified_at_closure": false
+  },
+  "source_archives": [
+    {
+      "filename": "Stage-7-E05-Synthetic-f6e010c6-Audit.zip",
+      "size_bytes": 6428838,
+      "sha256": "922d9b4157c67b562ea008da3e46f8bcafa7f3f2b69a02bf26f4ea39a9e2671e",
+      "sidecar_sha256": "ff502069d439dc09ab56a5a5a8dc36d82d0abf2e0ca9bfd95f087a7e44ab2ed4",
+      "inventoried_members_verified": 10,
+      "zip_members_crc_verified": 11
+    },
+    {
+      "filename": "Stage-7-E05-Validation-Run001-Audit.zip",
+      "size_bytes": 8300135,
+      "sha256": "c02d193f6cc318c18c5df49cc5f62904c25c3624533eefeb694b2cda6baf7cd0",
+      "sidecar_sha256": "643114a8e128f50a4d1f310b76c891e3f4c5933bd71bc677c373f7e6db28a2fa",
+      "inventoried_members_verified": 13,
+      "zip_members_crc_verified": 15
+    },
+    {
+      "filename": "Stage-7-E06-Synthetic-Run001-Final-Audit.zip",
+      "size_bytes": 8189449,
+      "sha256": "bd3752722ee0e494992e6972a977fa7d9087e5fe368475e56fe60843ef430a92",
+      "sidecar_sha256": "019bd4816320b12158516b6b3ace0a8d187f0a8c5a258a60647a3264d094fa86",
+      "inventoried_members_verified": 40,
+      "zip_members_crc_verified": 41
+    },
+    {
+      "filename": "Stage-7-E06-Validation-Run001-Audit.zip",
+      "size_bytes": 254554496,
+      "sha256": "a8f7a301834c86babb0e3ee3ea063dead6b266c3bb372a0233567819440f63bb",
+      "sidecar_sha256": "47ae2227f424bebc33e7a6131b928b2abc389a000bec631baf3a4e8cfa5066de",
+      "inventoried_members_verified": 1128,
+      "zip_members_crc_verified": 1129
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/onnx_stage7_closure.md",
+      "size_bytes": 13316,
+      "sha256": "6d3c4d7d371bd83445f6198f6ce9d8027f550a37d5b94bb4e991b9823cc5ee18"
+    },
+    {
+      "path": "docs/onnx_e05_protocol.md",
+      "size_bytes": 12745,
+      "sha256": "775e3000f18ab6eccd384adf61dab071deb36cb18ebfe369f9650219554d5ebd"
+    },
+    {
+      "path": "docs/onnx_e05_validation_protocol.md",
+      "size_bytes": 3742,
+      "sha256": "6d177648aa525c25e3be445d12467232e2f1961e75ce0df66ac7bc5dee8c540f"
+    },
+    {
+      "path": "docs/onnx_e05_validation_results.md",
+      "size_bytes": 12127,
+      "sha256": "f0e7e6267c496e019e4036ca22847bef25e0dd4f82f05efa99470c1d20e7664b"
+    },
+    {
+      "path": "docs/onnx_e06_plan.md",
+      "size_bytes": 11933,
+      "sha256": "e63b0b2ebd383eea51ec1d35cb12ffdbee4911ccb316750d8c1930fa2647a62a"
+    },
+    {
+      "path": "docs/onnx_e06_synthetic_results.md",
+      "size_bytes": 13324,
+      "sha256": "d8b7c3c7a3c69a067426cec827569f9c86d68d6ec48aaed926533fc9b87cbb53"
+    },
+    {
+      "path": "docs/onnx_e06_validation_protocol.md",
+      "size_bytes": 4397,
+      "sha256": "e8e4384412c72b889112612a195ab2af038fbc498353205ed6021ffd37b61a50"
+    },
+    {
+      "path": "docs/onnx_e06_validation_results.md",
+      "size_bytes": 11679,
+      "sha256": "dd9416f8498bbb5fa943ebbd08bf404d1b56d86941f541fcda0531b276080eec"
+    },
+    {
+      "path": "results/onnx_e05/preparation/run001/integrity_manifest.json",
+      "size_bytes": 2776,
+      "sha256": "77898599bff8276b71078ad44885b8fd7c2ace6c5005efbcaf6080d657c564b6"
+    },
+    {
+      "path": "results/onnx_e05/selection/freeze_manifest.json",
+      "size_bytes": 15617,
+      "sha256": "b02ed575555b7e8eee5107cd572600a64f9dda627bb409ef71b22e5110a7528e"
+    },
+    {
+      "path": "results/onnx_e05/selection/integrity_manifest.json",
+      "size_bytes": 1075,
+      "sha256": "a9c7c4bdef65ad019bfed133b8bf93dbc03596d5b3b72d1170d7ed0010075dfa"
+    },
+    {
+      "path": "results/onnx_e05/validation/run001/compact_integrity_manifest.json",
+      "size_bytes": 1191,
+      "sha256": "c9a46146e5dabf9a871a6f178033e030a787df8db766ea419c15b50d0ae71807"
+    },
+    {
+      "path": "results/onnx_e06/synthetic/run001/integrity_manifest.json",
+      "size_bytes": 386,
+      "sha256": "93e3f471f6c29fdc5c1651384eb249022b8d56605144e1328b0dca293c0e2e68"
+    },
+    {
+      "path": "results/onnx_e06/validation/run001/integrity_manifest.json",
+      "size_bytes": 834,
+      "sha256": "5ed8c854b8c36204529c6247c1b9f1500e3ee34b81df35a118ca780f0f783c0d"
+    }
+  ]
+}

@@ -1,0 +1,2341 @@
+{
+  "variant": "linear",
+  "weight_type": "QInt8",
+  "settings": {
+    "op_types_to_quantize": [
+      "MatMul"
+    ],
+    "nodes_to_quantize": [
+      "/encoder_blocks.0/self_attention/query_projection/MatMul",
+      "/encoder_blocks.0/self_attention/key_projection/MatMul",
+      "/encoder_blocks.0/self_attention/value_projection/MatMul",
+      "/encoder_blocks.0/self_attention/output_projection/MatMul",
+      "/encoder_blocks.0/feed_forward/input_projection/MatMul",
+      "/encoder_blocks.0/feed_forward/output_projection/MatMul",
+      "/classification_head/projection/Gemm_MatMul"
+    ],
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+      "MatMulConstBOnly": true,
+      "WeightSymmetric": true
+    },
+    "use_external_data_format": false
+  },
+  "original_linear_nodes": [
+    {
+      "name": "/encoder_blocks.0/self_attention/query_projection/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/input_embedding/Where_output_0",
+        "onnx::MatMul_185"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/self_attention/key_projection/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/input_embedding/Where_output_0",
+        "onnx::MatMul_188"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/self_attention/value_projection/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/input_embedding/Where_output_0",
+        "onnx::MatMul_191"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/self_attention/output_projection/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/encoder_blocks.0/self_attention/Reshape_3_output_0",
+        "onnx::MatMul_195"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/feed_forward/input_projection/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/encoder_blocks.0/Where_output_0",
+        "onnx::MatMul_196"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/feed_forward/output_projection/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0",
+        "onnx::MatMul_197"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0"
+      ]
+    },
+    {
+      "name": "/classification_head/projection/Gemm",
+      "op": "Gemm",
+      "domain": "",
+      "inputs": [
+        "/Cast_4_output_0",
+        "classification_head.projection.weight",
+        "classification_head.projection.bias"
+      ],
+      "outputs": [
+        "logits"
+      ]
+    }
+  ],
+  "original_embedding_node": {
+    "name": "/input_embedding/character_embedding/embedding/Gather",
+    "op": "Gather",
+    "domain": "",
+    "inputs": [
+      "input_embedding.character_embedding.embedding.weight",
+      "input_ids"
+    ],
+    "outputs": [
+      "/input_embedding/character_embedding/embedding/Gather_output_0"
+    ]
+  },
+  "actual_integer_matmuls": [
+    {
+      "name": "/encoder_blocks.0/self_attention/query_projection/MatMul_quant",
+      "op": "MatMulInteger",
+      "domain": "",
+      "inputs": [
+        "/input_embedding/Where_output_0_quantized",
+        "onnx::MatMul_185_quantized",
+        "/input_embedding/Where_output_0_zero_point",
+        "onnx::MatMul_185_zero_point"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0_output_quantized"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/self_attention/key_projection/MatMul_quant",
+      "op": "MatMulInteger",
+      "domain": "",
+      "inputs": [
+        "/input_embedding/Where_output_0_quantized",
+        "onnx::MatMul_188_quantized",
+        "/input_embedding/Where_output_0_zero_point",
+        "onnx::MatMul_188_zero_point"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0_output_quantized"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/self_attention/value_projection/MatMul_quant",
+      "op": "MatMulInteger",
+      "domain": "",
+      "inputs": [
+        "/input_embedding/Where_output_0_quantized",
+        "onnx::MatMul_191_quantized",
+        "/input_embedding/Where_output_0_zero_point",
+        "onnx::MatMul_191_zero_point"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0_output_quantized"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/self_attention/output_projection/MatMul_quant",
+      "op": "MatMulInteger",
+      "domain": "",
+      "inputs": [
+        "/encoder_blocks.0/self_attention/Reshape_3_output_0_quantized",
+        "onnx::MatMul_195_quantized",
+        "/encoder_blocks.0/self_attention/Reshape_3_output_0_zero_point",
+        "onnx::MatMul_195_zero_point"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0_output_quantized"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/feed_forward/input_projection/MatMul_quant",
+      "op": "MatMulInteger",
+      "domain": "",
+      "inputs": [
+        "/encoder_blocks.0/Where_output_0_quantized",
+        "onnx::MatMul_196_quantized",
+        "/encoder_blocks.0/Where_output_0_zero_point",
+        "onnx::MatMul_196_zero_point"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0_output_quantized"
+      ]
+    },
+    {
+      "name": "/encoder_blocks.0/feed_forward/output_projection/MatMul_quant",
+      "op": "MatMulInteger",
+      "domain": "",
+      "inputs": [
+        "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_quantized",
+        "onnx::MatMul_197_quantized",
+        "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_zero_point",
+        "onnx::MatMul_197_zero_point"
+      ],
+      "outputs": [
+        "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0_output_quantized"
+      ]
+    },
+    {
+      "name": "/classification_head/projection/Gemm_MatMul_quant",
+      "op": "MatMulInteger",
+      "domain": "",
+      "inputs": [
+        "/Cast_4_output_0_quantized",
+        "classification_head.projection.weight_quantized",
+        "/Cast_4_output_0_zero_point",
+        "classification_head.projection.weight_zero_point"
+      ],
+      "outputs": [
+        "logits_MatMul_output_quantized"
+      ]
+    }
+  ],
+  "actual_quantized_gathers": [],
+  "graph": {
+    "operator_counts": {
+      "Add": 11,
+      "Cast": 21,
+      "Concat": 4,
+      "Constant": 43,
+      "Div": 3,
+      "DynamicQuantizeLinear": 5,
+      "Erf": 1,
+      "Gather": 10,
+      "LayerNormalization": 2,
+      "MatMul": 2,
+      "MatMulInteger": 7,
+      "Mul": 17,
+      "Not": 2,
+      "ReduceSum": 2,
+      "Reshape": 4,
+      "Shape": 9,
+      "Slice": 1,
+      "Softmax": 1,
+      "Transpose": 5,
+      "Unsqueeze": 12,
+      "Where": 5
+    },
+    "initializer_type_counts": {
+      "FLOAT": 19,
+      "INT8": 14
+    },
+    "initializers": {
+      "input_embedding.character_embedding.embedding.weight": {
+        "dtype": "FLOAT",
+        "shape": [
+          10363,
+          64
+        ],
+        "protobuf_bytes": 2652996
+      },
+      "encoder_blocks.0.self_attention.query_projection.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 318
+      },
+      "encoder_blocks.0.self_attention.key_projection.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 316
+      },
+      "encoder_blocks.0.self_attention.value_projection.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 318
+      },
+      "encoder_blocks.0.self_attention.output_projection.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 319
+      },
+      "encoder_blocks.0.feed_forward.input_projection.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          128
+        ],
+        "protobuf_bytes": 573
+      },
+      "encoder_blocks.0.feed_forward.output_projection.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 317
+      },
+      "encoder_blocks.0.attention_layer_norm.weight": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 309
+      },
+      "encoder_blocks.0.attention_layer_norm.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 307
+      },
+      "encoder_blocks.0.ffn_layer_norm.weight": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 303
+      },
+      "encoder_blocks.0.ffn_layer_norm.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          64
+        ],
+        "protobuf_bytes": 301
+      },
+      "classification_head.projection.bias": {
+        "dtype": "FLOAT",
+        "shape": [
+          235
+        ],
+        "protobuf_bytes": 985
+      },
+      "onnx::MatMul_185_scale": {
+        "dtype": "FLOAT",
+        "shape": [],
+        "protobuf_bytes": 32
+      },
+      "onnx::MatMul_185_zero_point": {
+        "dtype": "INT8",
+        "shape": [],
+        "protobuf_bytes": 34
+      },
+      "onnx::MatMul_185_quantized": {
+        "dtype": "INT8",
+        "shape": [
+          64,
+          64
+        ],
+        "protobuf_bytes": 4133
+      },
+      "onnx::MatMul_188_scale": {
+        "dtype": "FLOAT",
+        "shape": [],
+        "protobuf_bytes": 32
+      },
+      "onnx::MatMul_188_zero_point": {
+        "dtype": "INT8",
+        "shape": [],
+        "protobuf_bytes": 34
+      },
+      "onnx::MatMul_188_quantized": {
+        "dtype": "INT8",
+        "shape": [
+          64,
+          64
+        ],
+        "protobuf_bytes": 4133
+      },
+      "onnx::MatMul_191_scale": {
+        "dtype": "FLOAT",
+        "shape": [],
+        "protobuf_bytes": 32
+      },
+      "onnx::MatMul_191_zero_point": {
+        "dtype": "INT8",
+        "shape": [],
+        "protobuf_bytes": 34
+      },
+      "onnx::MatMul_191_quantized": {
+        "dtype": "INT8",
+        "shape": [
+          64,
+          64
+        ],
+        "protobuf_bytes": 4133
+      },
+      "onnx::MatMul_195_scale": {
+        "dtype": "FLOAT",
+        "shape": [],
+        "protobuf_bytes": 32
+      },
+      "onnx::MatMul_195_zero_point": {
+        "dtype": "INT8",
+        "shape": [],
+        "protobuf_bytes": 34
+      },
+      "onnx::MatMul_195_quantized": {
+        "dtype": "INT8",
+        "shape": [
+          64,
+          64
+        ],
+        "protobuf_bytes": 4133
+      },
+      "onnx::MatMul_196_scale": {
+        "dtype": "FLOAT",
+        "shape": [],
+        "protobuf_bytes": 32
+      },
+      "onnx::MatMul_196_zero_point": {
+        "dtype": "INT8",
+        "shape": [],
+        "protobuf_bytes": 34
+      },
+      "onnx::MatMul_196_quantized": {
+        "dtype": "INT8",
+        "shape": [
+          64,
+          128
+        ],
+        "protobuf_bytes": 8230
+      },
+      "onnx::MatMul_197_scale": {
+        "dtype": "FLOAT",
+        "shape": [],
+        "protobuf_bytes": 32
+      },
+      "onnx::MatMul_197_zero_point": {
+        "dtype": "INT8",
+        "shape": [],
+        "protobuf_bytes": 34
+      },
+      "onnx::MatMul_197_quantized": {
+        "dtype": "INT8",
+        "shape": [
+          128,
+          64
+        ],
+        "protobuf_bytes": 8230
+      },
+      "classification_head.projection.weight_scale": {
+        "dtype": "FLOAT",
+        "shape": [],
+        "protobuf_bytes": 53
+      },
+      "classification_head.projection.weight_zero_point": {
+        "dtype": "INT8",
+        "shape": [],
+        "protobuf_bytes": 55
+      },
+      "classification_head.projection.weight_quantized": {
+        "dtype": "INT8",
+        "shape": [
+          64,
+          235
+        ],
+        "protobuf_bytes": 15099
+      }
+    },
+    "nodes": [
+      {
+        "name": "/input_embedding/character_embedding/Constant",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/input_embedding/character_embedding/Constant_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Constant",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/input_embedding/positional_encoding/Constant_output_0"
+        ]
+      },
+      {
+        "name": "Constant_49",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Slice_29"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Constant_1",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/input_embedding/positional_encoding/Constant_1_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Constant_2",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/input_embedding/positional_encoding/Constant_2_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Constant_3",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/input_embedding/positional_encoding/Constant_3_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Constant_4",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/input_embedding/positional_encoding/Constant_4_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/Constant",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/input_embedding/Constant_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/Constant_1",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/input_embedding/Constant_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_1",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_1_output_0"
+        ]
+      },
+      {
+        "name": "Constant_72",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Unsqueeze_58"
+        ]
+      },
+      {
+        "name": "Constant_74",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Unsqueeze_60"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_2",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_3",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_3_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_4",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_4_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_5",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_5_output_0"
+        ]
+      },
+      {
+        "name": "Constant_89",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Unsqueeze_78"
+        ]
+      },
+      {
+        "name": "Constant_91",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Unsqueeze_80"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_6",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_6_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_7",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_7_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_8",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_8_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_9",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_9_output_0"
+        ]
+      },
+      {
+        "name": "Constant_106",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Unsqueeze_98"
+        ]
+      },
+      {
+        "name": "Constant_108",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Unsqueeze_100"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_10",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_10_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_11",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_11_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_12",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_12_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_13",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_13_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_14",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_14_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_15",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_15_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_16",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_16_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_17",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_17_output_0"
+        ]
+      },
+      {
+        "name": "Constant_140",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Unsqueeze_135"
+        ]
+      },
+      {
+        "name": "Constant_142",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::Unsqueeze_137"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Constant_18",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Constant_18_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Constant",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/Constant_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Constant",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Constant_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Constant_1",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Constant_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Constant_2",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Constant_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Constant_1",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/encoder_blocks.0/Constant_1_output_0"
+        ]
+      },
+      {
+        "name": "/Constant",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "/Constant_output_0"
+        ]
+      },
+      {
+        "name": "Constant_175",
+        "op": "Constant",
+        "domain": "",
+        "inputs": [],
+        "outputs": [
+          "onnx::ReduceSum_174"
+        ]
+      },
+      {
+        "name": "/Cast_2",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "attention_mask"
+        ],
+        "outputs": [
+          "/Cast_2_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/character_embedding/embedding/Gather",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "input_embedding.character_embedding.embedding.weight",
+          "input_ids"
+        ],
+        "outputs": [
+          "/input_embedding/character_embedding/embedding/Gather_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/Unsqueeze",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "attention_mask",
+          "/input_embedding/Constant_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/Unsqueeze_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_6",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "attention_mask",
+          "/encoder_blocks.0/self_attention/Constant_13_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_6_output_0"
+        ]
+      },
+      {
+        "name": "/ReduceSum_1",
+        "op": "ReduceSum",
+        "domain": "",
+        "inputs": [
+          "/Cast_2_output_0",
+          "onnx::ReduceSum_174"
+        ],
+        "outputs": [
+          "/ReduceSum_1_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/character_embedding/Mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/character_embedding/embedding/Gather_output_0",
+          "/input_embedding/character_embedding/Constant_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/character_embedding/Mul_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/Not",
+        "op": "Not",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Unsqueeze_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/Not_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_7",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_6_output_0",
+          "/encoder_blocks.0/self_attention/Constant_14_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_7_output_0"
+        ]
+      },
+      {
+        "name": "/Cast_3",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/ReduceSum_1_output_0"
+        ],
+        "outputs": [
+          "/Cast_3_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Shape",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/character_embedding/Mul_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/positional_encoding/Shape_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/Cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Not_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/Cast_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Not_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/Cast_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Cast_1",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Not_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/Cast_1_output_0"
+        ]
+      },
+      {
+        "name": "/Cast_1",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Not_output_0"
+        ],
+        "outputs": [
+          "/Cast_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Not",
+        "op": "Not",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_7_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Not_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Gather",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/positional_encoding/Shape_output_0",
+          "/input_embedding/positional_encoding/Constant_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/positional_encoding/Gather_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Cast_3",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Not_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Cast_3_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Unsqueeze",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/positional_encoding/Gather_output_0",
+          "/input_embedding/positional_encoding/Constant_3_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/positional_encoding/Unsqueeze_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Slice",
+        "op": "Slice",
+        "domain": "",
+        "inputs": [
+          "onnx::Slice_29",
+          "/input_embedding/positional_encoding/Constant_2_output_0",
+          "/input_embedding/positional_encoding/Unsqueeze_output_0",
+          "/input_embedding/positional_encoding/Constant_1_output_0",
+          "/input_embedding/positional_encoding/Constant_4_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/positional_encoding/Slice_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/positional_encoding/Slice_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/positional_encoding/Cast_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/positional_encoding/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/character_embedding/Mul_output_0",
+          "/input_embedding/positional_encoding/Cast_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/positional_encoding/Add_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/Where",
+        "op": "Where",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Cast_output_0",
+          "/input_embedding/Constant_1_output_0",
+          "/input_embedding/positional_encoding/Add_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/Where_output_0"
+        ]
+      },
+      {
+        "name": "/input_embedding/Where_output_0_QuantizeLinear",
+        "op": "DynamicQuantizeLinear",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0"
+        ],
+        "outputs": [
+          "/input_embedding/Where_output_0_quantized",
+          "/input_embedding/Where_output_0_scale",
+          "/input_embedding/Where_output_0_zero_point"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Shape_6",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Shape_6_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Shape_7",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Shape_7_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/query_projection/MatMul_quant_scales_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0_scale",
+          "onnx::MatMul_185_scale"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/query_projection/MatMul_quant_scales_mul:0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/key_projection/MatMul_quant_scales_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0_scale",
+          "onnx::MatMul_188_scale"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/key_projection/MatMul_quant_scales_mul:0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/value_projection/MatMul_quant_scales_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0_scale",
+          "onnx::MatMul_191_scale"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/value_projection/MatMul_quant_scales_mul:0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/query_projection/MatMul_quant",
+        "op": "MatMulInteger",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0_quantized",
+          "onnx::MatMul_185_quantized",
+          "/input_embedding/Where_output_0_zero_point",
+          "onnx::MatMul_185_zero_point"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0_output_quantized"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/key_projection/MatMul_quant",
+        "op": "MatMulInteger",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0_quantized",
+          "onnx::MatMul_188_quantized",
+          "/input_embedding/Where_output_0_zero_point",
+          "onnx::MatMul_188_zero_point"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0_output_quantized"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/value_projection/MatMul_quant",
+        "op": "MatMulInteger",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0_quantized",
+          "onnx::MatMul_191_quantized",
+          "/input_embedding/Where_output_0_zero_point",
+          "onnx::MatMul_191_zero_point"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0_output_quantized"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Gather_6",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Shape_6_output_0",
+          "/encoder_blocks.0/self_attention/Constant_16_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Gather_6_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Gather_7",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Shape_7_output_0",
+          "/encoder_blocks.0/self_attention/Constant_17_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Gather_7_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0_output_quantized_cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0_output_quantized"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0_output_quantized_cast_output"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0_output_quantized_cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0_output_quantized"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0_output_quantized_cast_output"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0_output_quantized_cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0_output_quantized"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0_output_quantized_cast_output"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_8",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Gather_6_output_0",
+          "onnx::Unsqueeze_135"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_8_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_9",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Gather_7_output_0",
+          "onnx::Unsqueeze_137"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_9_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/query_projection/MatMul_quant_output_scale_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0_output_quantized_cast_output",
+          "/encoder_blocks.0/self_attention/query_projection/MatMul_quant_scales_mul:0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/key_projection/MatMul_quant_output_scale_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0_output_quantized_cast_output",
+          "/encoder_blocks.0/self_attention/key_projection/MatMul_quant_scales_mul:0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/value_projection/MatMul_quant_output_scale_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0_output_quantized_cast_output",
+          "/encoder_blocks.0/self_attention/value_projection/MatMul_quant_scales_mul:0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Concat_3",
+        "op": "Concat",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_8_output_0",
+          "/encoder_blocks.0/self_attention/Unsqueeze_9_output_0",
+          "/encoder_blocks.0/self_attention/Constant_18_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Concat_3_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/query_projection/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "encoder_blocks.0.self_attention.query_projection.bias",
+          "/encoder_blocks.0/self_attention/query_projection/MatMul_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/query_projection/Add_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/key_projection/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "encoder_blocks.0.self_attention.key_projection.bias",
+          "/encoder_blocks.0/self_attention/key_projection/MatMul_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/key_projection/Add_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/value_projection/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "encoder_blocks.0.self_attention.value_projection.bias",
+          "/encoder_blocks.0/self_attention/value_projection/MatMul_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/value_projection/Add_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Shape",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/query_projection/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Shape_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Shape_1",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/query_projection/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Shape_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Shape_2",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/key_projection/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Shape_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Shape_3",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/key_projection/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Shape_3_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Shape_4",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/value_projection/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Shape_4_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Shape_5",
+        "op": "Shape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/value_projection/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Shape_5_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Gather",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Shape_output_0",
+          "/encoder_blocks.0/self_attention/Constant_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Gather_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Gather_1",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Shape_1_output_0",
+          "/encoder_blocks.0/self_attention/Constant_1_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Gather_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Gather_2",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Shape_2_output_0",
+          "/encoder_blocks.0/self_attention/Constant_4_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Gather_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Gather_3",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Shape_3_output_0",
+          "/encoder_blocks.0/self_attention/Constant_5_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Gather_3_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Gather_4",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Shape_4_output_0",
+          "/encoder_blocks.0/self_attention/Constant_8_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Gather_4_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Gather_5",
+        "op": "Gather",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Shape_5_output_0",
+          "/encoder_blocks.0/self_attention/Constant_9_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Gather_5_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Gather_output_0",
+          "onnx::Unsqueeze_58"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_1",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Gather_1_output_0",
+          "onnx::Unsqueeze_60"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_2",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Gather_2_output_0",
+          "onnx::Unsqueeze_78"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_3",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Gather_3_output_0",
+          "onnx::Unsqueeze_80"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_3_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_4",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Gather_4_output_0",
+          "onnx::Unsqueeze_98"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_4_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Unsqueeze_5",
+        "op": "Unsqueeze",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Gather_5_output_0",
+          "onnx::Unsqueeze_100"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_5_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Concat",
+        "op": "Concat",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_output_0",
+          "/encoder_blocks.0/self_attention/Unsqueeze_1_output_0",
+          "/encoder_blocks.0/self_attention/Constant_2_output_0",
+          "/encoder_blocks.0/self_attention/Constant_3_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Concat_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Concat_1",
+        "op": "Concat",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_2_output_0",
+          "/encoder_blocks.0/self_attention/Unsqueeze_3_output_0",
+          "/encoder_blocks.0/self_attention/Constant_6_output_0",
+          "/encoder_blocks.0/self_attention/Constant_7_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Concat_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Concat_2",
+        "op": "Concat",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Unsqueeze_4_output_0",
+          "/encoder_blocks.0/self_attention/Unsqueeze_5_output_0",
+          "/encoder_blocks.0/self_attention/Constant_10_output_0",
+          "/encoder_blocks.0/self_attention/Constant_11_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Concat_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Reshape",
+        "op": "Reshape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/query_projection/Add_output_0",
+          "/encoder_blocks.0/self_attention/Concat_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Reshape_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Reshape_1",
+        "op": "Reshape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/key_projection/Add_output_0",
+          "/encoder_blocks.0/self_attention/Concat_1_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Reshape_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Reshape_2",
+        "op": "Reshape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/value_projection/Add_output_0",
+          "/encoder_blocks.0/self_attention/Concat_2_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Reshape_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Transpose",
+        "op": "Transpose",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Reshape_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Transpose_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Transpose_1",
+        "op": "Transpose",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Reshape_1_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Transpose_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Transpose_2",
+        "op": "Transpose",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Reshape_2_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Transpose_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Transpose_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Cast_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Cast_1",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Transpose_1_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Cast_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Cast_2",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Transpose_2_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Cast_2_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Transpose_3",
+        "op": "Transpose",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Cast_1_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Transpose_3_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/MatMul",
+        "op": "MatMul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Cast_output_0",
+          "/encoder_blocks.0/self_attention/Transpose_3_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/MatMul_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Div",
+        "op": "Div",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/MatMul_output_0",
+          "/encoder_blocks.0/self_attention/Constant_12_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Div_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Where",
+        "op": "Where",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Cast_3_output_0",
+          "/encoder_blocks.0/self_attention/Constant_15_output_0",
+          "/encoder_blocks.0/self_attention/Div_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Where_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Softmax",
+        "op": "Softmax",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Where_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Softmax_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/MatMul_1",
+        "op": "MatMul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Softmax_output_0",
+          "/encoder_blocks.0/self_attention/Cast_2_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/MatMul_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Cast_4",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/MatMul_1_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Cast_4_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Transpose_4",
+        "op": "Transpose",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Cast_4_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Transpose_4_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Reshape_3",
+        "op": "Reshape",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Transpose_4_output_0",
+          "/encoder_blocks.0/self_attention/Concat_3_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Reshape_3_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/Reshape_3_output_0_QuantizeLinear",
+        "op": "DynamicQuantizeLinear",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Reshape_3_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/Reshape_3_output_0_quantized",
+          "/encoder_blocks.0/self_attention/Reshape_3_output_0_scale",
+          "/encoder_blocks.0/self_attention/Reshape_3_output_0_zero_point"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/output_projection/MatMul_quant_scales_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Reshape_3_output_0_scale",
+          "onnx::MatMul_195_scale"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/output_projection/MatMul_quant_scales_mul:0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/output_projection/MatMul_quant",
+        "op": "MatMulInteger",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/Reshape_3_output_0_quantized",
+          "onnx::MatMul_195_quantized",
+          "/encoder_blocks.0/self_attention/Reshape_3_output_0_zero_point",
+          "onnx::MatMul_195_zero_point"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0_output_quantized"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0_output_quantized_cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0_output_quantized"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0_output_quantized_cast_output"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/output_projection/MatMul_quant_output_scale_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0_output_quantized_cast_output",
+          "/encoder_blocks.0/self_attention/output_projection/MatMul_quant_scales_mul:0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/self_attention/output_projection/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "encoder_blocks.0.self_attention.output_projection.bias",
+          "/encoder_blocks.0/self_attention/output_projection/MatMul_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/self_attention/output_projection/Add_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "/input_embedding/Where_output_0",
+          "/encoder_blocks.0/self_attention/output_projection/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/Add_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/attention_layer_norm/LayerNormalization",
+        "op": "LayerNormalization",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Add_output_0",
+          "encoder_blocks.0.attention_layer_norm.weight",
+          "encoder_blocks.0.attention_layer_norm.bias"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/attention_layer_norm/LayerNormalization_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Where",
+        "op": "Where",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Cast_output_0",
+          "/encoder_blocks.0/Constant_output_0",
+          "/encoder_blocks.0/attention_layer_norm/LayerNormalization_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/Where_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Where_output_0_QuantizeLinear",
+        "op": "DynamicQuantizeLinear",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Where_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/Where_output_0_quantized",
+          "/encoder_blocks.0/Where_output_0_scale",
+          "/encoder_blocks.0/Where_output_0_zero_point"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/input_projection/MatMul_quant_scales_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Where_output_0_scale",
+          "onnx::MatMul_196_scale"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/MatMul_quant_scales_mul:0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/input_projection/MatMul_quant",
+        "op": "MatMulInteger",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Where_output_0_quantized",
+          "onnx::MatMul_196_quantized",
+          "/encoder_blocks.0/Where_output_0_zero_point",
+          "onnx::MatMul_196_zero_point"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0_output_quantized"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0_output_quantized_cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0_output_quantized"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0_output_quantized_cast_output"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/input_projection/MatMul_quant_output_scale_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0_output_quantized_cast_output",
+          "/encoder_blocks.0/feed_forward/input_projection/MatMul_quant_scales_mul:0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/input_projection/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "encoder_blocks.0.feed_forward.input_projection.bias",
+          "/encoder_blocks.0/feed_forward/input_projection/MatMul_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/Add_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Div",
+        "op": "Div",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/Add_output_0",
+          "/encoder_blocks.0/feed_forward/activation/Constant_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Div_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Erf",
+        "op": "Erf",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/activation/Div_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Erf_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/activation/Erf_output_0",
+          "/encoder_blocks.0/feed_forward/activation/Constant_1_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Add_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/input_projection/Add_output_0",
+          "/encoder_blocks.0/feed_forward/activation/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Mul_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Mul_1",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/activation/Mul_output_0",
+          "/encoder_blocks.0/feed_forward/activation/Constant_2_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_QuantizeLinear",
+        "op": "DynamicQuantizeLinear",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_quantized",
+          "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_scale",
+          "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_zero_point"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/output_projection/MatMul_quant_scales_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_scale",
+          "onnx::MatMul_197_scale"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/output_projection/MatMul_quant_scales_mul:0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/output_projection/MatMul_quant",
+        "op": "MatMulInteger",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_quantized",
+          "onnx::MatMul_197_quantized",
+          "/encoder_blocks.0/feed_forward/activation/Mul_1_output_0_zero_point",
+          "onnx::MatMul_197_zero_point"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0_output_quantized"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0_output_quantized_cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0_output_quantized"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0_output_quantized_cast_output"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/output_projection/MatMul_quant_output_scale_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0_output_quantized_cast_output",
+          "/encoder_blocks.0/feed_forward/output_projection/MatMul_quant_scales_mul:0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/feed_forward/output_projection/Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "encoder_blocks.0.feed_forward.output_projection.bias",
+          "/encoder_blocks.0/feed_forward/output_projection/MatMul_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/feed_forward/output_projection/Add_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Add_1",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Where_output_0",
+          "/encoder_blocks.0/feed_forward/output_projection/Add_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/Add_1_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/ffn_layer_norm/LayerNormalization",
+        "op": "LayerNormalization",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Add_1_output_0",
+          "encoder_blocks.0.ffn_layer_norm.weight",
+          "encoder_blocks.0.ffn_layer_norm.bias"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/ffn_layer_norm/LayerNormalization_output_0"
+        ]
+      },
+      {
+        "name": "/encoder_blocks.0/Where_1",
+        "op": "Where",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Cast_1_output_0",
+          "/encoder_blocks.0/Constant_1_output_0",
+          "/encoder_blocks.0/ffn_layer_norm/LayerNormalization_output_0"
+        ],
+        "outputs": [
+          "/encoder_blocks.0/Where_1_output_0"
+        ]
+      },
+      {
+        "name": "/Cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/encoder_blocks.0/Where_1_output_0"
+        ],
+        "outputs": [
+          "/Cast_output_0"
+        ]
+      },
+      {
+        "name": "/Where",
+        "op": "Where",
+        "domain": "",
+        "inputs": [
+          "/Cast_1_output_0",
+          "/Constant_output_0",
+          "/Cast_output_0"
+        ],
+        "outputs": [
+          "/Where_output_0"
+        ]
+      },
+      {
+        "name": "/ReduceSum",
+        "op": "ReduceSum",
+        "domain": "",
+        "inputs": [
+          "/Where_output_0",
+          "onnx::ReduceSum_174"
+        ],
+        "outputs": [
+          "/ReduceSum_output_0"
+        ]
+      },
+      {
+        "name": "/Div",
+        "op": "Div",
+        "domain": "",
+        "inputs": [
+          "/ReduceSum_output_0",
+          "/Cast_3_output_0"
+        ],
+        "outputs": [
+          "/Div_output_0"
+        ]
+      },
+      {
+        "name": "/Cast_4",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/Div_output_0"
+        ],
+        "outputs": [
+          "/Cast_4_output_0"
+        ]
+      },
+      {
+        "name": "/Cast_4_output_0_QuantizeLinear",
+        "op": "DynamicQuantizeLinear",
+        "domain": "",
+        "inputs": [
+          "/Cast_4_output_0"
+        ],
+        "outputs": [
+          "/Cast_4_output_0_quantized",
+          "/Cast_4_output_0_scale",
+          "/Cast_4_output_0_zero_point"
+        ]
+      },
+      {
+        "name": "/classification_head/projection/Gemm_MatMul_quant_scales_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "/Cast_4_output_0_scale",
+          "classification_head.projection.weight_scale"
+        ],
+        "outputs": [
+          "/classification_head/projection/Gemm_MatMul_quant_scales_mul:0"
+        ]
+      },
+      {
+        "name": "/classification_head/projection/Gemm_MatMul_quant",
+        "op": "MatMulInteger",
+        "domain": "",
+        "inputs": [
+          "/Cast_4_output_0_quantized",
+          "classification_head.projection.weight_quantized",
+          "/Cast_4_output_0_zero_point",
+          "classification_head.projection.weight_zero_point"
+        ],
+        "outputs": [
+          "logits_MatMul_output_quantized"
+        ]
+      },
+      {
+        "name": "logits_MatMul_output_quantized_cast",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "logits_MatMul_output_quantized"
+        ],
+        "outputs": [
+          "logits_MatMul_output_quantized_cast_output"
+        ]
+      },
+      {
+        "name": "/classification_head/projection/Gemm_MatMul_quant_output_scale_mul",
+        "op": "Mul",
+        "domain": "",
+        "inputs": [
+          "logits_MatMul_output_quantized_cast_output",
+          "/classification_head/projection/Gemm_MatMul_quant_scales_mul:0"
+        ],
+        "outputs": [
+          "logits_MatMul"
+        ]
+      },
+      {
+        "name": "/classification_head/projection/Gemm_Add",
+        "op": "Add",
+        "domain": "",
+        "inputs": [
+          "logits_MatMul",
+          "classification_head.projection.bias"
+        ],
+        "outputs": [
+          "logits"
+        ]
+      }
+    ]
+  }
+}

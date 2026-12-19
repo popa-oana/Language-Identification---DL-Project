@@ -1,0 +1,78 @@
+{
+  "validation_samples": 23276,
+  "classes": 235,
+  "protocol": {
+    "size_bytes": 3742,
+    "sha256": "6d177648aa525c25e3be445d12467232e2f1961e75ce0df66ac7bc5dee8c540f"
+  },
+  "freeze_manifest": {
+    "size_bytes": 20595,
+    "sha256": "22790012848ecf9a31efb69f65993da07cc7ce2db397e18c49e3184adb9a6a24"
+  },
+  "development_files": {
+    "x_train.txt": {
+      "size_bytes": 64085137,
+      "sha256": "afac7e069450ec7ac2995c7b8203ae9445404a68dbc7a66fedb0f64d3720a12e"
+    },
+    "y_train.txt": {
+      "size_bytes": 480500,
+      "sha256": "bd0d63a9ab19cb15594588d1bb1b43c4b1b39d7f102656a391c259ca862e0753"
+    }
+  },
+  "split_manifests": {
+    "data/splits/pilot_test_manifest.csv": {
+      "sha256": "071acccd8c4afb34e377000645fdc8a011a802f21ccb9349d1df12531981f5a9",
+      "size_bytes": 220032
+    },
+    "data/splits/pilot_train_validation_manifest.csv": {
+      "sha256": "f3c84bc15ff7286d98481798d6f84cd54c8b6231b7d52958f2ec8ef540f4e379",
+      "size_bytes": 889962
+    },
+    "data/splits/test_overlap_manifest.csv": {
+      "sha256": "924844dace2cc4757377ef698b6c5ae496ce86654d1dc0b97ba158b922c3cd64",
+      "size_bytes": 2111890
+    },
+    "data/splits/train_validation_manifest.csv": {
+      "sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832",
+      "size_bytes": 10466922
+    }
+  },
+  "wili_archive": {
+    "size_bytes": 62403646,
+    "sha256": "727e52ca4e13400e6def1b1b594ca12c8b7fd49ad9d45fd5c9e57a1f6d3b7a3f"
+  },
+  "synthetic_manifest": {
+    "size_bytes": 2776,
+    "sha256": "77898599bff8276b71078ad44885b8fd7c2ace6c5005efbcaf6080d657c564b6"
+  },
+  "reference": {
+    "schema_version": 1,
+    "selection_policy": "Approved primary Transformer reference; validation macro-F1 at the best epoch of the seed 42 reference run.",
+    "experiment_id": "transformer_full_tiny_seed42_run001",
+    "git_commit": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+    "scope": "full",
+    "profile": "tiny",
+    "seed": 42,
+    "run_id": 1,
+    "best_epoch": 18,
+    "completed_epochs": 20,
+    "best_validation_macro_f1": 0.8861724539053022,
+    "generation": "dbdff1b3626c482c9f56a7a7afea487f",
+    "artifact": {
+      "storage": "external_archive",
+      "archive": "Stage-6.10-Full-Tiny-Seed42-Run001.zip",
+      "archive_sha256": "7cbff9bc5ec4e513356e0c4884acfb2543e1853fd9bf975d57c5579019ea4997",
+      "member_path": "experiment/generations/dbdff1b3626c482c9f56a7a7afea487f.pt",
+      "size_bytes": 8619504,
+      "sha256": "13b42bf99ccab73b3611b0f4fce7d3ac6361fa6025de236753f3a42170bc4f84"
+    },
+    "checkpoint_manifest_path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/checkpoint_manifest.json",
+    "generation_manifest_path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/generations/dbdff1b3626c482c9f56a7a7afea487f.manifest.json",
+    "stability_replications": [
+      "transformer_full_tiny_seed123_run001",
+      "transformer_full_tiny_seed2026_run001"
+    ],
+    "held_out_evaluation": "Protocol deferred to Stage 6.11; not performed in Phase A."
+  },
+  "official_source_accessed": false
+}

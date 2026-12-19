@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "experiment": "E05",
+  "stage": "7",
+  "decision_date": "2026-12-19",
+  "decision_status": "owner_approved",
+  "selected_variant": "linear_embedding",
+  "selected_role": "primary quantized candidate for future E06; browser compatibility not established",
+  "selection_basis": "Owner-approved validation-only Pareto trade-off: prioritize substantially smaller serialized graph with marginally better classification metrics than A, while documenting lower FP32 prediction agreement and full-validation batch agreement. Neither quantized candidate dominates the other; no numerical acceptance margin or significance claim.",
+  "official_test_execution_authorized": false,
+  "official_test_evaluation_performed": false,
+  "e06_execution_authorized": false,
+  "e06_execution_started": false,
+  "reference_checkpoint": {
+    "schema_version": 1,
+    "selection_policy": "Approved primary Transformer reference; validation macro-F1 at the best epoch of the seed 42 reference run.",
+    "experiment_id": "transformer_full_tiny_seed42_run001",
+    "git_commit": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+    "scope": "full",
+    "profile": "tiny",
+    "seed": 42,
+    "run_id": 1,
+    "best_epoch": 18,
+    "completed_epochs": 20,
+    "best_validation_macro_f1": 0.8861724539053022,
+    "generation": "dbdff1b3626c482c9f56a7a7afea487f",
+    "artifact": {
+      "storage": "external_archive",
+      "archive": "Stage-6.10-Full-Tiny-Seed42-Run001.zip",
+      "archive_sha256": "7cbff9bc5ec4e513356e0c4884acfb2543e1853fd9bf975d57c5579019ea4997",
+      "member_path": "experiment/generations/dbdff1b3626c482c9f56a7a7afea487f.pt",
+      "size_bytes": 8619504,
+      "sha256": "13b42bf99ccab73b3611b0f4fce7d3ac6361fa6025de236753f3a42170bc4f84"
+    },
+    "checkpoint_manifest_path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/checkpoint_manifest.json",
+    "generation_manifest_path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/generations/dbdff1b3626c482c9f56a7a7afea487f.manifest.json",
+    "stability_replications": [
+      "transformer_full_tiny_seed123_run001",
+      "transformer_full_tiny_seed2026_run001"
+    ],
+    "held_out_evaluation": "Protocol deferred to Stage 6.11; not performed in Phase A."
+  },
+  "validation_scope": {
+    "partition": "validation",
+    "samples": 23276,
+    "classes": 235,
+    "batch_sizes": [
+      1,
+      32
+    ],
+    "selection_protocol": {
+      "path": "docs/onnx_e05_validation_protocol.md",
+      "size_bytes": 3742,
+      "sha256": "6d177648aa525c25e3be445d12467232e2f1961e75ce0df66ac7bc5dee8c540f"
+    },
+    "split_manifest": {
+      "path": "data/splits/train_validation_manifest.csv",
+      "size_bytes": 10466922,
+      "sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832"
+    }
+  },
+  "synthetic_model_archive": {
+    "storage": "external_private_archive",
+    "name": "Stage-7-E05-Synthetic-f6e010c6-Audit.zip",
+    "size_bytes": 6428838,
+    "sha256": "922d9b4157c67b562ea008da3e46f8bcafa7f3f2b69a02bf26f4ea39a9e2671e",
+    "source_integrity_manifest": {
+      "path": "results/onnx_e05/preparation/run001/integrity_manifest.json",
+      "size_bytes": 2776,
+      "sha256": "77898599bff8276b71078ad44885b8fd7c2ace6c5005efbcaf6080d657c564b6"
+    }
+  },
+  "validation_archive": {
+    "storage": "external_private_archive",
+    "filename": "Stage-7-E05-Validation-Run001-Audit.zip",
+    "sha256": "c02d193f6cc318c18c5df49cc5f62904c25c3624533eefeb694b2cda6baf7cd0",
+    "size_bytes": 8300135,
+    "source_integrity_manifest": {
+      "path": "results/onnx_e05/validation/run001/source_integrity_manifest.json",
+      "size_bytes": 2141,
+      "sha256": "6593f247371080053f627010b50d79ad23d7feb160d87ca5038e673e9c3a46ec"
+    }
+  },
+  "evidence": [
+    {
+      "path": "results/onnx_e05/preparation/run001/export_manifest.json",
+      "size_bytes": 1205,
+      "sha256": "b3db2a0c1d38fb20a7ed192344827620bfdf02edaffc0a94446914bf50a1a4cc"
+    },
+    {
+      "path": "results/onnx_e05/preparation/run001/synthetic_report.json",
+      "size_bytes": 36799,
+      "sha256": "b0c0590c6f229cad6ef7280d74119831668a27e3e71da58985a5d963a6e85699"
+    },
+    {
+      "path": "results/onnx_e05/validation/run001/compact_integrity_manifest.json",
+      "size_bytes": 1191,
+      "sha256": "c9a46146e5dabf9a871a6f178033e030a787df8db766ea419c15b50d0ae71807"
+    },
+    {
+      "path": "results/onnx_e05/validation/run001/validation_summary.json",
+      "size_bytes": 21283,
+      "sha256": "4a2d29fc18c3088e97bcec3f2dc38f5f866635b0af44b3871f29bd7562e4d605"
+    },
+    {
+      "path": "results/onnx_e05/validation/run001/independent_audit.json",
+      "size_bytes": 2170,
+      "sha256": "61e0319f84f8bc1655ab867d7d85c975f2fdd68456213046ceb5bd79239006b1"
+    }
+  ],
+  "source_fingerprints": {
+    "results/fasttext/metadata/held_out_freeze_manifest.json": {
+      "size_bytes": 20595,
+      "sha256": "22790012848ecf9a31efb69f65993da07cc7ce2db397e18c49e3184adb9a6a24"
+    },
+    "results/training/experiments/full/transformer_full_tiny_seed42_run001/model_config.json": {
+      "size_bytes": 223,
+      "sha256": "552a40e86549318c72811a25adab935f5ab87fcf795c5cf64cd9f81b6c18f852"
+    },
+    "results/preprocessing/full/vocabulary.json": {
+      "size_bytes": 112918,
+      "sha256": "de120bf463cbbcf5c0e717a2b4bc419c51c34c49f6e0d94d4a5e17c7f8b02a22"
+    },
+    "results/preprocessing/full/label_encoder.json": {
+      "size_bytes": 2655,
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c"
+    },
+    "scripts/prepare_onnx_e05.py": {
+      "size_bytes": 8310,
+      "sha256": "50858a37db9e5d648f99d0033b23cfa05ce1070388c5caeb834702bbef247607"
+    },
+    "src/language_identification/evaluation/onnx_e05.py": {
+      "size_bytes": 14242,
+      "sha256": "9ecddd75b1ed3246d70af4ca01c44d2321d0a99c8d3738fdf30ee4220b631d15"
+    }
+  },
+  "input_contract": {
+    "opset": 18,
+    "input_ids": "int64 [B,T]",
+    "attention_mask": "bool [B,T]; input_ids != 0",
+    "logits": "finite float32 [B,235]",
+    "batch_min": 1,
+    "length_min": 1,
+    "length_max_code_points": 512,
+    "vocab_size": 10363,
+    "pad_id": 0,
+    "unk_id": 1,
+    "normalization": "NFC, Python Unicode whitespace split/join with one ASCII space; first 512 Unicode code points; reject empty or invalid UTF-8",
+    "num_classes": 235
+  },
+  "models": {
+    "reference": {
+      "variant": "FP32",
+      "evaluation_key": "fp32",
+      "archive_member": "transformer_fp32.onnx",
+      "size_bytes": 3003895,
+      "sha256": "b53ea06697797fc2ffa6af06657231ff1bec23055249789f74f67cdfbba2d2ef",
+      "reduction_from_fp32_percent": 0.0,
+      "graph_inventory": {
+        "path": "results/onnx_e05/preparation/run001/fp32_graph.json",
+        "size_bytes": 43933,
+        "sha256": "1ebb14c748eb83dc04119eebe950648cab67d5432b2df004dd587a004e7fe8f6"
+      },
+      "validation_metrics": {
+        "1": {
+          "accuracy": 0.8853325313627771,
+          "macro_precision": 0.8923729351194668,
+          "macro_recall": 0.8854031237174494,
+          "macro_f1": 0.8861724539053022,
+          "weighted_f1": 0.8860351405685596,
+          "total_support": 23276
+        },
+        "32": {
+          "accuracy": 0.8853325313627771,
+          "macro_precision": 0.8923729351194668,
+          "macro_recall": 0.8854031237174494,
+          "macro_f1": 0.8861724539053022,
+          "weighted_f1": 0.8860351405685596,
+          "total_support": 23276
+        }
+      },
+      "comparison_vs_fp32": {
+        "1": {
+          "agreement": 1.0,
+          "disagreements": 0,
+          "both_correct": 20607,
+          "candidate_only_correct": 0,
+          "reference_only_correct": 0,
+          "both_wrong": 2669,
+          "accuracy_delta_pp": 0.0,
+          "macro_f1_delta_pp": 0.0,
+          "macro_precision_delta_pp": 0.0,
+          "macro_recall_delta_pp": 0.0
+        },
+        "32": {
+          "agreement": 1.0,
+          "disagreements": 0,
+          "both_correct": 20607,
+          "candidate_only_correct": 0,
+          "reference_only_correct": 0,
+          "both_wrong": 2669,
+          "accuracy_delta_pp": 0.0,
+          "macro_f1_delta_pp": 0.0,
+          "macro_precision_delta_pp": 0.0,
+          "macro_recall_delta_pp": 0.0
+        }
+      },
+      "batch_1_vs_32": {
+        "agreement": 1.0,
+        "disagreements": 0,
+        "both_correct": 20607,
+        "candidate_only_correct": 0,
+        "reference_only_correct": 0,
+        "both_wrong": 2669,
+        "accuracy_delta_pp": 0.0,
+        "macro_f1_delta_pp": 0.0,
+        "macro_precision_delta_pp": 0.0,
+        "macro_recall_delta_pp": 0.0
+      },
+      "controlled_same_width_batch_composition": {
+        "samples": 1000,
+        "max_abs": 9.5367431640625e-06,
+        "mean_abs": 8.838777469986297e-07,
+        "rmse": 1.1685700647700192e-06,
+        "allclose": true,
+        "top1_agreement_count": 1000,
+        "top5_set_agreement_count": 1000
+      }
+    },
+    "alternative": {
+      "variant": "A",
+      "evaluation_key": "linear",
+      "archive_member": "transformer_linear.onnx",
+      "size_bytes": 2879145,
+      "sha256": "4549d6d6f48e1fccdf2c6d171e75cf9c330af6b9d11defcce4eced7190db2f65",
+      "reduction_from_fp32_percent": 4.152941431042034,
+      "graph_inventory": {
+        "path": "results/onnx_e05/preparation/run001/linear_graph.json",
+        "size_bytes": 68541,
+        "sha256": "8aa3bfc9cf230b576186fb320b585d93808fe2aa1205622a55e7d729aaef84e6"
+      },
+      "validation_metrics": {
+        "1": {
+          "accuracy": 0.884988829695824,
+          "macro_precision": 0.8919231428905331,
+          "macro_recall": 0.8850571471364662,
+          "macro_f1": 0.8856746770183078,
+          "weighted_f1": 0.8855681406576104,
+          "total_support": 23276
+        },
+        "32": {
+          "accuracy": 0.8846021653205018,
+          "macro_precision": 0.8916784986162263,
+          "macro_recall": 0.8846967141680462,
+          "macro_f1": 0.8853596045738154,
+          "weighted_f1": 0.8852268109779322,
+          "total_support": 23276
+        }
+      },
+      "comparison_vs_fp32": {
+        "1": {
+          "agreement": 0.9954029902045025,
+          "disagreements": 107,
+          "both_correct": 20571,
+          "candidate_only_correct": 28,
+          "reference_only_correct": 36,
+          "both_wrong": 2641,
+          "accuracy_delta_pp": -0.03437016669530779,
+          "macro_f1_delta_pp": -0.04977768869943722,
+          "macro_precision_delta_pp": -0.044979222893370974,
+          "macro_recall_delta_pp": -0.03459765809832316
+        },
+        "32": {
+          "agreement": 0.9949733631208111,
+          "disagreements": 117,
+          "both_correct": 20564,
+          "candidate_only_correct": 26,
+          "reference_only_correct": 43,
+          "both_wrong": 2643,
+          "accuracy_delta_pp": -0.07303660422752767,
+          "macro_f1_delta_pp": -0.08128493314868424,
+          "macro_precision_delta_pp": -0.06944365032405253,
+          "macro_recall_delta_pp": -0.0706409549403264
+        }
+      },
+      "batch_1_vs_32": {
+        "agreement": 0.9971214985392679,
+        "disagreements": 67,
+        "both_correct": 20573,
+        "candidate_only_correct": 17,
+        "reference_only_correct": 26,
+        "both_wrong": 2660,
+        "accuracy_delta_pp": -0.03866643753221988,
+        "macro_f1_delta_pp": -0.03150724444924702,
+        "macro_precision_delta_pp": -0.024464427430681557,
+        "macro_recall_delta_pp": -0.03604329684200325
+      },
+      "controlled_same_width_batch_composition": {
+        "samples": 1000,
+        "max_abs": 0.8953313827514648,
+        "mean_abs": 0.037609077267562775,
+        "rmse": 0.048505735195888,
+        "allclose": false,
+        "top1_agreement_count": 995,
+        "top5_set_agreement_count": 936
+      }
+    },
+    "selected": {
+      "variant": "B",
+      "evaluation_key": "linear_embedding",
+      "archive_member": "transformer_linear_embedding.onnx",
+      "size_bytes": 889982,
+      "sha256": "62ebdcb59e475830450bfc5ed0490bffeacf425d637b5a0444b92d448983dfde",
+      "reduction_from_fp32_percent": 70.37239983421524,
+      "graph_inventory": {
+        "path": "results/onnx_e05/preparation/run001/linear_embedding_graph.json",
+        "size_bytes": 69923,
+        "sha256": "685355037e50f158fa2a8746a42cb5def979f27eaf495a0b7964a244df18ae50"
+      },
+      "validation_metrics": {
+        "1": {
+          "accuracy": 0.8850747551125623,
+          "macro_precision": 0.892197159125175,
+          "macro_recall": 0.8851482492309201,
+          "macro_f1": 0.8858810380093165,
+          "weighted_f1": 0.8857300013813604,
+          "total_support": 23276
+        },
+        "32": {
+          "accuracy": 0.8849029042790858,
+          "macro_precision": 0.892050019518267,
+          "macro_recall": 0.8850380854471118,
+          "macro_f1": 0.8857330118893753,
+          "weighted_f1": 0.8855212268669488,
+          "total_support": 23276
+        }
+      },
+      "comparison_vs_fp32": {
+        "1": {
+          "agreement": 0.9942859597869049,
+          "disagreements": 133,
+          "both_correct": 20566,
+          "candidate_only_correct": 35,
+          "reference_only_correct": 41,
+          "both_wrong": 2634,
+          "accuracy_delta_pp": -0.02577762502148362,
+          "macro_f1_delta_pp": -0.029141589598569162,
+          "macro_precision_delta_pp": -0.017577599429174917,
+          "macro_recall_delta_pp": -0.025487448652938838
+        },
+        "32": {
+          "agreement": 0.9932118920776766,
+          "disagreements": 158,
+          "both_correct": 20556,
+          "candidate_only_correct": 41,
+          "reference_only_correct": 51,
+          "both_wrong": 2628,
+          "accuracy_delta_pp": -0.04296270836913196,
+          "macro_f1_delta_pp": -0.043944201592693855,
+          "macro_precision_delta_pp": -0.032291560119979135,
+          "macro_recall_delta_pp": -0.03650382703376254
+        }
+      },
+      "batch_1_vs_32": {
+        "agreement": 0.9966918714555766,
+        "disagreements": 77,
+        "both_correct": 20577,
+        "candidate_only_correct": 20,
+        "reference_only_correct": 24,
+        "both_wrong": 2655,
+        "accuracy_delta_pp": -0.017185083347648344,
+        "macro_f1_delta_pp": -0.014802611994124693,
+        "macro_precision_delta_pp": -0.014713960690804218,
+        "macro_recall_delta_pp": -0.0110163783808237
+      },
+      "controlled_same_width_batch_composition": {
+        "samples": 1000,
+        "max_abs": 1.035512924194336,
+        "mean_abs": 0.037833355426669935,
+        "rmse": 0.04898424437012537,
+        "allclose": false,
+        "top1_agreement_count": 998,
+        "top5_set_agreement_count": 939
+      }
+    }
+  },
+  "pareto_dominance": {
+    "linear_dominates_linear_embedding": false,
+    "linear_embedding_dominates_linear": false
+  },
+  "limitations": [
+    "Dynamic INT8 B is not an entirely integer graph: it has seven MatMulInteger nodes, five DynamicQuantizeLinear nodes, and a UINT8 embedding Gather followed by DequantizeLinear.",
+    "Batch composition affects quantized predictions even at fixed padded width. B changed 77 of 23,276 decisions between natural batch sizes 1 and 32, and 2 of 1,000 decisions in the fixed-width control.",
+    "No material additional CPU speed advantage over FP32 was established; small quality or latency differences are descriptive, not statistically significant.",
+    "Trained-graph browser compatibility and CPU-WASM parity are unverified. The E06 singleton policy and execution remain subject to separate approval."
+  ],
+  "e06_plan": "docs/onnx_e06_plan.md"
+}

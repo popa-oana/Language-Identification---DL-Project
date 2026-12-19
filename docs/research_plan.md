@@ -175,7 +175,7 @@ The selected Transformer will first be exported to ONNX FP32. Prediction agreeme
 
 The quantized graph will be checked for compatibility with ONNX Runtime Web using the WebAssembly execution provider [7]. An early export and browser smoke test on an untrained small model will reduce integration risk before expensive final training. If the initial quantization graph is unsupported, an alternative compatible ONNX quantization representation or operator selection will be evaluated and documented. A desktop-only quantized export is not sufficient to satisfy the browser extension.
 
-Both FP32 and quantized models will be evaluated on the same held-out examples, with absolute accuracy and macro-F1 differences, file size reduction, prediction agreement and runtime measurements. Browser tests will record browser version, runtime version, execution provider, thread settings, loading time and warm inference latency. A minimal HTML/JavaScript page will demonstrate client-side inference without sending the input text to a prediction server. Tokenization and label mapping parity will be verified using shared test cases, including non-Latin characters and supplementary Unicode code points.
+The original plan calls for FP32 and quantized models to be evaluated on the same held-out examples, with absolute accuracy and macro-F1 differences, file size reduction, prediction agreement and runtime measurements. The owner-authorized Stage 7 execution was validation-only; any quantized-model held-out evaluation requires separate approval. Browser tests will record browser version, runtime version, execution provider, thread settings, loading time and warm inference latency. A minimal HTML/JavaScript page will demonstrate client-side inference without sending the input text to a prediction server. Tokenization and label mapping parity will be verified using shared test cases, including non-Latin characters and supplementary Unicode code points.
 
 ### 6.1 Preliminary feasibility results
 
@@ -216,6 +216,90 @@ The supplementary closure record is
 It preserves the original experimental limitations and distinguishes
 same-graph comparisons from comparisons against FP32.
 
+### 6.2 Trained-model E05 validation and quantized candidate selection
+
+Stage 7 completed E05 trained-model synthetic export and validation Run 001
+using the approved Full Tiny Seed 42 checkpoint (best epoch 18). The eight
+validation conditions used the same 23,276 examples and 235 labels at batch
+sizes 1 and 32. PyTorch and ONNX FP32 produced identical top-1 predictions in
+both conditions. INT8 B (linear plus character embedding quantization) has a
+serialized size of 889,982 bytes, a 70.3724% reduction from ONNX FP32, and
+validation macro-F1 of 88.5881% and 88.5733% at batch sizes 1 and 32,
+respectively. Both INT8 variants exhibit batch sensitivity; additional CPU
+speed gains over ONNX FP32 were small in this environment. Neither candidate
+dominates the other under the predeclared Pareto criteria.
+
+On 2026-12-19 the owner selected INT8 B for future E06 on the validation
+size-quality trade-off, retaining FP32 as reference and A as a documented
+alternative. See the [validation protocol](onnx_e05_validation_protocol.md),
+[results and selection rationale](onnx_e05_validation_results.md), and
+[frozen ONNX artifact identities](../results/onnx_e05/selection/freeze_manifest.json).
+The E05 official/non-overlap evaluation remains pending separate authorization;
+no such inference was performed for quantized model selection. The
+[E06 plan](onnx_e06_plan.md) specifies proposed operator compatibility,
+preprocessing, CPU-WASM parity, batch sensitivity, browser timing and approval
+gates. It does not establish trained-model browser compatibility or authorize
+execution. The original held-out protocol and previously approved results remain
+unchanged.
+
+### 6.3 Trained-model E06 browser implementation and synthetic evaluation
+
+The approved E06 synthetic-only implementation reused the frozen E05 FP32
+and INT8 B files and ONNX Runtime Web 1.23.2. Both graphs executed in Chrome
+and Microsoft Edge with WASM SIMD and one thread. In each browser, all 18
+Python-JavaScript preprocessing checks and 15 input/mapping contract checks
+passed. FP32 passed 20/20 same-graph CPU-WASM allclose checks; B passed 8/20,
+although both achieved 87/87 top-1 agreement over the synthetic sample
+evaluations. B retained batch-composition sensitivity; the fixed-width
+singleton-to-mixed-batch maximum absolute logit difference was 0.188189.
+The demonstration uses batch size 1 and browser-local inference; this does
+not remove the observed CPU-WASM numerical difference. No browser validation
+or official-test examples were used. The [synthetic report](onnx_e06_synthetic_results.md)
+and [aggregate evidence](../results/onnx_e06/synthetic/run001/) preserve
+browser-specific timing, parity and compatibility evidence. At the synthetic
+review gate, real-data evaluation and the B deployment decision required
+separate approval.
+
+### 6.4 E06 validation-only CPU and browser evaluation
+
+The owner separately approved [E06 validation execution](onnx_e06_validation_protocol.md).
+Run 001 completed all 12 conditions on the same 23,276 validation IDs and
+235 labels (CPU, Chrome and Edge, each with FP32 and INT8 B at BS1 and BS32).
+Browser preprocessing was independently checked against Python. FP32 CPU-WASM
+Top-1 and Top-5 set agreement were 100% in both batch conditions; INT8 B
+Top-1 agreement was 23,260/23,276 at BS1 and 23,271/23,276 at BS32 in each
+browser, with incomplete strict numerical parity. At BS1, browser B accuracy
+was 88.5075% and macro-F1 was 88.5870%. The full measured results, paired
+and per-language metrics, timings and fixed-width composition control are in
+the [validation report](onnx_e06_validation_results.md) and
+[aggregate evidence](../results/onnx_e06/validation/run001/). No official-test
+inference or training was performed. Quantized held-out evaluation remains
+subject to separate owner authorization.
+
+### 6.5 Stage 7 deployment decision and limitations
+
+The [Stage 7 closure report](onnx_stage7_closure.md) consolidates the audited
+E05 and E06 validation experiments. The documented primary deployment is
+INT8 B at batch size 1 using single-threaded ONNX Runtime Web 1.23.2 WASM
+SIMD, with frozen ONNX FP32 as the selectable reference and alternative.
+B reduces graph size by 70.37% (889,982 versus 3,003,895 bytes). Browser
+macro-F1 is 88.5870% versus 88.6172% for FP32 at BS1, a 0.0302 pp decrease;
+these descriptive differences do not establish statistical significance.
+Although B achieves 99.9313% CPU-WASM Top-1 agreement, it fails strict
+numerical parity and remains sensitive to batch composition: both browsers
+change 75 Top-1 labels between BS1 and BS32. Processing one text per request
+avoids co-batch mixing but does not eliminate runtime drift. FP32 remains
+preferred when strict agreement is prioritized. INT8 A is documented from
+E05 but was not tested in E06. The timing results are specific to the tested
+machine, sequential non-interleaved passes and uncontrolled cache, thermal
+and scheduling conditions; no cross-browser speed ranking or universal
+latency guarantee is established. Firefox has not been validated.
+The [closure integrity manifest](../results/onnx_e06/closure/integrity_manifest.json)
+records the independently verified external audit identities and local
+fingerprints. Documentation is complete for the authorized validation scope,
+pending owner approval of this closure. Quantized-model official/non-overlap
+evaluation has not been performed and requires separate authorization.
+
 ## 7. Original contribution and limitations
 
 The planned original contribution is the design and implementation of a compact character-level Transformer for this task, an explicitly tested attention mechanism, a controlled comparative protocol, and empirical analysis of model capacity, text length and quantized deployment. Diacritic robustness is an optional additional investigation, to be performed after the assigned extensions are complete. No claim of global methodological novelty is made.
@@ -247,7 +331,11 @@ and controlled CPU efficiency comparison, followed by extended comparative
 and error analysis from stored predictions. The approved experimental protocol
 remains unchanged. See [Held-Out Evaluation Results](held_out_results.md)
 and [Comparative and Error Analysis](comparative_error_analysis.md).
-Stage 7 will assess trained models, quantization and cross-browser deployment.
+Stage 7 has completed E05 validation-only quantization evaluation, candidate
+selection, E06 browser implementation, synthetic checks, validation execution
+and the [deployment conclusions](onnx_stage7_closure.md). The documentation
+is ready for owner review within the authorized validation scope. Quantized
+held-out evaluation has not been performed and requires separate approval.
 
 1. Initial environment validation, research plan, dependency configuration and Git setup — completed and published.
 2. Dataset acquisition, integrity checks, exploratory analysis and fixed split preparation - executed, documented and artifacts validated.
@@ -255,7 +343,13 @@ Stage 7 will assess trained models, quantization and cross-browser deployment.
 4. Full-scope training, validation-based Transformer selection and held-out evaluation - completed.
 5. FastText baseline training and selection, held-out evaluation, controlled CPU efficiency comparison and extended comparative/error analysis (E03, Stage 6.15) - completed.
 6. Text-length sensitivity experiments (E04, Stage 6.16) - validation run completed and aggregate results audited; [results](text_length_results.md).
-7. ONNX export, quantization and actual browser inference.
+7. ONNX export and validation-based quantization (E05) and browser deployment
+   evaluation (E06) - completed and audited within the authorized validation
+   scope. INT8 B at BS1 is the documented deployment default, with FP32 as
+   the alternative. The [closure report](onnx_stage7_closure.md) documents
+   numerical drift, batch sensitivity, timing caveats and browser coverage;
+   owner review is pending. Quantized held-out evaluation remains unperformed
+   and requires separate authorization.
 8. Additional architecture and robustness analyses as resources permit.
 9. Reproducibility audit, technical report and scientific presentation.
 

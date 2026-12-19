@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "source_fingerprints": {
+    "results/fasttext/metadata/held_out_freeze_manifest.json": {
+      "size_bytes": 20595,
+      "sha256": "22790012848ecf9a31efb69f65993da07cc7ce2db397e18c49e3184adb9a6a24"
+    },
+    "results/training/experiments/full/transformer_full_tiny_seed42_run001/model_config.json": {
+      "size_bytes": 223,
+      "sha256": "552a40e86549318c72811a25adab935f5ab87fcf795c5cf64cd9f81b6c18f852"
+    },
+    "results/preprocessing/full/vocabulary.json": {
+      "size_bytes": 112918,
+      "sha256": "de120bf463cbbcf5c0e717a2b4bc419c51c34c49f6e0d94d4a5e17c7f8b02a22"
+    },
+    "results/preprocessing/full/label_encoder.json": {
+      "size_bytes": 2655,
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c"
+    },
+    "scripts/prepare_onnx_e05.py": {
+      "size_bytes": 8310,
+      "sha256": "50858a37db9e5d648f99d0033b23cfa05ce1070388c5caeb834702bbef247607"
+    },
+    "src/language_identification/evaluation/onnx_e05.py": {
+      "size_bytes": 14242,
+      "sha256": "9ecddd75b1ed3246d70af4ca01c44d2321d0a99c8d3738fdf30ee4220b631d15"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "export_warnings.json",
+      "size_bytes": 20270,
+      "sha256": "422ca1b1085e9b2342140428c5615d05a615f5b132079f4e7801413626315a7f"
+    },
+    {
+      "path": "fp32_graph.json",
+      "size_bytes": 43933,
+      "sha256": "1ebb14c748eb83dc04119eebe950648cab67d5432b2df004dd587a004e7fe8f6"
+    },
+    {
+      "path": "linear_embedding_graph.json",
+      "size_bytes": 69923,
+      "sha256": "685355037e50f158fa2a8746a42cb5def979f27eaf495a0b7964a244df18ae50"
+    },
+    {
+      "path": "linear_graph.json",
+      "size_bytes": 68541,
+      "sha256": "8aa3bfc9cf230b576186fb320b585d93808fe2aa1205622a55e7d729aaef84e6"
+    },
+    {
+      "path": "synthetic_inputs.npz",
+      "size_bytes": 21019,
+      "sha256": "22da5b7ab9527c3fa15f3f8175a5bc8cbeab81a9d8d12025b2573a7fb426bb61"
+    },
+    {
+      "path": "synthetic_logits.npz",
+      "size_bytes": 317514,
+      "sha256": "ff7044eff8b59e42d7dbccf99b164804d95529093a83cd6aaace77a1d1f8ce9e"
+    },
+    {
+      "path": "synthetic_report.json",
+      "size_bytes": 36799,
+      "sha256": "b0c0590c6f229cad6ef7280d74119831668a27e3e71da58985a5d963a6e85699"
+    },
+    {
+      "path": "transformer_fp32.onnx",
+      "size_bytes": 3003895,
+      "sha256": "b53ea06697797fc2ffa6af06657231ff1bec23055249789f74f67cdfbba2d2ef"
+    },
+    {
+      "path": "transformer_linear.onnx",
+      "size_bytes": 2879145,
+      "sha256": "4549d6d6f48e1fccdf2c6d171e75cf9c330af6b9d11defcce4eced7190db2f65"
+    },
+    {
+      "path": "transformer_linear_embedding.onnx",
+      "size_bytes": 889982,
+      "sha256": "62ebdcb59e475830450bfc5ed0490bffeacf425d637b5a0444b92d448983dfde"
+    }
+  ]
+}

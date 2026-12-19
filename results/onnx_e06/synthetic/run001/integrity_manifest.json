@@ -1,0 +1,14 @@
+{
+  "source_archive": {
+    "filename": "Stage-7-E06-Synthetic-Run001-Final-Audit.zip",
+    "size_bytes": 8189449,
+    "sha256": "bd3752722ee0e494992e6972a977fa7d9087e5fe368475e56fe60843ef430a92"
+  },
+  "artifacts": [
+    {
+      "path": "synthetic_summary.json",
+      "size_bytes": 56328,
+      "sha256": "ea099b1759ee64250fb80e3da06b9af140e8f0be360e21abd1ff5051dab5f09b"
+    }
+  ]
+}

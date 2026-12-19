@@ -1,0 +1,1855 @@
+{
+  "scope": "synthetic only",
+  "freeze_sha256": "b02ed575555b7e8eee5107cd572600a64f9dda627bb409ef71b22e5110a7528e",
+  "browser_attempts": {
+    "browser-evidence": {
+      "server": "http://127.0.0.1:54165",
+      "browsers": {
+        "Chrome": {
+          "status": "not_verified",
+          "error": "Error: Browser exited 2147483651",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "Edge": {
+          "status": "not_verified",
+          "error": "Error: Browser exited 2147483651",
+          "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+        },
+        "Firefox": {
+          "status": "unavailable",
+          "executable": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
+        }
+      },
+      "scope": "synthetic only"
+    },
+    "browser-evidence-chrome-manual": {
+      "scope": "synthetic only",
+      "browsers": {
+        "Chrome": {
+          "status": "report_received",
+          "environment": {
+            "version": "1.23.2",
+            "provider": "wasm",
+            "numThreads": 1,
+            "simd": true,
+            "simdSetting": "fixed",
+            "proxy": false,
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "hardwareConcurrency": 16,
+            "crossOriginIsolated": true,
+            "platform": "Win32"
+          },
+          "completed": {
+            "FP32": 20,
+            "B": 20
+          },
+          "demo": {
+            "passed": true,
+            "status": "Completed locally.",
+            "model": "B",
+            "languageCode": "be-tarask"
+          },
+          "errors": []
+        }
+      }
+    },
+    "browser-evidence-edge-manual": {
+      "scope": "synthetic only",
+      "browsers": {
+        "Edge": {
+          "status": "not_verified",
+          "error": "Error: No report within 240 seconds"
+        }
+      }
+    },
+    "browser-evidence-edge-second-manual": {
+      "scope": "synthetic only",
+      "browsers": {
+        "Edge": {
+          "status": "report_received",
+          "environment": {
+            "version": "1.23.2",
+            "provider": "wasm",
+            "numThreads": 1,
+            "simd": true,
+            "simdSetting": "fixed",
+            "proxy": false,
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+            "hardwareConcurrency": 16,
+            "crossOriginIsolated": true,
+            "platform": "Win32"
+          },
+          "completed": {
+            "FP32": 20,
+            "B": 20
+          },
+          "demo": {
+            "passed": true,
+            "status": "Completed locally.",
+            "model": "B",
+            "languageCode": "be-tarask"
+          },
+          "errors": []
+        }
+      }
+    },
+    "browser-evidence-edge-third-manual": {
+      "scope": "synthetic only",
+      "browsers": {
+        "Edge": {
+          "status": "report_received",
+          "environment": {
+            "version": "1.23.2",
+            "provider": "wasm",
+            "numThreads": 1,
+            "simd": true,
+            "simdSetting": "fixed",
+            "proxy": false,
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+            "hardwareConcurrency": 16,
+            "crossOriginIsolated": true,
+            "platform": "Win32"
+          },
+          "completed": {
+            "FP32": 20,
+            "B": 20
+          },
+          "demo": {
+            "passed": true,
+            "status": "Completed locally.",
+            "model": "B",
+            "languageCode": "be-tarask"
+          },
+          "errors": []
+        }
+      }
+    }
+  },
+  "reports": {
+    "browser-evidence-chrome-manual/Chrome": {
+      "environment": {
+        "version": "1.23.2",
+        "provider": "wasm",
+        "numThreads": 1,
+        "simd": true,
+        "simdSetting": "fixed",
+        "proxy": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 16,
+        "crossOriginIsolated": true,
+        "platform": "Win32"
+      },
+      "user_agent_identity": "Chrome-like",
+      "preprocessing": {
+        "passed": 18,
+        "total": 18
+      },
+      "contract": {
+        "passed": 15,
+        "total": 15
+      },
+      "models": {
+        "FP32": {
+          "cpu_wasm": {
+            "cases": 20,
+            "samples": 87,
+            "allclose_cases": 20,
+            "max_abs": 6.67572021484375e-06,
+            "mean_abs": 7.619527841611373e-07,
+            "rmse": 1.0199683822008635e-06,
+            "top1_agreement_count": 87,
+            "top5_set_agreement_count": 87
+          },
+          "structural": [
+            {
+              "reference": "pad_7",
+              "candidate": "pad_16",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 1.9073486328125e-06,
+                "mean_abs": 4.4227914607271237e-07,
+                "rmse": 6.006047836938462e-07,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_7",
+              "candidate": "pad_512",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 1.9073486328125e-06,
+                "mean_abs": 4.4227914607271237e-07,
+                "rmse": 6.006047836938462e-07,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "mixed",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "mixed",
+              "candidate": "permuted",
+              "reference_indices": [
+                0,
+                1,
+                2
+              ],
+              "candidate_indices": [
+                1,
+                2,
+                0
+              ],
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                1
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                2
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            }
+          ],
+          "structural_allclose": 7,
+          "repeat_checks_reported_by_browser": {
+            "pad_16": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            "mixed": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            }
+          },
+          "loading": {
+            "fetchMs": 33.520000003278255,
+            "verificationMs": 6.1400000005960464,
+            "sessionMs": 545.0599999949336,
+            "bytes": 3003895
+          },
+          "runtime_already_initialized": false,
+          "first_inference_ms": 104.47500000149012,
+          "timing": {
+            "grid_1_512": {
+              "case": "grid_1_512",
+              "shape": [
+                1,
+                512
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                16.015000000596046,
+                15.119999997317791,
+                16.695000000298023,
+                14.75,
+                15.314999997615814
+              ],
+              "median_ms": 15.314999997615814,
+              "p95_ms": 16.695000000298023,
+              "throughput_examples_s": 64.1889723379911,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            },
+            "grid_32_24": {
+              "case": "grid_32_24",
+              "shape": [
+                32,
+                24
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                9.925000004470348,
+                10.064999997615814,
+                8.790000006556511,
+                8.445000000298023,
+                8.905000001192093
+              ],
+              "median_ms": 8.905000001192093,
+              "p95_ms": 10.064999997615814,
+              "throughput_examples_s": 3468.4587029016875,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            }
+          },
+          "errors": []
+        },
+        "B": {
+          "cpu_wasm": {
+            "cases": 20,
+            "samples": 87,
+            "allclose_cases": 8,
+            "max_abs": 0.28069162368774414,
+            "mean_abs": 0.007122769917040975,
+            "rmse": 0.018652880344460814,
+            "top1_agreement_count": 87,
+            "top5_set_agreement_count": 86
+          },
+          "structural": [
+            {
+              "reference": "pad_7",
+              "candidate": "pad_16",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_7",
+              "candidate": "pad_512",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "mixed",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.1881885528564453,
+                "mean_abs": 0.04839863380853166,
+                "rmse": 0.0606918243594613,
+                "allclose": false,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "mixed",
+              "candidate": "permuted",
+              "reference_indices": [
+                0,
+                1,
+                2
+              ],
+              "candidate_indices": [
+                1,
+                2,
+                0
+              ],
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                1
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                2
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            }
+          ],
+          "structural_allclose": 6,
+          "repeat_checks_reported_by_browser": {
+            "pad_16": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            "mixed": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            }
+          },
+          "loading": {
+            "fetchMs": 13.929999999701977,
+            "verificationMs": 1.7100000008940697,
+            "sessionMs": 70.05499999970198,
+            "bytes": 889982
+          },
+          "runtime_already_initialized": true,
+          "first_inference_ms": 15.645000003278255,
+          "timing": {
+            "grid_1_512": {
+              "case": "grid_1_512",
+              "shape": [
+                1,
+                512
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                19.5,
+                17.359999999403954,
+                16.645000003278255,
+                18.614999994635582,
+                18.910000003874302
+              ],
+              "median_ms": 18.614999994635582,
+              "p95_ms": 19.5,
+              "throughput_examples_s": 54.92694715955753,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            },
+            "grid_32_24": {
+              "case": "grid_32_24",
+              "shape": [
+                32,
+                24
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                8.490000002086163,
+                10.744999997317791,
+                8.869999997317791,
+                9.255000002682209,
+                10.070000000298023
+              ],
+              "median_ms": 9.255000002682209,
+              "p95_ms": 10.744999997317791,
+              "throughput_examples_s": 3373.3923677209646,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            }
+          },
+          "errors": []
+        }
+      },
+      "errors": [],
+      "demo": {
+        "passed": true,
+        "status": "Completed locally.",
+        "model": "B",
+        "languageCode": "be-tarask"
+      },
+      "resource_urls": [
+        "http://127.0.0.1:54216/style.css",
+        "http://127.0.0.1:54216/synthetic.mjs",
+        "http://127.0.0.1:54216/preprocessing.mjs",
+        "http://127.0.0.1:54216/runtime.mjs",
+        "http://127.0.0.1:54216/runtime/ort.wasm.min.mjs",
+        "http://127.0.0.1:54216/config.json",
+        "http://127.0.0.1:54216/favicon.ico",
+        "http://127.0.0.1:54216/assets/vocabulary.json",
+        "http://127.0.0.1:54216/assets/label_encoder.json",
+        "http://127.0.0.1:54216/synthetic-fixtures.json",
+        "http://127.0.0.1:54216/assets/transformer_fp32.onnx",
+        "http://127.0.0.1:54216/runtime/ort-wasm-simd-threaded.mjs",
+        "http://127.0.0.1:54216/runtime/ort-wasm-simd-threaded.wasm",
+        "http://127.0.0.1:54216/assets/transformer_linear_embedding.onnx",
+        "http://127.0.0.1:54216/"
+      ],
+      "request_methods": {
+        "GET": 27,
+        "POST": 1
+      },
+      "request_paths": [
+        "/synthetic.html",
+        "/style.css",
+        "/synthetic.mjs",
+        "/preprocessing.mjs",
+        "/runtime.mjs",
+        "/runtime/ort.wasm.min.mjs",
+        "/config.json",
+        "/favicon.ico",
+        "/assets/vocabulary.json",
+        "/assets/label_encoder.json",
+        "/synthetic-fixtures.json",
+        "/assets/transformer_fp32.onnx",
+        "/runtime/ort-wasm-simd-threaded.mjs",
+        "/runtime/ort-wasm-simd-threaded.wasm",
+        "/assets/transformer_linear_embedding.onnx",
+        "/",
+        "/style.css",
+        "/demo.mjs",
+        "/preprocessing.mjs",
+        "/runtime.mjs",
+        "/runtime/ort.wasm.min.mjs",
+        "/config.json",
+        "/assets/vocabulary.json",
+        "/assets/label_encoder.json",
+        "/assets/transformer_linear_embedding.onnx",
+        "/runtime/ort-wasm-simd-threaded.mjs",
+        "/runtime/ort-wasm-simd-threaded.wasm",
+        "/synthetic-result/a472f683-e14d-4a14-b932-31a65fc03e95"
+      ],
+      "browser_B_vs_browser_FP32": {
+        "cases": 20,
+        "samples": 87,
+        "allclose_cases": 0,
+        "max_abs": 0.4988917112350464,
+        "mean_abs": 0.08165856685464819,
+        "rmse": 0.10364861169068382,
+        "top1_agreement_count": 86,
+        "top5_set_agreement_count": 76
+      },
+      "requested_browser": "Chrome",
+      "identity_matches_requested": true
+    },
+    "browser-evidence-edge-second-manual/Edge": {
+      "environment": {
+        "version": "1.23.2",
+        "provider": "wasm",
+        "numThreads": 1,
+        "simd": true,
+        "simdSetting": "fixed",
+        "proxy": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 16,
+        "crossOriginIsolated": true,
+        "platform": "Win32"
+      },
+      "user_agent_identity": "Chrome-like",
+      "preprocessing": {
+        "passed": 18,
+        "total": 18
+      },
+      "contract": {
+        "passed": 15,
+        "total": 15
+      },
+      "models": {
+        "FP32": {
+          "cpu_wasm": {
+            "cases": 20,
+            "samples": 87,
+            "allclose_cases": 20,
+            "max_abs": 6.67572021484375e-06,
+            "mean_abs": 7.619527841611373e-07,
+            "rmse": 1.0199683822008635e-06,
+            "top1_agreement_count": 87,
+            "top5_set_agreement_count": 87
+          },
+          "structural": [
+            {
+              "reference": "pad_7",
+              "candidate": "pad_16",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 1.9073486328125e-06,
+                "mean_abs": 4.4227914607271237e-07,
+                "rmse": 6.006047836938462e-07,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_7",
+              "candidate": "pad_512",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 1.9073486328125e-06,
+                "mean_abs": 4.4227914607271237e-07,
+                "rmse": 6.006047836938462e-07,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "mixed",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "mixed",
+              "candidate": "permuted",
+              "reference_indices": [
+                0,
+                1,
+                2
+              ],
+              "candidate_indices": [
+                1,
+                2,
+                0
+              ],
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                1
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                2
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            }
+          ],
+          "structural_allclose": 7,
+          "repeat_checks_reported_by_browser": {
+            "pad_16": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            "mixed": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            }
+          },
+          "loading": {
+            "fetchMs": 59.27999999374151,
+            "verificationMs": 6.715000003576279,
+            "sessionMs": 483.86500000208616,
+            "bytes": 3003895
+          },
+          "runtime_already_initialized": false,
+          "first_inference_ms": 67.75,
+          "timing": {
+            "grid_1_512": {
+              "case": "grid_1_512",
+              "shape": [
+                1,
+                512
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                19.549999997019768,
+                17.070000000298023,
+                13.814999997615814,
+                17.09000000357628,
+                15.859999999403954
+              ],
+              "median_ms": 17.070000000298023,
+              "p95_ms": 19.549999997019768,
+              "throughput_examples_s": 59.962823051209355,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            },
+            "grid_32_24": {
+              "case": "grid_32_24",
+              "shape": [
+                32,
+                24
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                11.855000004172325,
+                12.065000005066395,
+                12.450000002980232,
+                11.95499999821186,
+                11.875
+              ],
+              "median_ms": 11.95499999821186,
+              "p95_ms": 12.450000002980232,
+              "throughput_examples_s": 2657.8073085095834,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            }
+          },
+          "errors": []
+        },
+        "B": {
+          "cpu_wasm": {
+            "cases": 20,
+            "samples": 87,
+            "allclose_cases": 8,
+            "max_abs": 0.28069162368774414,
+            "mean_abs": 0.007122769917040975,
+            "rmse": 0.018652880344460814,
+            "top1_agreement_count": 87,
+            "top5_set_agreement_count": 86
+          },
+          "structural": [
+            {
+              "reference": "pad_7",
+              "candidate": "pad_16",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_7",
+              "candidate": "pad_512",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "mixed",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.1881885528564453,
+                "mean_abs": 0.04839863380853166,
+                "rmse": 0.0606918243594613,
+                "allclose": false,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "mixed",
+              "candidate": "permuted",
+              "reference_indices": [
+                0,
+                1,
+                2
+              ],
+              "candidate_indices": [
+                1,
+                2,
+                0
+              ],
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                1
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                2
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            }
+          ],
+          "structural_allclose": 6,
+          "repeat_checks_reported_by_browser": {
+            "pad_16": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            "mixed": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            }
+          },
+          "loading": {
+            "fetchMs": 29.804999999701977,
+            "verificationMs": 2.6200000047683716,
+            "sessionMs": 60.774999998509884,
+            "bytes": 889982
+          },
+          "runtime_already_initialized": true,
+          "first_inference_ms": 10.299999997019768,
+          "timing": {
+            "grid_1_512": {
+              "case": "grid_1_512",
+              "shape": [
+                1,
+                512
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                13.584999993443489,
+                13.915000006556511,
+                14.339999996125698,
+                14.21000000089407,
+                15.604999996721745
+              ],
+              "median_ms": 14.21000000089407,
+              "p95_ms": 15.604999996721745,
+              "throughput_examples_s": 69.77880120629,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            },
+            "grid_32_24": {
+              "case": "grid_32_24",
+              "shape": [
+                32,
+                24
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                8.490000002086163,
+                11.379999995231628,
+                10.130000002682209,
+                10.734999999403954,
+                8.514999993145466
+              ],
+              "median_ms": 10.130000002682209,
+              "p95_ms": 11.379999995231628,
+              "throughput_examples_s": 3248.730964958476,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            }
+          },
+          "errors": []
+        }
+      },
+      "errors": [],
+      "demo": {
+        "passed": true,
+        "status": "Completed locally.",
+        "model": "B",
+        "languageCode": "be-tarask"
+      },
+      "resource_urls": [
+        "http://127.0.0.1:55214/style.css",
+        "http://127.0.0.1:55214/synthetic.mjs",
+        "http://127.0.0.1:55214/preprocessing.mjs",
+        "http://127.0.0.1:55214/runtime.mjs",
+        "http://127.0.0.1:55214/runtime/ort.wasm.min.mjs",
+        "http://127.0.0.1:55214/config.json",
+        "http://127.0.0.1:55214/assets/vocabulary.json",
+        "http://127.0.0.1:55214/assets/label_encoder.json",
+        "http://127.0.0.1:55214/favicon.ico",
+        "http://127.0.0.1:55214/synthetic-fixtures.json",
+        "http://127.0.0.1:55214/assets/transformer_fp32.onnx",
+        "http://127.0.0.1:55214/runtime/ort-wasm-simd-threaded.mjs",
+        "http://127.0.0.1:55214/runtime/ort-wasm-simd-threaded.wasm",
+        "http://127.0.0.1:55214/assets/transformer_linear_embedding.onnx",
+        "http://127.0.0.1:55214/"
+      ],
+      "request_methods": {
+        "GET": 27,
+        "POST": 1
+      },
+      "request_paths": [
+        "/synthetic.html",
+        "/style.css",
+        "/synthetic.mjs",
+        "/runtime.mjs",
+        "/preprocessing.mjs",
+        "/runtime/ort.wasm.min.mjs",
+        "/config.json",
+        "/assets/vocabulary.json",
+        "/assets/label_encoder.json",
+        "/favicon.ico",
+        "/synthetic-fixtures.json",
+        "/assets/transformer_fp32.onnx",
+        "/runtime/ort-wasm-simd-threaded.mjs",
+        "/runtime/ort-wasm-simd-threaded.wasm",
+        "/assets/transformer_linear_embedding.onnx",
+        "/",
+        "/style.css",
+        "/demo.mjs",
+        "/preprocessing.mjs",
+        "/runtime.mjs",
+        "/runtime/ort.wasm.min.mjs",
+        "/config.json",
+        "/assets/vocabulary.json",
+        "/assets/label_encoder.json",
+        "/assets/transformer_linear_embedding.onnx",
+        "/runtime/ort-wasm-simd-threaded.mjs",
+        "/runtime/ort-wasm-simd-threaded.wasm",
+        "/synthetic-result/60d7271d-02f8-4531-9706-d5431f7db112"
+      ],
+      "browser_B_vs_browser_FP32": {
+        "cases": 20,
+        "samples": 87,
+        "allclose_cases": 0,
+        "max_abs": 0.4988917112350464,
+        "mean_abs": 0.08165856685464819,
+        "rmse": 0.10364861169068382,
+        "top1_agreement_count": 86,
+        "top5_set_agreement_count": 76
+      },
+      "requested_browser": "Edge",
+      "identity_matches_requested": false
+    },
+    "browser-evidence-edge-third-manual/Edge": {
+      "environment": {
+        "version": "1.23.2",
+        "provider": "wasm",
+        "numThreads": 1,
+        "simd": true,
+        "simdSetting": "fixed",
+        "proxy": false,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "hardwareConcurrency": 16,
+        "crossOriginIsolated": true,
+        "platform": "Win32"
+      },
+      "user_agent_identity": "Edge",
+      "preprocessing": {
+        "passed": 18,
+        "total": 18
+      },
+      "contract": {
+        "passed": 15,
+        "total": 15
+      },
+      "models": {
+        "FP32": {
+          "cpu_wasm": {
+            "cases": 20,
+            "samples": 87,
+            "allclose_cases": 20,
+            "max_abs": 6.67572021484375e-06,
+            "mean_abs": 7.619527841611373e-07,
+            "rmse": 1.0199683822008635e-06,
+            "top1_agreement_count": 87,
+            "top5_set_agreement_count": 87
+          },
+          "structural": [
+            {
+              "reference": "pad_7",
+              "candidate": "pad_16",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 1.9073486328125e-06,
+                "mean_abs": 4.4227914607271237e-07,
+                "rmse": 6.006047836938462e-07,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_7",
+              "candidate": "pad_512",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 1.9073486328125e-06,
+                "mean_abs": 4.4227914607271237e-07,
+                "rmse": 6.006047836938462e-07,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "mixed",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "mixed",
+              "candidate": "permuted",
+              "reference_indices": [
+                0,
+                1,
+                2
+              ],
+              "candidate_indices": [
+                1,
+                2,
+                0
+              ],
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                1
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                2
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            }
+          ],
+          "structural_allclose": 7,
+          "repeat_checks_reported_by_browser": {
+            "pad_16": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            "mixed": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            }
+          },
+          "loading": {
+            "fetchMs": 30.45499999821186,
+            "verificationMs": 5.754999995231628,
+            "sessionMs": 555.9399999976158,
+            "bytes": 3003895
+          },
+          "runtime_already_initialized": false,
+          "first_inference_ms": 90.13499999791384,
+          "timing": {
+            "grid_1_512": {
+              "case": "grid_1_512",
+              "shape": [
+                1,
+                512
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                14.824999995529652,
+                14.810000002384186,
+                14.435000002384186,
+                17.259999997913837,
+                18.070000000298023
+              ],
+              "median_ms": 14.824999995529652,
+              "p95_ms": 18.070000000298023,
+              "throughput_examples_s": 62.97229219261758,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            },
+            "grid_32_24": {
+              "case": "grid_32_24",
+              "shape": [
+                32,
+                24
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                11.490000002086163,
+                13.024999998509884,
+                13.66499999910593,
+                10.58500000089407,
+                13.66499999910593
+              ],
+              "median_ms": 13.024999998509884,
+              "p95_ms": 13.66499999910593,
+              "throughput_examples_s": 2562.870414876883,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            }
+          },
+          "errors": []
+        },
+        "B": {
+          "cpu_wasm": {
+            "cases": 20,
+            "samples": 87,
+            "allclose_cases": 8,
+            "max_abs": 0.28069162368774414,
+            "mean_abs": 0.007122769917040975,
+            "rmse": 0.018652880344460814,
+            "top1_agreement_count": 87,
+            "top5_set_agreement_count": 86
+          },
+          "structural": [
+            {
+              "reference": "pad_7",
+              "candidate": "pad_16",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_7",
+              "candidate": "pad_512",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "mixed",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.1881885528564453,
+                "mean_abs": 0.04839863380853166,
+                "rmse": 0.0606918243594613,
+                "allclose": false,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "mixed",
+              "candidate": "permuted",
+              "reference_indices": [
+                0,
+                1,
+                2
+              ],
+              "candidate_indices": [
+                1,
+                2,
+                0
+              ],
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                1
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "duplicate",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                2
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            {
+              "reference": "pad_16",
+              "candidate": "duplicate",
+              "reference_indices": [
+                0
+              ],
+              "candidate_indices": [
+                0
+              ],
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "rmse": 0.0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            }
+          ],
+          "structural_allclose": 6,
+          "repeat_checks_reported_by_browser": {
+            "pad_16": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 1,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 1,
+                "top5_set_agreement_count": 1
+              }
+            },
+            "mixed": {
+              "bitwiseEqual": true,
+              "metrics": {
+                "samples": 3,
+                "max_abs": 0,
+                "mean_abs": 0,
+                "rmse": 0,
+                "allclose": true,
+                "top1_agreement_count": 3,
+                "top5_set_agreement_count": 3
+              }
+            }
+          },
+          "loading": {
+            "fetchMs": 38.33500000089407,
+            "verificationMs": 1.9450000002980232,
+            "sessionMs": 64.86500000208616,
+            "bytes": 889982
+          },
+          "runtime_already_initialized": true,
+          "first_inference_ms": 9.150000005960464,
+          "timing": {
+            "grid_1_512": {
+              "case": "grid_1_512",
+              "shape": [
+                1,
+                512
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                13.215000003576279,
+                12.82999999821186,
+                13.604999996721745,
+                12.594999998807907,
+                14.325000002980232
+              ],
+              "median_ms": 13.215000003576279,
+              "p95_ms": 14.325000002980232,
+              "throughput_examples_s": 75.10890791614264,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            },
+            "grid_32_24": {
+              "case": "grid_32_24",
+              "shape": [
+                32,
+                24
+              ],
+              "warmups": 2,
+              "passes": 5,
+              "raw_ms": [
+                9.950000002980232,
+                9.875,
+                10.100000001490116,
+                7.969999998807907,
+                7.614999994635582
+              ],
+              "median_ms": 9.875,
+              "p95_ms": 10.100000001490116,
+              "throughput_examples_s": 3515.7108329451626,
+              "boundary": "validated preencoded arrays through checked inference, including tensor construction and output copy"
+            }
+          },
+          "errors": []
+        }
+      },
+      "errors": [],
+      "demo": {
+        "passed": true,
+        "status": "Completed locally.",
+        "model": "B",
+        "languageCode": "be-tarask"
+      },
+      "resource_urls": [
+        "http://127.0.0.1:55260/style.css",
+        "http://127.0.0.1:55260/synthetic.mjs",
+        "http://127.0.0.1:55260/preprocessing.mjs",
+        "http://127.0.0.1:55260/runtime.mjs",
+        "http://127.0.0.1:55260/runtime/ort.wasm.min.mjs",
+        "http://127.0.0.1:55260/config.json",
+        "http://127.0.0.1:55260/favicon.ico",
+        "http://127.0.0.1:55260/assets/vocabulary.json",
+        "http://127.0.0.1:55260/assets/label_encoder.json",
+        "http://127.0.0.1:55260/synthetic-fixtures.json",
+        "http://127.0.0.1:55260/assets/transformer_fp32.onnx",
+        "http://127.0.0.1:55260/runtime/ort-wasm-simd-threaded.mjs",
+        "http://127.0.0.1:55260/runtime/ort-wasm-simd-threaded.wasm",
+        "http://127.0.0.1:55260/assets/transformer_linear_embedding.onnx",
+        "http://127.0.0.1:55260/"
+      ],
+      "request_methods": {
+        "GET": 27,
+        "POST": 1
+      },
+      "request_paths": [
+        "/synthetic.html",
+        "/style.css",
+        "/synthetic.mjs",
+        "/preprocessing.mjs",
+        "/runtime.mjs",
+        "/runtime/ort.wasm.min.mjs",
+        "/config.json",
+        "/favicon.ico",
+        "/assets/vocabulary.json",
+        "/assets/label_encoder.json",
+        "/synthetic-fixtures.json",
+        "/assets/transformer_fp32.onnx",
+        "/runtime/ort-wasm-simd-threaded.mjs",
+        "/runtime/ort-wasm-simd-threaded.wasm",
+        "/assets/transformer_linear_embedding.onnx",
+        "/",
+        "/style.css",
+        "/demo.mjs",
+        "/preprocessing.mjs",
+        "/runtime.mjs",
+        "/runtime/ort.wasm.min.mjs",
+        "/config.json",
+        "/assets/vocabulary.json",
+        "/assets/label_encoder.json",
+        "/assets/transformer_linear_embedding.onnx",
+        "/runtime/ort-wasm-simd-threaded.mjs",
+        "/runtime/ort-wasm-simd-threaded.wasm",
+        "/synthetic-result/e043ddb7-272d-45ec-9a57-8cf4e4333c4b"
+      ],
+      "browser_B_vs_browser_FP32": {
+        "cases": 20,
+        "samples": 87,
+        "allclose_cases": 0,
+        "max_abs": 0.4988917112350464,
+        "mean_abs": 0.08165856685464819,
+        "rmse": 0.10364861169068382,
+        "top1_agreement_count": 86,
+        "top5_set_agreement_count": 76
+      },
+      "requested_browser": "Edge",
+      "identity_matches_requested": true
+    }
+  },
+  "operator_inventory": {
+    "FP32": {
+      "opset": {
+        "": 18
+      },
+      "nodes": 140,
+      "operators": {
+        "Gather": 10,
+        "Constant": 43,
+        "Mul": 3,
+        "Shape": 9,
+        "Unsqueeze": 12,
+        "Slice": 1,
+        "Cast": 14,
+        "Add": 10,
+        "Not": 2,
+        "Where": 5,
+        "MatMul": 8,
+        "Concat": 4,
+        "Reshape": 4,
+        "Transpose": 5,
+        "Div": 3,
+        "Softmax": 1,
+        "LayerNormalization": 2,
+        "Erf": 1,
+        "ReduceSum": 2,
+        "Gemm": 1
+      },
+      "unknown_tensor_types": 0,
+      "checker_passed": true
+    },
+    "B": {
+      "opset": {
+        "": 18
+      },
+      "nodes": 168,
+      "operators": {
+        "Constant": 43,
+        "Cast": 21,
+        "Gather": 10,
+        "Unsqueeze": 12,
+        "ReduceSum": 2,
+        "DequantizeLinear": 1,
+        "Not": 2,
+        "Mul": 17,
+        "Shape": 9,
+        "Slice": 1,
+        "Add": 11,
+        "Where": 5,
+        "DynamicQuantizeLinear": 5,
+        "MatMulInteger": 7,
+        "Concat": 4,
+        "Reshape": 4,
+        "Transpose": 5,
+        "MatMul": 2,
+        "Div": 3,
+        "Softmax": 1,
+        "LayerNormalization": 2,
+        "Erf": 1
+      },
+      "unknown_tensor_types": 0,
+      "checker_passed": true
+    }
+  },
+  "official_test_accessed": false,
+  "real_data_evaluation": false
+}

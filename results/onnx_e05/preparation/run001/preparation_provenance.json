@@ -1,0 +1,32 @@
+{
+  "stage": "7",
+  "experiment": "E05",
+  "scope": "synthetic preparation",
+  "external_archive": {
+    "name": "Stage-7-E05-Synthetic-f6e010c6-Audit.zip",
+    "size_bytes": 6428838,
+    "sha256": "922d9b4157c67b562ea008da3e46f8bcafa7f3f2b69a02bf26f4ea39a9e2671e"
+  },
+  "source_manifest_sha256": "77898599bff8276b71078ad44885b8fd7c2ace6c5005efbcaf6080d657c564b6",
+  "preliminary_closure_sha256": "8d8ae665499fb7a3d0dc9f6d52dfd19781991b441edf199ad8d70ba16c175ef3",
+  "tests": {
+    "project_environment": {
+      "passed": 45,
+      "skipped": 1,
+      "suite": "E05, E04 and held-out evaluation tests"
+    },
+    "isolated_onnx_runtime": {
+      "passed": 14,
+      "skipped": 0,
+      "suite": "E05 tests; pytest 9.2.0 imported from project environment without installation"
+    }
+  },
+  "retained_private": [
+    "transformer_fp32.onnx",
+    "transformer_linear.onnx",
+    "transformer_linear_embedding.onnx",
+    "synthetic_inputs.npz",
+    "synthetic_logits.npz"
+  ],
+  "real_evaluation_performed": false
+}

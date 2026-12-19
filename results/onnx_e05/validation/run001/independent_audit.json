@@ -1,0 +1,55 @@
+{
+  "audited_conditions": 8,
+  "checked_artifacts": 13,
+  "validation_examples": 23276,
+  "classes": 235,
+  "manifest_sha256": "6593f247371080053f627010b50d79ad23d7feb160d87ca5038e673e9c3a46ec",
+  "auditor_sha256": "c01ae8448051edd2c244573a25372c564fcd44d6a3f4f714a3232cf842dbe638",
+  "per_language_rows_verified": 1880,
+  "independent_metrics_match": true,
+  "pareto_maximization_axes": {
+    "linear": {
+      "negative_bytes": -2879145,
+      "batch_agreement": 0.9971214985392679,
+      "negative_abs_accuracy_batch_delta_pp": -0.03866643753221988,
+      "negative_abs_macro_f1_batch_delta_pp": -0.03150724444924702,
+      "bs1_accuracy": 0.884988829695824,
+      "bs1_macro_f1": 0.8856746770183078,
+      "bs1_fp32_agreement": 0.9954029902045025,
+      "bs1_negative_median_ms": -2.8152,
+      "bs1_negative_p95_ms": -6.841665,
+      "bs1_throughput": 290.05230298541034,
+      "bs32_accuracy": 0.8846021653205018,
+      "bs32_macro_f1": 0.8853596045738154,
+      "bs32_fp32_agreement": 0.9949733631208111,
+      "bs32_negative_median_ms": -212.03315,
+      "bs32_negative_p95_ms": -248.44450999999998,
+      "bs32_throughput": 149.0781377674244
+    },
+    "linear_embedding": {
+      "negative_bytes": -889982,
+      "batch_agreement": 0.9966918714555766,
+      "negative_abs_accuracy_batch_delta_pp": -0.017185083347648344,
+      "negative_abs_macro_f1_batch_delta_pp": -0.014802611994124693,
+      "bs1_accuracy": 0.8850747551125623,
+      "bs1_macro_f1": 0.8858810380093165,
+      "bs1_fp32_agreement": 0.9942859597869049,
+      "bs1_negative_median_ms": -2.7979000000000003,
+      "bs1_negative_p95_ms": -6.902915,
+      "bs1_throughput": 289.35705123636626,
+      "bs32_accuracy": 0.8849029042790858,
+      "bs32_macro_f1": 0.8857330118893753,
+      "bs32_fp32_agreement": 0.9932118920776766,
+      "bs32_negative_median_ms": -212.0892,
+      "bs32_negative_p95_ms": -219.99277,
+      "bs32_throughput": 150.96456726945792
+    }
+  },
+  "dominance": {
+    "linear_dominates_linear_embedding": false,
+    "linear_embedding_dominates_linear": false
+  },
+  "selected_variant": null,
+  "official_source_accessed": false,
+  "inference_executed_by_auditor": false
+}

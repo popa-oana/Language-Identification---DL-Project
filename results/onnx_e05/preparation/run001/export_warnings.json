@@ -1,0 +1,344 @@
+[
+  {
+    "category": "DeprecationWarning",
+    "message": "You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Learn more about the new export logic: https://pytorch.org/docs/stable/onnx_dynamo.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html.",
+    "file": "onnx_e05.py",
+    "line": 55
+  },
+  {
+    "category": "DeprecationWarning",
+    "message": "The feature will be removed. Please remove usage of this function",
+    "file": "utils.py",
+    "line": 217
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 24
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 24
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 30
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 40
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 40
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 46
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 103
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 103
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 103
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 105
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "embeddings.py",
+    "line": 107
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 148
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 148
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 148
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 150
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 152
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 22
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 36
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 36
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 40
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "attention.py",
+    "line": 87
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "encoder.py",
+    "line": 33
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "encoder.py",
+    "line": 33
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "encoder.py",
+    "line": 33
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "encoder.py",
+    "line": 35
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "encoder.py",
+    "line": 37
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 26
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 34
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 34
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 38
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 69
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 69
+  },
+  {
+    "category": "TracerWarning",
+    "message": "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+    "file": "classifier.py",
+    "line": 71
+  }
+]

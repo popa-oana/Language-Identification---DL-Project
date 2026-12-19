@@ -556,8 +556,11 @@ requirements-local-lock.txt
 - [x] Held-out model evaluation
 - [x] Comparative experimental analysis and error analysis
 - [ ] Text length sensitivity analysis
-- [ ] Trained-model quantization evaluation
-- [ ] Cross-browser validation
+- [x] Trained-model quantization evaluation on validation and candidate selection (E05)
+- [ ] Quantized-model official/non-overlap evaluation (separate approval required)
+- [x] E06 synthetic browser checks (Chrome and Edge)
+- [x] E06 validation browser evaluation (CPU, Chrome and Edge)
+- [x] E06 deployment decision documented (INT8 B at BS1; FP32 alternative; closure review pending)
 - [ ] Additional robustness experiments
 - [ ] Final technical report
 - [ ] Scientific presentation
@@ -600,4 +603,38 @@ the controlled CPU efficiency measurements. The
 [aggregate artifacts](results/held_out/run001/) preserve the evidence.
 Stage 6.15 completed the extended comparative and error analysis from the
 archived predictions, with reproducible [results](docs/comparative_error_analysis.md).
-Stage 6.16 completed [E04 text-length sensitivity](docs/text_length_results.md) on validation only. The [approved protocol](docs/text_length_protocol.md) and [aggregate exports](results/text_length/e04/run001/) preserve the design and evidence. Trained-model deployment studies remain pending.
+Stage 6.16 completed [E04 text-length sensitivity](docs/text_length_results.md) on validation only. The [approved protocol](docs/text_length_protocol.md) and [aggregate exports](results/text_length/e04/run001/) preserve the design and evidence.
+
+Stage 7 completed [E05 ONNX quantization evaluation on validation](docs/onnx_e05_validation_results.md).
+The owner selected INT8 B (889,982 bytes; 70.37% smaller than ONNX FP32,
+with a 0.0291 pp macro-F1 decrease at batch size 1) for E06.
+ONNX FP32 remains the reference and INT8 A the documented alternative.
+All three graph identities are preserved in the [E05 freeze manifest](results/onnx_e05/selection/freeze_manifest.json).
+E06 browser implementation and synthetic checks have been completed in
+Chrome and Edge using ONNX Runtime Web 1.23.2, WASM SIMD and one thread.
+Both frozen graphs execute, and all 18 preprocessing and 15 contract checks
+pass in each browser. FP32 passes strict CPU-WASM numerical parity in 20/20
+cases; B passes 8/20 with 87/87 top-1 agreement in both browsers. B's
+batch sensitivity and numerical drift remain documented limitations.
+See the [E06 synthetic report](docs/onnx_e06_synthetic_results.md),
+[aggregate evidence](results/onnx_e06/synthetic/run001/) and historical
+[E06 plan](docs/onnx_e06_plan.md). The approved [E06 validation run](docs/onnx_e06_validation_results.md)
+completed all 12 conditions (CPU, Chrome and Edge; FP32 and B; BS1 and BS32)
+on 23,276 validation examples. At BS1, FP32 CPU-WASM Top-1 and Top-5 set
+agreement were both 100%; INT8 B Top-1 agreement was 23,260/23,276 in
+each browser, with strict numerical drift. Browser outputs matched exactly
+between Chrome and Edge. The [aggregate evidence](results/onnx_e06/validation/run001/)
+preserves the full results, batch-sensitivity and timing measurements.
+The [Stage 7 closure report](docs/onnx_stage7_closure.md) documents the
+local browser deployment decision: INT8 B at batch size 1, single-threaded
+WASM, with ONNX FP32 as the selectable reference and alternative. Browser
+B achieves 88.5075% accuracy and 88.5870% macro-F1 (0.0302 pp below FP32)
+while reducing graph size by 70.37%. B does not satisfy strict CPU-WASM
+numerical parity; batch size 1 avoids mixing different texts in one request
+but does not eliminate runtime differences. The observed timing advantages
+are environment-specific, and Firefox has not been validated. The
+[closure integrity manifest](results/onnx_e06/closure/integrity_manifest.json)
+records the verified audit archives and evidence. Stage 7 documentation is
+complete within the authorized validation scope, pending owner review.
+Quantized-model official/non-overlap evaluation was not performed and
+requires separate approval.
