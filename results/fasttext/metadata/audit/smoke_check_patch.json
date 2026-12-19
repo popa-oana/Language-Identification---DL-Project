@@ -1,0 +1,9 @@
+{
+  "file": "src/language_identification/baselines/fasttext_runner.py",
+  "original_sha256": "294050a224a05e178006886a9000fa2b0b71fb98a098cf8e078f933aed78e560",
+  "patched_sha256": "2d9277759d6582769ba93bb1853ea8b5464db174c7215aa861098bef138d77e7",
+  "original_line": "config = FastTextConfig(8, 0.3, 5, 1, 2, 5, 100, \"softmax\", 1, 42)",
+  "patched_line": "config = FastTextConfig(64, 0.3, 5, 1, 2, 5, 200000, \"softmax\", 1, 42)",
+  "scope": "Synthetic smoke check only",
+  "candidate_configurations_changed": false
+}

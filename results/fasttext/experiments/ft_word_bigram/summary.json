@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.9407973878673311,
+  "candidate": "ft_word_bigram",
+  "finished_at_utc": "2026-12-18T20:53:07.004777+00:00",
+  "macro_f1": 0.9419965550004756,
+  "model": {
+    "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/model.bin",
+    "sha256": "e58530cc97c59d51fcb451a2a52e7438e53de4831112f0c212c82ffc61989c92",
+    "size_bytes": 446658875
+  },
+  "selected": false,
+  "status": "completed",
+  "training_seconds": 454.458568001,
+  "validation_samples": 23276
+}

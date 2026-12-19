@@ -1,0 +1,250 @@
+{
+  "candidate": "ft_larger_bucket",
+  "code": {
+    "git_head": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+    "source_files": [
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/scripts/train_fasttext.py",
+        "sha256": "29d91834c67cce685823e5f118082eb7c7c50a37b8989dd706f795bf51df8817",
+        "size_bytes": 3160
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/__init__.py",
+        "sha256": "1f84275916573ce92c7755a54197ce066f56f952d991daf15740ce255d28d252",
+        "size_bytes": 77
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/baselines/__init__.py",
+        "sha256": "7d954e8067b5a4fbee7f6d3239c4ce91471275e8114272db67cc4b20617ae71e",
+        "size_bytes": 72
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/baselines/fasttext.py",
+        "sha256": "16b902845080264cea0274feb34db4fbdf5d4ef68119779c2dbc041089c403eb",
+        "size_bytes": 8615
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/baselines/fasttext_runner.py",
+        "sha256": "294050a224a05e178006886a9000fa2b0b71fb98a098cf8e078f933aed78e560",
+        "size_bytes": 14811
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/data/__init__.py",
+        "sha256": "d757940344a0e7ddda758247939a2fc40694d18063416d483b0986cb243b4e83",
+        "size_bytes": 205
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/data/collation.py",
+        "sha256": "4176b5b61a8ad554790c0a051d60990b447d0a79c65c0830ea9f55d30612a4fa",
+        "size_bytes": 5171
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/data/dataloaders.py",
+        "sha256": "dd48277b2d671bab1135ffed70946b117f9836fe98f0900e1332826408ad08cf",
+        "size_bytes": 10492
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/data/dataset.py",
+        "sha256": "e00eff501466478244240603cfc111556e724c85b5301bbedc741ab388423fd5",
+        "size_bytes": 4273
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/data/manifests.py",
+        "sha256": "9c266a4164a115ac184d3bfd098de4d8e756237f738b259ab4ecbef6ad6133f5",
+        "size_bytes": 31722
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/data/pipeline.py",
+        "sha256": "c72417673705104617afcf45b2cb6804d453350fd24690183aa3e737bba23c43",
+        "size_bytes": 8560
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/data/wili.py",
+        "sha256": "0752af1161c134289abe7dbfb1b7b0ab6daacfb91b9b2cd20e01df37c898a125",
+        "size_bytes": 4607
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/evaluation/__init__.py",
+        "sha256": "80d3de2adebaf2445e47045268305bbccd533d3417a063e7281b02ab50ddc718",
+        "size_bytes": 995
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/evaluation/inputs.py",
+        "sha256": "54017ca963a330f9fd1425941a6a0a21b9cbe0ee7cdaf669a14c07fc9bf24e54",
+        "size_bytes": 1851
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/evaluation/metrics.py",
+        "sha256": "a96fc5a9985d3be7fde70dacb76c14e7d6048629ffabae43a4eede6193d865d9",
+        "size_bytes": 9332
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/evaluation/prediction.py",
+        "sha256": "9ab9343ae1f19048904a32bb827170dd3e958f1eb8cb741a1997bb03e3f2ca1f",
+        "size_bytes": 7410
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/language_codes.py",
+        "sha256": "8f940635ef96668107dee48a4b641a06fc3ed2433758c9da2daf145ccaf68c91",
+        "size_bytes": 1109
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/models/__init__.py",
+        "sha256": "90b0ab94c2783305b91ff1ba42b7c326bd3750b53fbbd9397c24d5411d218bae",
+        "size_bytes": 1591
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/models/attention.py",
+        "sha256": "9d4adca91a10fb00b95cab874aee7d81e179227b25c151b526cdb3c98af649d6",
+        "size_bytes": 8172
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/models/classifier.py",
+        "sha256": "c1332af056e06d1bfbac7b29b6982f351d7f46186bcc61a8f2657250f1efc68f",
+        "size_bytes": 4910
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/models/config.py",
+        "sha256": "e8ee2fe36f7a237662140b3bd72d7c3446466cfa2d8f8fbed65fe2409be3f139",
+        "size_bytes": 6268
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/models/embeddings.py",
+        "sha256": "86e69a617c6c856270850bdb3af75d7203d4dcbd832059001ec0c3bae24cbc63",
+        "size_bytes": 6512
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/models/encoder.py",
+        "sha256": "a08fea2b3ef5e32e258ee84e73ba5381607cd5bae1ad73d1d695371a8d464d04",
+        "size_bytes": 3845
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/preprocessing/__init__.py",
+        "sha256": "3ef81273c160c81a12a282d4fcdf671337cae41ca8357297ab1bc630c717061b",
+        "size_bytes": 665
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/preprocessing/labels.py",
+        "sha256": "662fc8de28785d8ee767d669c248df5bb3a924d8fb5a2ef76668ed5ce5232ec7",
+        "size_bytes": 7288
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/preprocessing/normalization.py",
+        "sha256": "87778f522dd4657d268263c354d60fb31bc8797cc87b44705acd814d7af88015",
+        "size_bytes": 1424
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/preprocessing/tokenizer.py",
+        "sha256": "d3b844b29b1302af45b4a327035473bb1b913b42679b847401416bfce0638b25",
+        "size_bytes": 3536
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/preprocessing/vocabulary.py",
+        "sha256": "54955fe3f3bc9a0a5767e54e9b4fc14b319f1bd5c1f38dc79059cab4e7a3aa19",
+        "size_bytes": 9504
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/__init__.py",
+        "sha256": "bce6925bfc9cc6f96594e6104d0eb67584c851df443e6475b348b6d780c3f765",
+        "size_bytes": 3869
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/checkpoints.py",
+        "sha256": "2ab019f47b5bf833693134a938b5881d86bf2619e7751fcfda09a7899caf95b8",
+        "size_bytes": 31444
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/config.py",
+        "sha256": "f74d9e87469e20ca915ea73c61a6832ed0f26e28858c41f1fcd2e292b50bbe4b",
+        "size_bytes": 9020
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/early_stopping.py",
+        "sha256": "15e3def0294248b7e895877b2d39cc05446df6d11b9d400e763b9e2c136c5200",
+        "size_bytes": 6327
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/engine.py",
+        "sha256": "8bd4312c8b9f5b4ba7fb6b85fc16e5dc90ae76e0b2eb6b2f0cd89f2b95859384",
+        "size_bytes": 15634
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/experiments.py",
+        "sha256": "c038c07a2e6d1ee190f3522608ec4f60c2243f8d303d7caf815aa8ff980f8ae0",
+        "size_bytes": 30941
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/pipeline.py",
+        "sha256": "14531eea6969e1d6ecc92deb8ff2e658ef70aae6d90627ac319ce6b73c706cd4",
+        "size_bytes": 24457
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/reproducibility.py",
+        "sha256": "b00e8ad36ea67fe7453bd30134d6d3f0b0187be804173b0f39f4e4bc22facbd5",
+        "size_bytes": 13296
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/runner.py",
+        "sha256": "e86602baa1bbfd7f8395fbd0e255ce313ce900b6d2c626130d5ddd9ba024793f",
+        "size_bytes": 14186
+      },
+      {
+        "path": "/kaggle/working/stage-6.12-fasttext/project/src/language_identification/training/state.py",
+        "sha256": "fd5e708feb31895ee954bd4de133b5a859417c8ad2c441b9b6917d5d0cf28c44",
+        "size_bytes": 8660
+      }
+    ]
+  },
+  "declared_candidates": {
+    "path": "/kaggle/working/stage-6.12-fasttext/project/configs/fasttext_candidates.json",
+    "sha256": "92b44c8799a8142fc3bbf0f20f530596eda852b5fac9f49a5df8e98176478486",
+    "size_bytes": 520
+  },
+  "environment": {
+    "device": "cpu",
+    "fasttext": "0.9.3",
+    "logical_cpu_count": 4,
+    "machine": "x86_64",
+    "native_binding": {
+      "path": "/kaggle/working/stage-6.12-fasttext/native_fasttext_init_fixed/fasttext_pybind.cpython-313-x86_64-linux-gnu.so",
+      "sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64",
+      "size_bytes": 14652032
+    },
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "pybind11": "3.1.0",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "unicode_database": "15.1.0"
+  },
+  "input_policy": {
+    "escaping": "backslash-reserved-tokens-v1",
+    "max_code_points": 512,
+    "normalization": "NFC plus Python whitespace collapse and strip",
+    "tie_break": "lowest fixed class ID"
+  },
+  "library": "fasttext==0.9.3",
+  "started_at_utc": "2026-12-18T20:53:59.292603+00:00",
+  "training_arguments": {
+    "autotuneValidationFile": "",
+    "bucket": 500000,
+    "dim": 64,
+    "epoch": 25,
+    "label": "__label__",
+    "loss": "softmax",
+    "lr": 0.3,
+    "lrUpdateRate": 100,
+    "maxn": 5,
+    "minCount": 1,
+    "minCountLabel": 1,
+    "minn": 2,
+    "neg": 5,
+    "pretrainedVectors": "",
+    "seed": 42,
+    "t": 0.0001,
+    "thread": 1,
+    "verbose": 2,
+    "wordNgrams": 1,
+    "ws": 5
+  }
+}

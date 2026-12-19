@@ -1,0 +1,60 @@
+{
+  "artifacts": [
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/configuration.json",
+      "relative_path": "configuration.json",
+      "sha256": "f9de752b19677a9e14c55ac1f8294eaaf08f96d9371a9dbc78762e67903b5bae",
+      "size_bytes": 10928
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/data_provenance.json",
+      "relative_path": "data_provenance.json",
+      "sha256": "3ffb2e02ec37dc3a244aa5a378018a9192023f7493777c6616517d9262ad566a",
+      "size_bytes": 10787
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/effective_arguments.json",
+      "relative_path": "effective_arguments.json",
+      "sha256": "3006bff9f2762b586bf9692d9df346e16ccc3962e20220e4424f427a2d465470",
+      "size_bytes": 159
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/label_encoder.json",
+      "relative_path": "label_encoder.json",
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c",
+      "size_bytes": 2655
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/model.bin",
+      "relative_path": "model.bin",
+      "sha256": "2ceb7843d31eb5cc34ca4189a4a1b7116908e6d4d5d7ba71fa019730a6df4df2",
+      "size_bytes": 523458875
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/run.log",
+      "relative_path": "run.log",
+      "sha256": "f42e3906a46b0ca4b5208dd4371016779e154ed50e8ea00c1694d0bd3f871e94",
+      "size_bytes": 561
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/summary.json",
+      "relative_path": "summary.json",
+      "sha256": "750ab6edd590b636c4eada4ca62b78315c725cbf0d38e432f97e624d3c011e09",
+      "size_bytes": 492
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/validation_metrics.json",
+      "relative_path": "validation_metrics.json",
+      "sha256": "02a395e56ceffed084035f71dd4ad7ed939506802f0379fc9286fba7b07bd53f",
+      "size_bytes": 556705
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_larger_bucket/validation_predictions.csv",
+      "relative_path": "validation_predictions.csv",
+      "sha256": "a7d38c2611939108a7bcaf47cd6a0dee4cd95d48ccf7d647b934408405cb44cd",
+      "size_bytes": 654051
+    }
+  ],
+  "exit_code": 0,
+  "status": "completed"
+}

@@ -1,0 +1,38 @@
+{
+  "base_git_head": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+  "package_sha256": "ad6c1c3e9828c3ffc5164ff79bac741e693ea30211a1b6b5d85c6bd6ae02fe5c",
+  "verified_payload_files": 57,
+  "verified_all_manifest_hashes": {
+    "data/splits/pilot_test_manifest.csv": {
+      "sha256": "071acccd8c4afb34e377000645fdc8a011a802f21ccb9349d1df12531981f5a9",
+      "size_bytes": 220032
+    },
+    "data/splits/pilot_train_validation_manifest.csv": {
+      "sha256": "f3c84bc15ff7286d98481798d6f84cd54c8b6231b7d52958f2ec8ef540f4e379",
+      "size_bytes": 889962
+    },
+    "data/splits/test_overlap_manifest.csv": {
+      "sha256": "924844dace2cc4757377ef698b6c5ae496ce86654d1dc0b97ba158b922c3cd64",
+      "size_bytes": 2111890
+    },
+    "data/splits/train_validation_manifest.csv": {
+      "sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832",
+      "size_bytes": 10466922
+    }
+  },
+  "original_working_tree_status": [
+    "M .gitattributes",
+    " M src/language_identification/data/manifests.py",
+    "?? configs/",
+    "?? docs/fasttext_training.md",
+    "?? docs/held_out_evaluation_protocol.md",
+    "?? docs/held_out_evaluator_spec.md",
+    "?? requirements-fasttext.txt",
+    "?? results/training/",
+    "?? scripts/train_fasttext.py",
+    "?? src/language_identification/baselines/",
+    "?? src/language_identification/evaluation/inputs.py",
+    "?? tests/test_fasttext_baseline.py"
+  ],
+  "test_manifest_content_used": false
+}

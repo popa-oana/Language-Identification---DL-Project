@@ -229,3 +229,32 @@ SIMD. All three graphs executed in Chrome. FP32 met the fixed numerical
 and structural criteria. Quantized CPU-WASM strict parity failed. Edge
 portability was not verified. These observations cover untrained models
 and synthetic inputs. FP32 is the preliminary deployment reference.
+
+## 14. Stages 6.12 and 6.13 FastText training and selection environment
+
+The three FastText candidates were trained in Kaggle CPU (Linux 6.18.55+
+x86_64, glibc 2.39, Python 3.13.18 compiled with GCC 13.3.0, Intel Xeon
+CPU at 2.20 GHz, four logical CPUs). The supervised training configuration
+used one thread and seed 42. The runtime recorded NumPy 2.1.3, PyTorch
+2.11.0+cpu, pybind11 3.1.0, pytest 8.4.2 and Unicode database 15.1.0.
+NumPy and pytest were below the requirements.txt declared minima (2.4.6
+and 9.2.0); successful native tests establish compatibility with the actual
+versions, not full compliance with the declared minima.
+
+A native matrix-initialization defect was corrected in the FastText 0.9.3
+source before all three candidate runs; no candidate configuration changed.
+The archived patched native suites passed 53/53 tests under both
+MALLOC_PERTURB_ settings 0 and 165. The external
+`fasttext-0.9.3-cp313-cp313-linux_x86_64.whl` is 4,712,604 bytes, SHA-256
+`1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41`.
+Its native binding SHA-256 is
+`db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64`.
+The [native build record](../results/fasttext/metadata/native_build.json)
+and [selection report](fasttext_model_selection.md) identify the exact
+source, patch, wheel, tested runtime and test evidence. The generic version
+pin does not identify this patched build, and the Linux CPython 3.13 wheel
+is not a Windows wheel. Subsequent use must verify the exact wheel and
+imported binding in a compatible isolated environment.
+
+Stage 6.13 verified the preserved artifacts without installing FastText,
+modifying the local virtual environment or running model inference.

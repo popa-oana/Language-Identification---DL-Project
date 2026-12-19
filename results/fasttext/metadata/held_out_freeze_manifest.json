@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "stage": "6.13",
+  "status": "model_selection_frozen_pending_held_out_preflight",
+  "held_out_execution_authorized": false,
+  "held_out_evaluation_performed": false,
+  "protocol": {
+    "path": "docs/held_out_evaluation_protocol.md",
+    "size_bytes": 9678,
+    "sha256": "37145165ba00b3319da3c16f06a2b1720b23d8718bf040d5b7ecd969e018ec75"
+  },
+  "evaluator_specification": {
+    "path": "docs/held_out_evaluator_spec.md",
+    "size_bytes": 8548,
+    "sha256": "d59a98a9b9c43be017b1b649ae3f386f9e37ac43af90f1bf90e8a0320d32deff"
+  },
+  "transformer": {
+    "approved_reference": {
+      "schema_version": 1,
+      "selection_policy": "Approved primary Transformer reference; validation macro-F1 at the best epoch of the seed 42 reference run.",
+      "experiment_id": "transformer_full_tiny_seed42_run001",
+      "git_commit": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+      "scope": "full",
+      "profile": "tiny",
+      "seed": 42,
+      "run_id": 1,
+      "best_epoch": 18,
+      "completed_epochs": 20,
+      "best_validation_macro_f1": 0.8861724539053022,
+      "generation": "dbdff1b3626c482c9f56a7a7afea487f",
+      "artifact": {
+        "storage": "external_archive",
+        "archive": "Stage-6.10-Full-Tiny-Seed42-Run001.zip",
+        "archive_sha256": "7cbff9bc5ec4e513356e0c4884acfb2543e1853fd9bf975d57c5579019ea4997",
+        "member_path": "experiment/generations/dbdff1b3626c482c9f56a7a7afea487f.pt",
+        "size_bytes": 8619504,
+        "sha256": "13b42bf99ccab73b3611b0f4fce7d3ac6361fa6025de236753f3a42170bc4f84"
+      },
+      "checkpoint_manifest_path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/checkpoint_manifest.json",
+      "generation_manifest_path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/generations/dbdff1b3626c482c9f56a7a7afea487f.manifest.json",
+      "stability_replications": [
+        "transformer_full_tiny_seed123_run001",
+        "transformer_full_tiny_seed2026_run001"
+      ],
+      "held_out_evaluation": "Protocol deferred to Stage 6.11; not performed in Phase A."
+    },
+    "reference_files": [
+      {
+        "path": "results/training/metadata/reference_checkpoint.json",
+        "size_bytes": 1386,
+        "sha256": "fdec55f90bea7461784ee63308b1b2aad5cef9de5341d0f9e000cf1774cb23b5"
+      },
+      {
+        "path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/experiment_metadata.json",
+        "size_bytes": 5272,
+        "sha256": "b047f62fa319197b109f3bf771afbbbc5cae7c8d88fa31f689165e6653357f2b"
+      },
+      {
+        "path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/experiment_summary.json",
+        "size_bytes": 938,
+        "sha256": "e2ab0c35a2fd60edd5746fc39100cfad3de5cf47d6f4ffc0ec23cf501c948eb8"
+      },
+      {
+        "path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/model_config.json",
+        "size_bytes": 223,
+        "sha256": "552a40e86549318c72811a25adab935f5ab87fcf795c5cf64cd9f81b6c18f852"
+      },
+      {
+        "path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/training_config.json",
+        "size_bytes": 424,
+        "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+      },
+      {
+        "path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/checkpoint_manifest.json",
+        "size_bytes": 1293,
+        "sha256": "aa9d1e39b8d2ebb70b9227ad76d6815c6b333c9517877d05a2f89cf076226c86"
+      },
+      {
+        "path": "results/training/experiments/full/transformer_full_tiny_seed42_run001/generations/dbdff1b3626c482c9f56a7a7afea487f.manifest.json",
+        "size_bytes": 1293,
+        "sha256": "490b92031896faee13889c896ac1fa0d86b292fff623c7c58f1f3e7ad7663b5b"
+      }
+    ],
+    "training_runtime": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "system": "Linux",
+      "release": "6.18.55+",
+      "machine": "x86_64",
+      "unicode_version": "15.1.0",
+      "resolved_device": "cuda",
+      "cpu_threads": 2,
+      "interop_threads": 2,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false,
+      "cuda_build": "13.0",
+      "cuda_device_index": 0,
+      "cuda_device_count": 1,
+      "cuda_device_name": "Tesla T4",
+      "cudnn_version": 92700,
+      "cublas_workspace_config": ":4096:8"
+    },
+    "model_config": {
+      "schema_version": 1,
+      "vocab_size": 10363,
+      "num_classes": 235,
+      "pad_id": 0,
+      "max_length": 512,
+      "d_model": 64,
+      "num_heads": 2,
+      "num_layers": 1,
+      "ff_dim": 128,
+      "dropout": 0.1,
+      "layer_norm_eps": 1e-05
+    },
+    "artifact_verification_scope": "Uses Stage 6.10 approved reference; generation metadata cross-checked in Stage 6.13. External checkpoint re-verification before loading remains mandatory."
+  },
+  "fasttext": {
+    "selected_model": {
+      "path": "results/fasttext/metadata/selected_model.json",
+      "size_bytes": 4209,
+      "sha256": "85d2c636c7a1b0ca1b28ec0784f9d5d9ec69bc59533d84c4f96e31955562e2db"
+    },
+    "candidate": "ft_base",
+    "selection_criteria": [
+      "highest observed validation macro-F1",
+      "minimum serialized model size as a secondary criterion"
+    ],
+    "artifact": {
+      "storage": "external_archive",
+      "archive": "Stage-6.12-FastText-Candidate-Audit.zip",
+      "archive_sha256": "76aa7e378c8145d57cec87439ace5698b6525f5950d75297ae50776f129db480",
+      "member_path": "runs/ft_base/model.bin",
+      "size_bytes": 446658875,
+      "sha256": "e24f3d11a2d777b8f592640a5191c014a4aeea2c2be2b2cf1b81783e8f813b19"
+    },
+    "validation": {
+      "validation_samples": 23276,
+      "accuracy": 0.9415707166179756,
+      "macro_f1": 0.9427522076654887,
+      "macro_precision": 0.94602393932296,
+      "macro_recall": 0.9414195406797774
+    },
+    "effective_configuration": {
+      "autotuneValidationFile": "",
+      "bucket": 200000,
+      "dim": 64,
+      "epoch": 25,
+      "label": "__label__",
+      "loss": "softmax",
+      "lr": 0.3,
+      "lrUpdateRate": 100,
+      "maxn": 5,
+      "minCount": 1,
+      "minCountLabel": 1,
+      "minn": 2,
+      "neg": 5,
+      "pretrainedVectors": "",
+      "seed": 42,
+      "t": 0.0001,
+      "thread": 1,
+      "verbose": 2,
+      "wordNgrams": 1,
+      "ws": 5
+    },
+    "native_build": {
+      "path": "results/fasttext/metadata/native_build.json",
+      "size_bytes": 3997,
+      "sha256": "817522ac39ccdf9eb1fe6d7c85c75fa3ab35e880fdc9dcea514ab5341d93738a"
+    },
+    "wheel_sha256": "1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41",
+    "binding_sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64",
+    "training_runtime": {
+      "device": "cpu",
+      "fasttext": "0.9.3",
+      "logical_cpu_count": 4,
+      "machine": "x86_64",
+      "native_binding": {
+        "path": "/kaggle/working/stage-6.12-fasttext/native_fasttext_init_fixed/fasttext_pybind.cpython-313-x86_64-linux-gnu.so",
+        "sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64",
+        "size_bytes": 14652032
+      },
+      "numpy": "2.1.3",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "pybind11": "3.1.0",
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "unicode_database": "15.1.0"
+    }
+  },
+  "preprocessing_fingerprints": [
+    {
+      "path": "results/preprocessing/full/label_encoder.json",
+      "size_bytes": 2655,
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c"
+    },
+    {
+      "path": "results/preprocessing/full/vocabulary.json",
+      "size_bytes": 112918,
+      "sha256": "de120bf463cbbcf5c0e717a2b4bc419c51c34c49f6e0d94d4a5e17c7f8b02a22"
+    },
+    {
+      "path": "results/preprocessing/full/preprocessing_config.json",
+      "size_bytes": 598,
+      "sha256": "0120c31a20003923c6063aafc0bec1c9598bd7fd85e936e7fee7f2ca243db3e6"
+    },
+    {
+      "path": "results/preprocessing/metadata/experiment_config.json",
+      "size_bytes": 4447,
+      "sha256": "1a52520f98e1319b4464c784694c74255ff0c9505def1c1fb3927e31447322fb"
+    },
+    {
+      "path": "results/preprocessing/export_manifest.json",
+      "size_bytes": 15691,
+      "sha256": "44f93865f1cbdcb9f9da84860f39dcb2bdce02cd0212b1d0bf773be5e05548e2"
+    }
+  ],
+  "dataset": {
+    "archive_md5": "3dc5bd41587811ad6b0d04ae2f235f84",
+    "verified_training_archive_sha256": "727e52ca4e13400e6def1b1b594ca12c8b7fd49ad9d45fd5c9e57a1f6d3b7a3f",
+    "source_file_sha256": {
+      "x_test.txt": "c06db2b42ae5a29428aca5ab9505c5117cbdeb82538eb1b087f55a6627c45556",
+      "x_train.txt": "afac7e069450ec7ac2995c7b8203ae9445404a68dbc7a66fedb0f64d3720a12e",
+      "y_test.txt": "2fbc58bc6f34c8cea1587396d82986a2637adf5ecb2b5cbd8f2a20be0f81ad11",
+      "y_train.txt": "bd0d63a9ab19cb15594588d1bb1b43c4b1b39d7f102656a391c259ca862e0753"
+    },
+    "split_manifest_fingerprints": {
+      "data/splits/pilot_test_manifest.csv": {
+        "sha256": "071acccd8c4afb34e377000645fdc8a011a802f21ccb9349d1df12531981f5a9",
+        "size_bytes": 220032
+      },
+      "data/splits/pilot_train_validation_manifest.csv": {
+        "sha256": "f3c84bc15ff7286d98481798d6f84cd54c8b6231b7d52958f2ec8ef540f4e379",
+        "size_bytes": 889962
+      },
+      "data/splits/test_overlap_manifest.csv": {
+        "sha256": "924844dace2cc4757377ef698b6c5ae496ce86654d1dc0b97ba158b922c3cd64",
+        "size_bytes": 2111890
+      },
+      "data/splits/train_validation_manifest.csv": {
+        "sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832",
+        "size_bytes": 10466922
+      }
+    },
+    "scope_counts": {
+      "official": 117500,
+      "non_overlap": 114353
+    }
+  },
+  "input_policy": {
+    "normalization": "NFC, collapse and strip Python whitespace; preserve case and diacritics",
+    "max_code_points": 512,
+    "prefix_truncation": "after full normalization; retain boundary space; never normalize the prefix again",
+    "fasttext_escaping": "backslash-reserved-tokens-v1",
+    "fasttext_reserved_tokens": "escape tokens that start with backslash or __label__, or equal </s>",
+    "tie_break": "lowest fixed class ID",
+    "null_or_empty_input_policy": "fail closed; no dropping/replacing records",
+    "class_order": "saved full label encoder",
+    "transformer_precision": "fp32"
+  },
+  "metric_policy": {
+    "primary": [
+      "accuracy",
+      "macro_f1"
+    ],
+    "additional": [
+      "macro_precision",
+      "macro_recall",
+      "per_language_precision_recall_f1_support",
+      "confusion_matrix",
+      "directed_and_unordered_top20_confusions"
+    ],
+    "fixed_classes": 235,
+    "zero_division": 0,
+    "confusion_orientation": "true rows, predicted columns",
+    "difference": "Transformer minus FastText; percentage points"
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "paired": true,
+    "class_stratified": true,
+    "generator": "numpy.random.Generator(PCG64(SeedSequence([2026, scope_index])))",
+    "scope_index": {
+      "official": 0,
+      "non_overlap": 1
+    },
+    "iteration_order": "replicate then ascending fixed class ID; np.random.Generator.choice with replacement",
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "method": "linear"
+  },
+  "planned_execution": {
+    "comparison_device": "cpu",
+    "transformer_dtype": "fp32",
+    "transformer_batch_size": 32,
+    "shuffle": false,
+    "efficiency_reference": {
+      "inference_threads_per_model": 1,
+      "cohort": "first 1000 full validation IDs in lexicographic order",
+      "batch_sizes": [
+        1,
+        32
+      ],
+      "warmup_examples": 50,
+      "timed_passes": 5
+    },
+    "actual_held_out_runtime": null,
+    "require_runtime_and_model_fingerprint_preflight": true,
+    "require_verified_patched_fasttext_binding": true
+  },
+  "source_revision": {
+    "base_git_head": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+    "fasttext_training_code_sha256": [
+      {
+        "path": "scripts/train_fasttext.py",
+        "sha256": "29d91834c67cce685823e5f118082eb7c7c50a37b8989dd706f795bf51df8817",
+        "size_bytes": 3160
+      },
+      {
+        "path": "src/language_identification/__init__.py",
+        "sha256": "1f84275916573ce92c7755a54197ce066f56f952d991daf15740ce255d28d252",
+        "size_bytes": 77
+      },
+      {
+        "path": "src/language_identification/baselines/__init__.py",
+        "sha256": "7d954e8067b5a4fbee7f6d3239c4ce91471275e8114272db67cc4b20617ae71e",
+        "size_bytes": 72
+      },
+      {
+        "path": "src/language_identification/baselines/fasttext.py",
+        "sha256": "16b902845080264cea0274feb34db4fbdf5d4ef68119779c2dbc041089c403eb",
+        "size_bytes": 8615
+      },
+      {
+        "path": "src/language_identification/baselines/fasttext_runner.py",
+        "sha256": "294050a224a05e178006886a9000fa2b0b71fb98a098cf8e078f933aed78e560",
+        "size_bytes": 14811
+      },
+      {
+        "path": "src/language_identification/data/__init__.py",
+        "sha256": "d757940344a0e7ddda758247939a2fc40694d18063416d483b0986cb243b4e83",
+        "size_bytes": 205
+      },
+      {
+        "path": "src/language_identification/data/collation.py",
+        "sha256": "4176b5b61a8ad554790c0a051d60990b447d0a79c65c0830ea9f55d30612a4fa",
+        "size_bytes": 5171
+      },
+      {
+        "path": "src/language_identification/data/dataloaders.py",
+        "sha256": "dd48277b2d671bab1135ffed70946b117f9836fe98f0900e1332826408ad08cf",
+        "size_bytes": 10492
+      },
+      {
+        "path": "src/language_identification/data/dataset.py",
+        "sha256": "e00eff501466478244240603cfc111556e724c85b5301bbedc741ab388423fd5",
+        "size_bytes": 4273
+      },
+      {
+        "path": "src/language_identification/data/manifests.py",
+        "sha256": "9c266a4164a115ac184d3bfd098de4d8e756237f738b259ab4ecbef6ad6133f5",
+        "size_bytes": 31722
+      },
+      {
+        "path": "src/language_identification/data/pipeline.py",
+        "sha256": "c72417673705104617afcf45b2cb6804d453350fd24690183aa3e737bba23c43",
+        "size_bytes": 8560
+      },
+      {
+        "path": "src/language_identification/data/wili.py",
+        "sha256": "0752af1161c134289abe7dbfb1b7b0ab6daacfb91b9b2cd20e01df37c898a125",
+        "size_bytes": 4607
+      },
+      {
+        "path": "src/language_identification/evaluation/__init__.py",
+        "sha256": "80d3de2adebaf2445e47045268305bbccd533d3417a063e7281b02ab50ddc718",
+        "size_bytes": 995
+      },
+      {
+        "path": "src/language_identification/evaluation/inputs.py",
+        "sha256": "54017ca963a330f9fd1425941a6a0a21b9cbe0ee7cdaf669a14c07fc9bf24e54",
+        "size_bytes": 1851
+      },
+      {
+        "path": "src/language_identification/evaluation/metrics.py",
+        "sha256": "a96fc5a9985d3be7fde70dacb76c14e7d6048629ffabae43a4eede6193d865d9",
+        "size_bytes": 9332
+      },
+      {
+        "path": "src/language_identification/evaluation/prediction.py",
+        "sha256": "9ab9343ae1f19048904a32bb827170dd3e958f1eb8cb741a1997bb03e3f2ca1f",
+        "size_bytes": 7410
+      },
+      {
+        "path": "src/language_identification/language_codes.py",
+        "sha256": "8f940635ef96668107dee48a4b641a06fc3ed2433758c9da2daf145ccaf68c91",
+        "size_bytes": 1109
+      },
+      {
+        "path": "src/language_identification/models/__init__.py",
+        "sha256": "90b0ab94c2783305b91ff1ba42b7c326bd3750b53fbbd9397c24d5411d218bae",
+        "size_bytes": 1591
+      },
+      {
+        "path": "src/language_identification/models/attention.py",
+        "sha256": "9d4adca91a10fb00b95cab874aee7d81e179227b25c151b526cdb3c98af649d6",
+        "size_bytes": 8172
+      },
+      {
+        "path": "src/language_identification/models/classifier.py",
+        "sha256": "c1332af056e06d1bfbac7b29b6982f351d7f46186bcc61a8f2657250f1efc68f",
+        "size_bytes": 4910
+      },
+      {
+        "path": "src/language_identification/models/config.py",
+        "sha256": "e8ee2fe36f7a237662140b3bd72d7c3446466cfa2d8f8fbed65fe2409be3f139",
+        "size_bytes": 6268
+      },
+      {
+        "path": "src/language_identification/models/embeddings.py",
+        "sha256": "86e69a617c6c856270850bdb3af75d7203d4dcbd832059001ec0c3bae24cbc63",
+        "size_bytes": 6512
+      },
+      {
+        "path": "src/language_identification/models/encoder.py",
+        "sha256": "a08fea2b3ef5e32e258ee84e73ba5381607cd5bae1ad73d1d695371a8d464d04",
+        "size_bytes": 3845
+      },
+      {
+        "path": "src/language_identification/preprocessing/__init__.py",
+        "sha256": "3ef81273c160c81a12a282d4fcdf671337cae41ca8357297ab1bc630c717061b",
+        "size_bytes": 665
+      },
+      {
+        "path": "src/language_identification/preprocessing/labels.py",
+        "sha256": "662fc8de28785d8ee767d669c248df5bb3a924d8fb5a2ef76668ed5ce5232ec7",
+        "size_bytes": 7288
+      },
+      {
+        "path": "src/language_identification/preprocessing/normalization.py",
+        "sha256": "87778f522dd4657d268263c354d60fb31bc8797cc87b44705acd814d7af88015",
+        "size_bytes": 1424
+      },
+      {
+        "path": "src/language_identification/preprocessing/tokenizer.py",
+        "sha256": "d3b844b29b1302af45b4a327035473bb1b913b42679b847401416bfce0638b25",
+        "size_bytes": 3536
+      },
+      {
+        "path": "src/language_identification/preprocessing/vocabulary.py",
+        "sha256": "54955fe3f3bc9a0a5767e54e9b4fc14b319f1bd5c1f38dc79059cab4e7a3aa19",
+        "size_bytes": 9504
+      },
+      {
+        "path": "src/language_identification/training/__init__.py",
+        "sha256": "bce6925bfc9cc6f96594e6104d0eb67584c851df443e6475b348b6d780c3f765",
+        "size_bytes": 3869
+      },
+      {
+        "path": "src/language_identification/training/checkpoints.py",
+        "sha256": "2ab019f47b5bf833693134a938b5881d86bf2619e7751fcfda09a7899caf95b8",
+        "size_bytes": 31444
+      },
+      {
+        "path": "src/language_identification/training/config.py",
+        "sha256": "f74d9e87469e20ca915ea73c61a6832ed0f26e28858c41f1fcd2e292b50bbe4b",
+        "size_bytes": 9020
+      },
+      {
+        "path": "src/language_identification/training/early_stopping.py",
+        "sha256": "15e3def0294248b7e895877b2d39cc05446df6d11b9d400e763b9e2c136c5200",
+        "size_bytes": 6327
+      },
+      {
+        "path": "src/language_identification/training/engine.py",
+        "sha256": "8bd4312c8b9f5b4ba7fb6b85fc16e5dc90ae76e0b2eb6b2f0cd89f2b95859384",
+        "size_bytes": 15634
+      },
+      {
+        "path": "src/language_identification/training/experiments.py",
+        "sha256": "c038c07a2e6d1ee190f3522608ec4f60c2243f8d303d7caf815aa8ff980f8ae0",
+        "size_bytes": 30941
+      },
+      {
+        "path": "src/language_identification/training/pipeline.py",
+        "sha256": "14531eea6969e1d6ecc92deb8ff2e658ef70aae6d90627ac319ce6b73c706cd4",
+        "size_bytes": 24457
+      },
+      {
+        "path": "src/language_identification/training/reproducibility.py",
+        "sha256": "b00e8ad36ea67fe7453bd30134d6d3f0b0187be804173b0f39f4e4bc22facbd5",
+        "size_bytes": 13296
+      },
+      {
+        "path": "src/language_identification/training/runner.py",
+        "sha256": "e86602baa1bbfd7f8395fbd0e255ce313ce900b6d2c626130d5ddd9ba024793f",
+        "size_bytes": 14186
+      },
+      {
+        "path": "src/language_identification/training/state.py",
+        "sha256": "fd5e708feb31895ee954bd4de133b5a859417c8ad2c441b9b6917d5d0cf28c44",
+        "size_bytes": 8660
+      }
+    ],
+    "candidate_configuration": {
+      "path": "configs/fasttext_candidates.json",
+      "size_bytes": 520,
+      "sha256": "92b44c8799a8142fc3bbf0f20f530596eda852b5fac9f49a5df8e98176478486"
+    },
+    "source_transfer_manifest": {
+      "path": "results/fasttext/metadata/audit/transfer_manifest.json",
+      "size_bytes": 14102,
+      "sha256": "f9dbe4b0120d6e82d9b7f6260d29002de9a5c12079725bf87568bf06d83f4030"
+    },
+    "held_out_evaluator_revision": "pending implementation and verification in Stage 6.14"
+  },
+  "selection_evidence": {
+    "path": "results/fasttext/metadata/independent_audit.json",
+    "size_bytes": 6573,
+    "sha256": "83405deaed959160dd0ada67a2d1ab07a0f4da8d3a56550c6b18b8d7647592c7"
+  },
+  "notes": [
+    "Model identities cannot be changed using test results.",
+    "No held-out inference, comparison or bootstrap was executed in Stage 6.13.",
+    "Raw source and model bytes must be verified before use; no fallback to another model or unpatched wheel."
+  ]
+}

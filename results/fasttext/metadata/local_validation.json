@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "stage": "6.13",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest": "9.2.0",
+  "torch": "2.9.1+cpu",
+  "numpy": "2.5.5",
+  "tests": [
+    "tests/test_fasttext_baseline.py",
+    "tests/integration/test_repository_manifests.py",
+    "tests/unit/test_evaluation_metrics.py",
+    "tests/unit/test_labels.py",
+    "tests/unit/test_manifests.py",
+    "tests/unit/test_normalization.py"
+  ],
+  "command": "python -m pytest -q -p no:cacheprovider --basetemp <unique external temporary directory> <six test files above>",
+  "collected": 316,
+  "passed": 315,
+  "skipped": 1,
+  "failed": 0,
+  "duration_seconds": 18.23,
+  "skip_reason": "Optional native FastText binding is not installed",
+  "protected_snapshot_files": 308,
+  "protected_snapshot_unchanged": 303,
+  "approved_documentation_changes": [
+    ".gitattributes",
+    "README.md",
+    "docs/computational_environment.md",
+    "docs/fasttext_training.md",
+    "docs/research_plan.md"
+  ],
+  "transformer_artifacts_unchanged": 249,
+  "source_mapping_rows": 168,
+  "source_mapping_local_references_verified": 117,
+  "freeze_and_selection_file_references_verified": 65,
+  "training_executed": false,
+  "held_out_executed": false,
+  "local_environment_modified": false
+}

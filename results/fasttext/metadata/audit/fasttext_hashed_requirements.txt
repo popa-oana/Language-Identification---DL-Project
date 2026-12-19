@@ -1,0 +1,1 @@
+fasttext==0.9.3 --hash=sha256:eb03f2ef6340c6ac9e4398a30026f05471da99381b307aafe2f56e4cd26baaef

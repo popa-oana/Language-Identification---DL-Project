@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.9415707166179756,
+  "candidate": "ft_base",
+  "finished_at_utc": "2026-12-18T20:43:14.023420+00:00",
+  "macro_f1": 0.9427522076654887,
+  "model": {
+    "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_base/model.bin",
+    "sha256": "e24f3d11a2d777b8f592640a5191c014a4aeea2c2be2b2cf1b81783e8f813b19",
+    "size_bytes": 446658875
+  },
+  "selected": false,
+  "status": "completed",
+  "training_seconds": 464.57567928100025,
+  "validation_samples": 23276
+}

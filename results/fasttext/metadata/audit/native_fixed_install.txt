@@ -1,0 +1,3 @@
+Processing ./stage-6.12-fasttext/native_init_fix_build/wheels/fasttext-0.9.3-cp313-cp313-linux_x86_64.whl
+Installing collected packages: fasttext
+Successfully installed fasttext-0.9.3

@@ -650,6 +650,18 @@ def _join_development(
     )
 
 
+def select_development_subsets(
+    manifest: DatasetManifest, official_training: WiliPartition,
+) -> tuple[DatasetSubset, DatasetSubset]:
+    """Select full training and validation without loading any test records."""
+    if manifest.kind is not ManifestKind.FULL_TRAIN_VALIDATION:
+        raise ManifestError("The full development manifest is required.")
+    return _join_development(
+        manifest, official_training, scope=ExperimentScope.FULL,
+        expected_pilot_labels=None,
+    )
+
+
 def _join_test(
     manifest: DatasetManifest,
     source: WiliPartition,

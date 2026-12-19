@@ -1,0 +1,4 @@
+candidate,archive,member_path,size_bytes,sha256,selected
+ft_base,Stage-6.12-FastText-Candidate-Audit.zip,runs/ft_base/model.bin,446658875,e24f3d11a2d777b8f592640a5191c014a4aeea2c2be2b2cf1b81783e8f813b19,true
+ft_word_bigram,Stage-6.12-FastText-Candidate-Audit.zip,runs/ft_word_bigram/model.bin,446658875,e58530cc97c59d51fcb451a2a52e7438e53de4831112f0c212c82ffc61989c92,false
+ft_larger_bucket,Stage-6.12-FastText-Candidate-Audit.zip,runs/ft_larger_bucket/model.bin,523458875,2ceb7843d31eb5cc34ca4189a4a1b7116908e6d4d5d7ba71fa019730a6df4df2,false

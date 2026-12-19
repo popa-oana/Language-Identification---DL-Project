@@ -1,0 +1,17 @@
+{
+  "ft_base": {
+    "dim": 64, "lr": 0.3, "epoch": 25, "wordNgrams": 1,
+    "minn": 2, "maxn": 5, "bucket": 200000, "loss": "softmax",
+    "thread": 1, "seed": 42
+  },
+  "ft_word_bigram": {
+    "dim": 64, "lr": 0.3, "epoch": 25, "wordNgrams": 2,
+    "minn": 2, "maxn": 5, "bucket": 200000, "loss": "softmax",
+    "thread": 1, "seed": 42
+  },
+  "ft_larger_bucket": {
+    "dim": 64, "lr": 0.3, "epoch": 25, "wordNgrams": 1,
+    "minn": 2, "maxn": 5, "bucket": 500000, "loss": "softmax",
+    "thread": 1, "seed": 42
+  }
+}

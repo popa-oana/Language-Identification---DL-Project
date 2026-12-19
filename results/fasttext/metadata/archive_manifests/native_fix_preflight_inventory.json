@@ -1,0 +1,174 @@
+{
+  "stage": "6.12",
+  "status": "native_fix_preflight_passed",
+  "package_sha256": "ad6c1c3e9828c3ffc5164ff79bac741e693ea30211a1b6b5d85c6bd6ae02fe5c",
+  "artifact_count": 33,
+  "created_at_utc": "2026-12-18T20:24:43.145397+00:00",
+  "artifacts": [
+    {
+      "path": "audit/archive_provenance.json",
+      "size_bytes": 383,
+      "sha256": "2f21461a5881d5d5cdc16f20915826855387c259bda22b6651213ad555592ec8"
+    },
+    {
+      "path": "audit/binding_import.log",
+      "size_bytes": 851,
+      "sha256": "91c4cb35f113a756093addc674ddbd27ab9b16c09f16af5d2fc106eba59bd094"
+    },
+    {
+      "path": "audit/code_verification.json",
+      "size_bytes": 1454,
+      "sha256": "d110e5b48b89a6430abd0a8bb74628669d90d89276c26c97714320fd3fb30123"
+    },
+    {
+      "path": "audit/compiler.log",
+      "size_bytes": 246,
+      "sha256": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8"
+    },
+    {
+      "path": "audit/development_preflight.json",
+      "size_bytes": 10699,
+      "sha256": "01dfeefd200b25aa456c1265858289ab3ed95a5ae84c23ce3cdd87eac84525c0"
+    },
+    {
+      "path": "audit/development_preflight.log",
+      "size_bytes": 42,
+      "sha256": "82b5f20d0d2edf4676812f088b5aa58f4172be158e6f3f893759036ab32c0d69"
+    },
+    {
+      "path": "audit/environment_after.txt",
+      "size_bytes": 16569,
+      "sha256": "0be498cd31ebf3434c825850348d3ca907f80b79c01f354f8068dc018010e12e"
+    },
+    {
+      "path": "audit/environment_before.txt",
+      "size_bytes": 16569,
+      "sha256": "0be498cd31ebf3434c825850348d3ca907f80b79c01f354f8068dc018010e12e"
+    },
+    {
+      "path": "audit/fasttext_hashed_requirements.txt",
+      "size_bytes": 95,
+      "sha256": "6b70355518fb3e2ad895fa4738bec2f07ad82e1d6c2a2aa0c0d3cd78ddcb0ddd"
+    },
+    {
+      "path": "audit/fasttext_install.log",
+      "size_bytes": 494187,
+      "sha256": "117e9b8c963349b8202b23f0259b618efb13b07d07df1a488c9b37d6fc260e32"
+    },
+    {
+      "path": "audit/fasttext_install_report.json",
+      "size_bytes": 18346,
+      "sha256": "a6f1381dbf0a9897ee89f3c0f50674126f5d3062b1f82bf9e65ca4767f4a60ba"
+    },
+    {
+      "path": "audit/fasttext_tests.log",
+      "size_bytes": 184,
+      "sha256": "4e3546f308dd05f1751939ad1d52f40afba809aae278fe20faad908f2d423d58"
+    },
+    {
+      "path": "audit/fasttext_tests.xml",
+      "size_bytes": 24461,
+      "sha256": "bc663ff3c80a9858c0c89f7ab9dd2bc65f6a0ec09f1ab37f1381cd525de955ab"
+    },
+    {
+      "path": "audit/fasttext_tests_initial_failed.log",
+      "size_bytes": 3853,
+      "sha256": "a3089979951a9f517e5a913964453645d4e9564e7996ebfab18ad61881aada5e"
+    },
+    {
+      "path": "audit/fasttext_tests_initial_failed.xml",
+      "size_bytes": 27740,
+      "sha256": "288183c08f6da21b909488e8e965943ad8aced32040c5ac40ad1d4bc840df0cb"
+    },
+    {
+      "path": "audit/git_restore.log",
+      "size_bytes": 62,
+      "sha256": "a93037625e4a8c5d7ae01db9c4b7dc406542b468b52444a70e78432449e5c27e"
+    },
+    {
+      "path": "audit/native_fixed_build.log",
+      "size_bytes": 903,
+      "sha256": "e3bc9ca28fa5bba1b70927db5cdf9e99a67a1c217698be10076a6e97c082ce69"
+    },
+    {
+      "path": "audit/native_fixed_initialization_probe.json",
+      "size_bytes": 753,
+      "sha256": "ca1201e19a6cc67f1e8c1d23a063adbd38236313dc53765defffa8795888d1de"
+    },
+    {
+      "path": "audit/native_fixed_install.log",
+      "size_bytes": 184,
+      "sha256": "4ae19f304d93a4aa4553cf7c71d83741378c65d3386cd00312aa67c63e698342"
+    },
+    {
+      "path": "audit/native_fixed_test_gate.json",
+      "size_bytes": 693,
+      "sha256": "fcafaf9df5777e98484539dc1fe08df26fccc3443a77cfa1b58a29c1637d917b"
+    },
+    {
+      "path": "audit/native_fixed_tests_0.log",
+      "size_bytes": 190,
+      "sha256": "34a12687d3fbb9e2c6c8b86bb7dafbb81e2f62d0dbe454d5f476d5776c01a877"
+    },
+    {
+      "path": "audit/native_fixed_tests_0.xml",
+      "size_bytes": 24461,
+      "sha256": "79ba43a8833aa392d30c4bddef86a12ef3c349dbfb47f43d6796e9d391f98f78"
+    },
+    {
+      "path": "audit/native_fixed_tests_165.log",
+      "size_bytes": 192,
+      "sha256": "83a01a88acd9f482bdcd730be7af2174e8d5861fa7240a760f9784b252cf223e"
+    },
+    {
+      "path": "audit/native_fixed_tests_165.xml",
+      "size_bytes": 24461,
+      "sha256": "3fab81da62283be732a14f92651ed5a03fdc301d564bea9446a6a2781c76a2ad"
+    },
+    {
+      "path": "audit/native_initialization_fix.diff",
+      "size_bytes": 1361,
+      "sha256": "dc1ad1c1c4db59a7a03c8b9125803c4b9925891f41d2996eb2ca9a2ba5c914ea"
+    },
+    {
+      "path": "audit/runtime_after.json",
+      "size_bytes": 851,
+      "sha256": "91c4cb35f113a756093addc674ddbd27ab9b16c09f16af5d2fc106eba59bd094"
+    },
+    {
+      "path": "audit/runtime_before.json",
+      "size_bytes": 455,
+      "sha256": "27e0380e8591b83c6c109e7d9b5da98f30ef6e0e10b226673034fb8bdd9ede99"
+    },
+    {
+      "path": "audit/runtime_imports.log",
+      "size_bytes": 66,
+      "sha256": "a567f7af0842a86824d247f391556056c1ef250d8e1d5cdd1a5a1c9c6c95f10d"
+    },
+    {
+      "path": "audit/smoke_check_patch.json",
+      "size_bytes": 521,
+      "sha256": "1a61aedbe866417e1038ae5b4fe4d5925b313710867d130a60a2e22a80851adc"
+    },
+    {
+      "path": "audit/smoke_check_restore.json",
+      "size_bytes": 329,
+      "sha256": "6429a7552e883e716b2a85dc20e6e8d4ea2c7cb2ffea653b156dd9bcfd5d81b4"
+    },
+    {
+      "path": "audit/synthetic_test_gate.json",
+      "size_bytes": 121,
+      "sha256": "b1d0f4d3bf0c5a66132daa2fc2c9edf1703cc91613d07962b7b484a6d5cf15cb"
+    },
+    {
+      "path": "audit/transfer_manifest.json",
+      "size_bytes": 14102,
+      "sha256": "f9dbe4b0120d6e82d9b7f6260d29002de9a5c12079725bf87568bf06d83f4030"
+    },
+    {
+      "path": "audit/transfer_zip_verification.json",
+      "size_bytes": 275,
+      "sha256": "373f207e319260684d4b63341cd533b09b97c522a11df60b5783310d037d6325"
+    }
+  ]
+}

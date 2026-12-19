@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "runs": [
+    {
+      "candidate": "ft_base",
+      "status": "verified",
+      "accuracy": 0.9415707166179756,
+      "macro_f1": 0.9427522076654887,
+      "training_seconds": 464.57567928100025,
+      "model_size_bytes": 446658875,
+      "model_sha256": "e24f3d11a2d777b8f592640a5191c014a4aeea2c2be2b2cf1b81783e8f813b19"
+    },
+    {
+      "candidate": "ft_word_bigram",
+      "status": "verified",
+      "accuracy": 0.9407973878673311,
+      "macro_f1": 0.9419965550004756,
+      "training_seconds": 454.458568001,
+      "model_size_bytes": 446658875,
+      "model_sha256": "e58530cc97c59d51fcb451a2a52e7438e53de4831112f0c212c82ffc61989c92"
+    },
+    {
+      "candidate": "ft_larger_bucket",
+      "status": "verified",
+      "accuracy": 0.940754425158962,
+      "macro_f1": 0.9417796169534745,
+      "training_seconds": 466.87497200000007,
+      "model_size_bytes": 523458875,
+      "model_sha256": "2ceb7843d31eb5cc34ca4189a4a1b7116908e6d4d5d7ba71fa019730a6df4df2"
+    }
+  ],
+  "selection_performed": false,
+  "official_test_used": false
+}

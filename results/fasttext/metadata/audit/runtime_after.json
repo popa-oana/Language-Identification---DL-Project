@@ -1,0 +1,20 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cpu_count": 4,
+  "device": "cpu",
+  "unicode_database": "15.1.0",
+  "fasttext": "0.9.3",
+  "numpy": "2.1.3",
+  "native_binding": {
+    "path": "/kaggle/working/stage-6.12-fasttext/native_fasttext/fasttext_pybind.cpython-313-x86_64-linux-gnu.so",
+    "size_bytes": 14648632,
+    "sha256": "43f3135ae2fdab6a9cad61efaeba1d74845ab09a0149fdb02a34cbebe18e8959"
+  },
+  "pybind11": "3.1.0",
+  "fasttext_module": "/kaggle/working/stage-6.12-fasttext/native_fasttext/fasttext/__init__.py",
+  "fasttext_pybind_module": "/kaggle/working/stage-6.12-fasttext/native_fasttext/fasttext_pybind.cpython-313-x86_64-linux-gnu.so",
+  "base_runtime_unchanged": true
+}

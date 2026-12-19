@@ -1,0 +1,60 @@
+{
+  "artifacts": [
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/configuration.json",
+      "relative_path": "configuration.json",
+      "sha256": "12f94399dd15fe321acfabd590866c7f268624e805bb7f7be2fb00686302259a",
+      "size_bytes": 10926
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/data_provenance.json",
+      "relative_path": "data_provenance.json",
+      "sha256": "16d92e631e8342a31c66f2fc43b480e7ca3fe76bd3ebd0d632b709aac2968299",
+      "size_bytes": 10783
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/effective_arguments.json",
+      "relative_path": "effective_arguments.json",
+      "sha256": "dba4b51da9973de5f02856adf7eebe80c2c774022f509ee6aa169b1c50ff99fc",
+      "size_bytes": 159
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/label_encoder.json",
+      "relative_path": "label_encoder.json",
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c",
+      "size_bytes": 2655
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/model.bin",
+      "relative_path": "model.bin",
+      "sha256": "e58530cc97c59d51fcb451a2a52e7438e53de4831112f0c212c82ffc61989c92",
+      "size_bytes": 446658875
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/run.log",
+      "relative_path": "run.log",
+      "sha256": "0a5d4769eea3363115af8d359e0283892d29c58e063c23984baa192caa8713c6",
+      "size_bytes": 557
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/summary.json",
+      "relative_path": "summary.json",
+      "sha256": "6ad355b17f1c04d3814e6bee1c4d726b14cfc524aa0e150e2ca95aff8dee9ebf",
+      "size_bytes": 484
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/validation_metrics.json",
+      "relative_path": "validation_metrics.json",
+      "sha256": "bae8a5b2c489c6e278748aeefcb62472a316c56d85e1d2e852980bf26ac5c80e",
+      "size_bytes": 556574
+    },
+    {
+      "path": "/kaggle/working/stage-6.12-fasttext/runs/ft_word_bigram/validation_predictions.csv",
+      "relative_path": "validation_predictions.csv",
+      "sha256": "2f42a770ed9286377e25760b262331a1d0c3661124f31e0f94301e0c42d87e3f",
+      "size_bytes": 654035
+    }
+  ],
+  "exit_code": 0,
+  "status": "completed"
+}

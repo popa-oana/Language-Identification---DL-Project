@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "library": "fasttext",
+  "version": "0.9.3",
+  "build_variant": "project-patched native initialization",
+  "source_sdist_sha256": "eb03f2ef6340c6ac9e4398a30026f05471da99381b307aafe2f56e4cd26baaef",
+  "original_native_source_sha256": "e5692b0e0c49dc81022ea31bec42b5ab100e8376d5a57f5ef15b71ebc4ec32cb",
+  "patched_native_source_sha256": "739b75cdd9da14707e4df80deb82f1aee1e095b1b4a853626dc70ed126f562c9",
+  "patch": {
+    "path": "results/fasttext/metadata/audit/native_initialization_fix.diff",
+    "size_bytes": 1361,
+    "sha256": "dc1ad1c1c4db59a7a03c8b9125803c4b9925891f41d2996eb2ca9a2ba5c914ea"
+  },
+  "wheel": {
+    "filename": "fasttext-0.9.3-cp313-cp313-linux_x86_64.whl",
+    "size_bytes": 4712604,
+    "sha256": "1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41"
+  },
+  "native_binding": {
+    "member_path": "fasttext_pybind.cpython-313-x86_64-linux-gnu.so",
+    "sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64",
+    "size_bytes": 14652032
+  },
+  "wheel_tag": "cp313-cp313-linux_x86_64",
+  "native_test_gate": {
+    "path": "results/fasttext/metadata/audit/native_fixed_test_gate.json",
+    "size_bytes": 693,
+    "sha256": "fcafaf9df5777e98484539dc1fe08df26fccc3443a77cfa1b58a29c1637d917b"
+  },
+  "allocator_perturbation_probe": {
+    "0": {
+      "matrix_sha256": "cf6ecfdacdde2fc6865384ad9784665eb87ff4afb2105f8c2d0dad20381f1677",
+      "finite": true,
+      "max_abs": 0.015624999068677425,
+      "binding_sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64"
+    },
+    "85": {
+      "matrix_sha256": "cf6ecfdacdde2fc6865384ad9784665eb87ff4afb2105f8c2d0dad20381f1677",
+      "finite": true,
+      "max_abs": 0.015624999068677425,
+      "binding_sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64"
+    },
+    "165": {
+      "matrix_sha256": "cf6ecfdacdde2fc6865384ad9784665eb87ff4afb2105f8c2d0dad20381f1677",
+      "finite": true,
+      "max_abs": 0.015624999068677425,
+      "binding_sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64"
+    }
+  },
+  "runtime": {
+    "device": "cpu",
+    "fasttext": "0.9.3",
+    "logical_cpu_count": 4,
+    "machine": "x86_64",
+    "native_binding": {
+      "path": "/kaggle/working/stage-6.12-fasttext/native_fasttext_init_fixed/fasttext_pybind.cpython-313-x86_64-linux-gnu.so",
+      "sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64",
+      "size_bytes": 14652032
+    },
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "pybind11": "3.1.0",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "unicode_database": "15.1.0"
+  },
+  "original_upstream_build_runtime": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "logical_cpu_count": 4,
+    "device": "cpu",
+    "unicode_database": "15.1.0",
+    "fasttext": "0.9.3",
+    "numpy": "2.1.3",
+    "native_binding": {
+      "path": "/kaggle/working/stage-6.12-fasttext/native_fasttext/fasttext_pybind.cpython-313-x86_64-linux-gnu.so",
+      "size_bytes": 14648632,
+      "sha256": "43f3135ae2fdab6a9cad61efaeba1d74845ab09a0149fdb02a34cbebe18e8959"
+    },
+    "pybind11": "3.1.0",
+    "fasttext_module": "/kaggle/working/stage-6.12-fasttext/native_fasttext/fasttext/__init__.py",
+    "fasttext_pybind_module": "/kaggle/working/stage-6.12-fasttext/native_fasttext/fasttext_pybind.cpython-313-x86_64-linux-gnu.so",
+    "base_runtime_unchanged": true
+  },
+  "candidate_configurations_changed": false,
+  "rebuild_note": "Use the verified external wheel for the recorded Linux CPython 3.13 environment. Generic fasttext==0.9.3 is not byte-equivalent to this build. A fresh build requires the exact source distribution and recorded patch; no new wheel was built in Stage 6.13."
+}

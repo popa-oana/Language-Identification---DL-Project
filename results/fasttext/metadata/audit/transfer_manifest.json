@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "stage": "6.12",
+  "base_git_head": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+  "base_branch": "main",
+  "original_working_tree_status": [
+    "M .gitattributes",
+    " M src/language_identification/data/manifests.py",
+    "?? configs/",
+    "?? docs/fasttext_training.md",
+    "?? docs/held_out_evaluation_protocol.md",
+    "?? docs/held_out_evaluator_spec.md",
+    "?? requirements-fasttext.txt",
+    "?? results/training/",
+    "?? scripts/train_fasttext.py",
+    "?? src/language_identification/baselines/",
+    "?? src/language_identification/evaluation/inputs.py",
+    "?? tests/test_fasttext_baseline.py"
+  ],
+  "created_at_utc": "2026-12-18T19:03:37.533620+00:00",
+  "checksum_algorithm": "SHA-256",
+  "artifact_count": 59,
+  "artifacts": [
+    {
+      "path": "project/configs/fasttext_candidates.json",
+      "size_bytes": 520,
+      "sha256": "92b44c8799a8142fc3bbf0f20f530596eda852b5fac9f49a5df8e98176478486",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/data/splits/pilot_test_manifest.csv",
+      "size_bytes": 220032,
+      "sha256": "071acccd8c4afb34e377000645fdc8a011a802f21ccb9349d1df12531981f5a9",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/data/splits/pilot_train_validation_manifest.csv",
+      "size_bytes": 889962,
+      "sha256": "f3c84bc15ff7286d98481798d6f84cd54c8b6231b7d52958f2ec8ef540f4e379",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/data/splits/test_overlap_manifest.csv",
+      "size_bytes": 2111890,
+      "sha256": "924844dace2cc4757377ef698b6c5ae496ce86654d1dc0b97ba158b922c3cd64",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/data/splits/train_validation_manifest.csv",
+      "size_bytes": 10466922,
+      "sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/docs/computational_environment.md",
+      "size_bytes": 21812,
+      "sha256": "01a7b1916d9431c8ebbbb45bfc8bca89df394896ea3fda4db7ad574375a799bc",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/docs/dataset_analysis.md",
+      "size_bytes": 19700,
+      "sha256": "97068b1ff4785905c8434f66837d533d75e57d01b14d704caa3de2c88b60200d",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/docs/fasttext_training.md",
+      "size_bytes": 15755,
+      "sha256": "3569d3f41afc49a4706279d76debfcc09d7d6c17104820c982bebde91ee868c6",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/docs/held_out_evaluation_protocol.md",
+      "size_bytes": 9678,
+      "sha256": "37145165ba00b3319da3c16f06a2b1720b23d8718bf040d5b7ecd969e018ec75",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/docs/held_out_evaluator_spec.md",
+      "size_bytes": 8548,
+      "sha256": "d59a98a9b9c43be017b1b649ae3f386f9e37ac43af90f1bf90e8a0320d32deff",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/docs/research_plan.md",
+      "size_bytes": 35380,
+      "sha256": "12dca6e1ebe887d073ad4e60d12bf036c610ccb350330c7c074645fdccefc692",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/pyproject.toml",
+      "size_bytes": 441,
+      "sha256": "b5f5fd4e0872de49a7fc9642e9b668cd96e3530da7de8662a35a0a06c3de585b",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/README.md",
+      "size_bytes": 22235,
+      "sha256": "ec6c899cd5d1fcd3f719108a385433039b7f07beba7ff4971e03c7059a2f4478",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/requirements-fasttext.txt",
+      "size_bytes": 151,
+      "sha256": "0052eab23310ea34601693a7a4a6901a1a158b9e89077d373611ccec9142b979",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/requirements.txt",
+      "size_bytes": 458,
+      "sha256": "403960ae8726570f851e682cbca218e78ecce953b7f145284331e8655b791af5",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/results/preprocessing/export_manifest.json",
+      "size_bytes": 15691,
+      "sha256": "44f93865f1cbdcb9f9da84860f39dcb2bdce02cd0212b1d0bf773be5e05548e2",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/results/preprocessing/full/label_encoder.json",
+      "size_bytes": 2655,
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/results/preprocessing/metadata/experiment_config.json",
+      "size_bytes": 4447,
+      "sha256": "1a52520f98e1319b4464c784694c74255ff0c9505def1c1fb3927e31447322fb",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/scripts/train_fasttext.py",
+      "size_bytes": 3160,
+      "sha256": "29d91834c67cce685823e5f118082eb7c7c50a37b8989dd706f795bf51df8817",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/__init__.py",
+      "size_bytes": 77,
+      "sha256": "1f84275916573ce92c7755a54197ce066f56f952d991daf15740ce255d28d252",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/baselines/__init__.py",
+      "size_bytes": 72,
+      "sha256": "7d954e8067b5a4fbee7f6d3239c4ce91471275e8114272db67cc4b20617ae71e",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/baselines/fasttext.py",
+      "size_bytes": 8615,
+      "sha256": "16b902845080264cea0274feb34db4fbdf5d4ef68119779c2dbc041089c403eb",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/baselines/fasttext_runner.py",
+      "size_bytes": 14811,
+      "sha256": "294050a224a05e178006886a9000fa2b0b71fb98a098cf8e078f933aed78e560",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/data/__init__.py",
+      "size_bytes": 205,
+      "sha256": "d757940344a0e7ddda758247939a2fc40694d18063416d483b0986cb243b4e83",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/data/collation.py",
+      "size_bytes": 5171,
+      "sha256": "4176b5b61a8ad554790c0a051d60990b447d0a79c65c0830ea9f55d30612a4fa",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/data/dataloaders.py",
+      "size_bytes": 10492,
+      "sha256": "dd48277b2d671bab1135ffed70946b117f9836fe98f0900e1332826408ad08cf",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/data/dataset.py",
+      "size_bytes": 4273,
+      "sha256": "e00eff501466478244240603cfc111556e724c85b5301bbedc741ab388423fd5",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/data/manifests.py",
+      "size_bytes": 31722,
+      "sha256": "9c266a4164a115ac184d3bfd098de4d8e756237f738b259ab4ecbef6ad6133f5",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/data/pipeline.py",
+      "size_bytes": 8560,
+      "sha256": "c72417673705104617afcf45b2cb6804d453350fd24690183aa3e737bba23c43",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/data/wili.py",
+      "size_bytes": 4607,
+      "sha256": "0752af1161c134289abe7dbfb1b7b0ab6daacfb91b9b2cd20e01df37c898a125",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/evaluation/__init__.py",
+      "size_bytes": 995,
+      "sha256": "80d3de2adebaf2445e47045268305bbccd533d3417a063e7281b02ab50ddc718",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/evaluation/inputs.py",
+      "size_bytes": 1851,
+      "sha256": "54017ca963a330f9fd1425941a6a0a21b9cbe0ee7cdaf669a14c07fc9bf24e54",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/evaluation/metrics.py",
+      "size_bytes": 9332,
+      "sha256": "a96fc5a9985d3be7fde70dacb76c14e7d6048629ffabae43a4eede6193d865d9",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/evaluation/prediction.py",
+      "size_bytes": 7410,
+      "sha256": "9ab9343ae1f19048904a32bb827170dd3e958f1eb8cb741a1997bb03e3f2ca1f",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/language_codes.py",
+      "size_bytes": 1109,
+      "sha256": "8f940635ef96668107dee48a4b641a06fc3ed2433758c9da2daf145ccaf68c91",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/models/__init__.py",
+      "size_bytes": 1591,
+      "sha256": "90b0ab94c2783305b91ff1ba42b7c326bd3750b53fbbd9397c24d5411d218bae",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/models/attention.py",
+      "size_bytes": 8172,
+      "sha256": "9d4adca91a10fb00b95cab874aee7d81e179227b25c151b526cdb3c98af649d6",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/models/classifier.py",
+      "size_bytes": 4910,
+      "sha256": "c1332af056e06d1bfbac7b29b6982f351d7f46186bcc61a8f2657250f1efc68f",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/models/config.py",
+      "size_bytes": 6268,
+      "sha256": "e8ee2fe36f7a237662140b3bd72d7c3446466cfa2d8f8fbed65fe2409be3f139",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/models/embeddings.py",
+      "size_bytes": 6512,
+      "sha256": "86e69a617c6c856270850bdb3af75d7203d4dcbd832059001ec0c3bae24cbc63",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/models/encoder.py",
+      "size_bytes": 3845,
+      "sha256": "a08fea2b3ef5e32e258ee84e73ba5381607cd5bae1ad73d1d695371a8d464d04",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/preprocessing/__init__.py",
+      "size_bytes": 665,
+      "sha256": "3ef81273c160c81a12a282d4fcdf671337cae41ca8357297ab1bc630c717061b",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/preprocessing/labels.py",
+      "size_bytes": 7288,
+      "sha256": "662fc8de28785d8ee767d669c248df5bb3a924d8fb5a2ef76668ed5ce5232ec7",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/preprocessing/normalization.py",
+      "size_bytes": 1424,
+      "sha256": "87778f522dd4657d268263c354d60fb31bc8797cc87b44705acd814d7af88015",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/preprocessing/tokenizer.py",
+      "size_bytes": 3536,
+      "sha256": "d3b844b29b1302af45b4a327035473bb1b913b42679b847401416bfce0638b25",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/preprocessing/vocabulary.py",
+      "size_bytes": 9504,
+      "sha256": "54955fe3f3bc9a0a5767e54e9b4fc14b319f1bd5c1f38dc79059cab4e7a3aa19",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/__init__.py",
+      "size_bytes": 3869,
+      "sha256": "bce6925bfc9cc6f96594e6104d0eb67584c851df443e6475b348b6d780c3f765",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/checkpoints.py",
+      "size_bytes": 31444,
+      "sha256": "2ab019f47b5bf833693134a938b5881d86bf2619e7751fcfda09a7899caf95b8",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/config.py",
+      "size_bytes": 9020,
+      "sha256": "f74d9e87469e20ca915ea73c61a6832ed0f26e28858c41f1fcd2e292b50bbe4b",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/early_stopping.py",
+      "size_bytes": 6327,
+      "sha256": "15e3def0294248b7e895877b2d39cc05446df6d11b9d400e763b9e2c136c5200",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/engine.py",
+      "size_bytes": 15634,
+      "sha256": "8bd4312c8b9f5b4ba7fb6b85fc16e5dc90ae76e0b2eb6b2f0cd89f2b95859384",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/experiments.py",
+      "size_bytes": 30941,
+      "sha256": "c038c07a2e6d1ee190f3522608ec4f60c2243f8d303d7caf815aa8ff980f8ae0",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/pipeline.py",
+      "size_bytes": 24457,
+      "sha256": "14531eea6969e1d6ecc92deb8ff2e658ef70aae6d90627ac319ce6b73c706cd4",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/reproducibility.py",
+      "size_bytes": 13296,
+      "sha256": "b00e8ad36ea67fe7453bd30134d6d3f0b0187be804173b0f39f4e4bc22facbd5",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/runner.py",
+      "size_bytes": 14186,
+      "sha256": "e86602baa1bbfd7f8395fbd0e255ce313ce900b6d2c626130d5ddd9ba024793f",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/src/language_identification/training/state.py",
+      "size_bytes": 8660,
+      "sha256": "fd5e708feb31895ee954bd4de133b5a859417c8ad2c441b9b6917d5d0cf28c44",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "project/tests/test_fasttext_baseline.py",
+      "size_bytes": 12381,
+      "sha256": "3ea01af48e6d1b7cdce0ff05e17bf52fb7e37a0bc4fdd80b8e0772abb1b0a72a",
+      "kind": "local_working_tree"
+    },
+    {
+      "path": "provenance/base-main.bundle",
+      "size_bytes": 18087025,
+      "sha256": "7ddf48a0684c454d6da1f9a6de604625a96f75bd2ebd390f065df7ea00640864",
+      "kind": "genuine_base_git_bundle"
+    },
+    {
+      "path": "README_TRANSFER.md",
+      "size_bytes": 4024,
+      "sha256": "d22789519232c504511653ebcbb722782fcf52c0516690929a8a921a25c75de9",
+      "kind": "transfer_instructions"
+    }
+  ]
+}

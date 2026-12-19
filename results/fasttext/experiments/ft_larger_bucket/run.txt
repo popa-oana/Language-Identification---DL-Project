@@ -1,0 +1,12 @@
+Read 0M words
+Number of words:  7
+Number of labels: 2
+Progress: 100.0% words/sec/thread: 2076411 lr:  0.000000 avg.loss:  0.693429 ETA:   0h 0m 0s
+Native synthetic smoke check passed.
+Verified development: 94224 training, 23276 validation.
+Training candidate ft_larger_bucket.
+Read 1M wordsRead 2M wordsRead 3M wordsRead 4M wordsRead 4M words
+Number of words:  1414164
+Number of labels: 235
+Progress: 100.0% words/sec/thread:  245520 lr:  0.000000 avg.loss:  0.582947 ETA:   0h 0m 0s
+Completed ft_larger_bucket: accuracy=0.94075443, macro_f1=0.94177962

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "stage": "6.13",
+  "base_git_head": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+  "external_files": {
+    "Stage-6.12-FastText-Candidate-Audit.zip": {
+      "filename": "Stage-6.12-FastText-Candidate-Audit.zip",
+      "size_bytes": 1259294650,
+      "sha256": "76aa7e378c8145d57cec87439ace5698b6525f5950d75297ae50776f129db480",
+      "sidecar": {
+        "filename": "Stage-6.12-FastText-Candidate-Audit.zip.sha256",
+        "size_bytes": 106,
+        "sha256": "da3ef0bdada36b73bc9d8493f32b6466b5ffb0700c5be1eb47c2909fccbed9b2"
+      }
+    },
+    "Stage-6.12-FastText-Candidate-Compact-Audit.zip": {
+      "filename": "Stage-6.12-FastText-Candidate-Compact-Audit.zip",
+      "size_bytes": 747528,
+      "sha256": "8ff9ba849159ac80baf265669cc14636cf727c223dc07ef02e84240dc3f54835",
+      "sidecar": {
+        "filename": "Stage-6.12-FastText-Candidate-Compact-Audit.zip.sha256",
+        "size_bytes": 114,
+        "sha256": "68b8ffbaff5ba46919a9d0decf7c516b1e81104b682947cbba73f6c4bbd6a24a"
+      }
+    },
+    "Stage-6.12-FastText-Preflight-NativeFix-Audit.zip": {
+      "filename": "Stage-6.12-FastText-Preflight-NativeFix-Audit.zip",
+      "size_bytes": 148065,
+      "sha256": "a504e3a8e8a25c2b2b8fc0d5b4b25b606f6352725c886d7763d99c1224bc073a",
+      "sidecar": {
+        "filename": "Stage-6.12-FastText-Preflight-NativeFix-Audit.zip.sha256",
+        "size_bytes": 116,
+        "sha256": "d77a8850cde246e966d798da5f645604e03fae217926a2f34e5d7915340265a3"
+      }
+    },
+    "fasttext-0.9.3-cp313-cp313-linux_x86_64.whl": {
+      "filename": "fasttext-0.9.3-cp313-cp313-linux_x86_64.whl",
+      "size_bytes": 4712604,
+      "sha256": "1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41"
+    },
+    "Stage-6.12-FastText-Kaggle.ipynb": {
+      "filename": "Stage-6.12-FastText-Kaggle.ipynb",
+      "size_bytes": 63228,
+      "sha256": "056b4b926c987546a109e387e96d9390d5a78601733f006593ee0c1359d470c9"
+    },
+    "Stage-6.12-FastText-Kaggle-Transfer.zip": {
+      "filename": "Stage-6.12-FastText-Kaggle-Transfer.zip",
+      "size_bytes": 24179001,
+      "sha256": "ad6c1c3e9828c3ffc5164ff79bac741e693ea30211a1b6b5d85c6bd6ae02fe5c"
+    }
+  },
+  "full_inventory_verified": 67,
+  "compact_inventory_verified": 64,
+  "native_preflight_inventory_verified": 33,
+  "compact_model_exclusions_verified": 3,
+  "candidate_integrity_entries_verified": 27,
+  "wheel_record_entries_verified": 13,
+  "native_binding_sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64",
+  "native_binding_size_bytes": 14652032,
+  "native_patch_sha256": "dc1ad1c1c4db59a7a03c8b9125803c4b9925891f41d2996eb2ca9a2ba5c914ea",
+  "source_payload_files_matched": 57,
+  "candidate_source_files_matched": 38,
+  "native_test_xml_checks": {
+    "fasttext_tests_initial_failed.xml": {
+      "collected": 53,
+      "passed": 52,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "fasttext_tests.xml": {
+      "collected": 53,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "native_fixed_tests_0.xml": {
+      "collected": 53,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "native_fixed_tests_165.xml": {
+      "collected": 53,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "validation_prediction_records_verified": 69828,
+  "confusion_cells_verified": 165675,
+  "per_class_rows_verified": 705,
+  "development_counts": {
+    "train": 94224,
+    "validation": 23276,
+    "classes": 235,
+    "normalized_hash_groups_crossing_partitions": 0
+  },
+  "candidate_results": [
+    {
+      "candidate": "ft_base",
+      "validation_samples": 23276,
+      "correct_predictions": 21916,
+      "accuracy": 0.9415707166179756,
+      "macro_f1": 0.9427522076654887,
+      "macro_precision": 0.94602393932296,
+      "macro_recall": 0.9414195406797774,
+      "weighted_f1": 0.9430206277514256,
+      "training_seconds": 464.57567928100025,
+      "model_size_bytes": 446658875,
+      "model_sha256": "e24f3d11a2d777b8f592640a5191c014a4aeea2c2be2b2cf1b81783e8f813b19",
+      "configuration": {
+        "bucket": 200000,
+        "dim": 64,
+        "epoch": 25,
+        "loss": "softmax",
+        "lr": 0.3,
+        "maxn": 5,
+        "minn": 2,
+        "seed": 42,
+        "thread": 1,
+        "wordNgrams": 1
+      }
+    },
+    {
+      "candidate": "ft_word_bigram",
+      "validation_samples": 23276,
+      "correct_predictions": 21898,
+      "accuracy": 0.9407973878673311,
+      "macro_f1": 0.9419965550004756,
+      "macro_precision": 0.945234695295103,
+      "macro_recall": 0.9406496283805513,
+      "weighted_f1": 0.9422770769892302,
+      "training_seconds": 454.458568001,
+      "model_size_bytes": 446658875,
+      "model_sha256": "e58530cc97c59d51fcb451a2a52e7438e53de4831112f0c212c82ffc61989c92",
+      "configuration": {
+        "bucket": 200000,
+        "dim": 64,
+        "epoch": 25,
+        "loss": "softmax",
+        "lr": 0.3,
+        "maxn": 5,
+        "minn": 2,
+        "seed": 42,
+        "thread": 1,
+        "wordNgrams": 2
+      }
+    },
+    {
+      "candidate": "ft_larger_bucket",
+      "validation_samples": 23276,
+      "correct_predictions": 21897,
+      "accuracy": 0.940754425158962,
+      "macro_f1": 0.9417796169534745,
+      "macro_precision": 0.9449059293647465,
+      "macro_recall": 0.9406290781706848,
+      "weighted_f1": 0.9420768242296839,
+      "training_seconds": 466.87497200000007,
+      "model_size_bytes": 523458875,
+      "model_sha256": "2ceb7843d31eb5cc34ca4189a4a1b7116908e6d4d5d7ba71fa019730a6df4df2",
+      "configuration": {
+        "bucket": 500000,
+        "dim": 64,
+        "epoch": 25,
+        "loss": "softmax",
+        "lr": 0.3,
+        "maxn": 5,
+        "minn": 2,
+        "seed": 42,
+        "thread": 1,
+        "wordNgrams": 1
+      }
+    }
+  ],
+  "official_test_used": false,
+  "model_binary_verification": "SHA-256 and size of streamed archive members; no deserialization or inference",
+  "raw_source_verification": "Recorded Kaggle fingerprints checked against preserved provenance; raw source files not available locally.",
+  "source_member_mapping_rows": 168,
+  "source_aggregate_tables": [
+    "tables/candidate_summary.csv",
+    "tables/model_inventory.csv",
+    "tables/per_language_validation.csv"
+  ],
+  "selected_candidate": "ft_base",
+  "candidate_configurations_changed": false,
+  "selection_approved_by_owner": true,
+  "retained_original_evidence_files": 43,
+  "retained_original_archive_inventories": 3,
+  "retained_original_files_total": 46
+}

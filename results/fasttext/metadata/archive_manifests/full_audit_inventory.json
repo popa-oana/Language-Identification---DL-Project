@@ -1,0 +1,344 @@
+{
+  "stage": "6.12",
+  "status": "completed",
+  "package_sha256": "ad6c1c3e9828c3ffc5164ff79bac741e693ea30211a1b6b5d85c6bd6ae02fe5c",
+  "artifact_count": 67,
+  "created_at_utc": "2026-12-18T21:03:13.269829+00:00",
+  "artifacts": [
+    {
+      "path": "audit/archive_provenance.json",
+      "size_bytes": 383,
+      "sha256": "2f21461a5881d5d5cdc16f20915826855387c259bda22b6651213ad555592ec8"
+    },
+    {
+      "path": "audit/binding_import.log",
+      "size_bytes": 851,
+      "sha256": "91c4cb35f113a756093addc674ddbd27ab9b16c09f16af5d2fc106eba59bd094"
+    },
+    {
+      "path": "audit/candidate_audit_status.json",
+      "size_bytes": 1074,
+      "sha256": "6d9a237665ac00e2b294cb2c9b6c43cbe40572a51b5431b9d8529fc373c753a7"
+    },
+    {
+      "path": "audit/code_verification.json",
+      "size_bytes": 1454,
+      "sha256": "d110e5b48b89a6430abd0a8bb74628669d90d89276c26c97714320fd3fb30123"
+    },
+    {
+      "path": "audit/compiler.log",
+      "size_bytes": 246,
+      "sha256": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8"
+    },
+    {
+      "path": "audit/development_preflight.json",
+      "size_bytes": 10699,
+      "sha256": "01dfeefd200b25aa456c1265858289ab3ed95a5ae84c23ce3cdd87eac84525c0"
+    },
+    {
+      "path": "audit/development_preflight.log",
+      "size_bytes": 42,
+      "sha256": "82b5f20d0d2edf4676812f088b5aa58f4172be158e6f3f893759036ab32c0d69"
+    },
+    {
+      "path": "audit/environment_after.txt",
+      "size_bytes": 16569,
+      "sha256": "0be498cd31ebf3434c825850348d3ca907f80b79c01f354f8068dc018010e12e"
+    },
+    {
+      "path": "audit/environment_before.txt",
+      "size_bytes": 16569,
+      "sha256": "0be498cd31ebf3434c825850348d3ca907f80b79c01f354f8068dc018010e12e"
+    },
+    {
+      "path": "audit/fasttext_hashed_requirements.txt",
+      "size_bytes": 95,
+      "sha256": "6b70355518fb3e2ad895fa4738bec2f07ad82e1d6c2a2aa0c0d3cd78ddcb0ddd"
+    },
+    {
+      "path": "audit/fasttext_install.log",
+      "size_bytes": 494187,
+      "sha256": "117e9b8c963349b8202b23f0259b618efb13b07d07df1a488c9b37d6fc260e32"
+    },
+    {
+      "path": "audit/fasttext_install_report.json",
+      "size_bytes": 18346,
+      "sha256": "a6f1381dbf0a9897ee89f3c0f50674126f5d3062b1f82bf9e65ca4767f4a60ba"
+    },
+    {
+      "path": "audit/fasttext_tests.log",
+      "size_bytes": 184,
+      "sha256": "4e3546f308dd05f1751939ad1d52f40afba809aae278fe20faad908f2d423d58"
+    },
+    {
+      "path": "audit/fasttext_tests.xml",
+      "size_bytes": 24461,
+      "sha256": "bc663ff3c80a9858c0c89f7ab9dd2bc65f6a0ec09f1ab37f1381cd525de955ab"
+    },
+    {
+      "path": "audit/fasttext_tests_initial_failed.log",
+      "size_bytes": 3853,
+      "sha256": "a3089979951a9f517e5a913964453645d4e9564e7996ebfab18ad61881aada5e"
+    },
+    {
+      "path": "audit/fasttext_tests_initial_failed.xml",
+      "size_bytes": 27740,
+      "sha256": "288183c08f6da21b909488e8e965943ad8aced32040c5ac40ad1d4bc840df0cb"
+    },
+    {
+      "path": "audit/ft_base_cli.log",
+      "size_bytes": 164,
+      "sha256": "eee38d55823b7a81a9490a3bdad6820182bfaa48c36ea040d79dff8f9576c741"
+    },
+    {
+      "path": "audit/ft_larger_bucket_cli.log",
+      "size_bytes": 191,
+      "sha256": "b8c416e2de50ed9d4610de2f65d0636c27b9f4a1c7cac39c82cc00980e4cb196"
+    },
+    {
+      "path": "audit/ft_word_bigram_cli.log",
+      "size_bytes": 185,
+      "sha256": "69bcb2b141c8b8fe69fb647700a2a182a61b616e0bd49eab90407eb425c9fd84"
+    },
+    {
+      "path": "audit/git_restore.log",
+      "size_bytes": 62,
+      "sha256": "a93037625e4a8c5d7ae01db9c4b7dc406542b468b52444a70e78432449e5c27e"
+    },
+    {
+      "path": "audit/native_fixed_build.log",
+      "size_bytes": 903,
+      "sha256": "e3bc9ca28fa5bba1b70927db5cdf9e99a67a1c217698be10076a6e97c082ce69"
+    },
+    {
+      "path": "audit/native_fixed_initialization_probe.json",
+      "size_bytes": 753,
+      "sha256": "ca1201e19a6cc67f1e8c1d23a063adbd38236313dc53765defffa8795888d1de"
+    },
+    {
+      "path": "audit/native_fixed_install.log",
+      "size_bytes": 184,
+      "sha256": "4ae19f304d93a4aa4553cf7c71d83741378c65d3386cd00312aa67c63e698342"
+    },
+    {
+      "path": "audit/native_fixed_test_gate.json",
+      "size_bytes": 693,
+      "sha256": "fcafaf9df5777e98484539dc1fe08df26fccc3443a77cfa1b58a29c1637d917b"
+    },
+    {
+      "path": "audit/native_fixed_tests_0.log",
+      "size_bytes": 190,
+      "sha256": "34a12687d3fbb9e2c6c8b86bb7dafbb81e2f62d0dbe454d5f476d5776c01a877"
+    },
+    {
+      "path": "audit/native_fixed_tests_0.xml",
+      "size_bytes": 24461,
+      "sha256": "79ba43a8833aa392d30c4bddef86a12ef3c349dbfb47f43d6796e9d391f98f78"
+    },
+    {
+      "path": "audit/native_fixed_tests_165.log",
+      "size_bytes": 192,
+      "sha256": "83a01a88acd9f482bdcd730be7af2174e8d5861fa7240a760f9784b252cf223e"
+    },
+    {
+      "path": "audit/native_fixed_tests_165.xml",
+      "size_bytes": 24461,
+      "sha256": "3fab81da62283be732a14f92651ed5a03fdc301d564bea9446a6a2781c76a2ad"
+    },
+    {
+      "path": "audit/native_initialization_fix.diff",
+      "size_bytes": 1361,
+      "sha256": "dc1ad1c1c4db59a7a03c8b9125803c4b9925891f41d2996eb2ca9a2ba5c914ea"
+    },
+    {
+      "path": "audit/runtime_after.json",
+      "size_bytes": 851,
+      "sha256": "91c4cb35f113a756093addc674ddbd27ab9b16c09f16af5d2fc106eba59bd094"
+    },
+    {
+      "path": "audit/runtime_before.json",
+      "size_bytes": 455,
+      "sha256": "27e0380e8591b83c6c109e7d9b5da98f30ef6e0e10b226673034fb8bdd9ede99"
+    },
+    {
+      "path": "audit/runtime_imports.log",
+      "size_bytes": 66,
+      "sha256": "a567f7af0842a86824d247f391556056c1ef250d8e1d5cdd1a5a1c9c6c95f10d"
+    },
+    {
+      "path": "audit/smoke_check_patch.json",
+      "size_bytes": 521,
+      "sha256": "1a61aedbe866417e1038ae5b4fe4d5925b313710867d130a60a2e22a80851adc"
+    },
+    {
+      "path": "audit/smoke_check_restore.json",
+      "size_bytes": 329,
+      "sha256": "6429a7552e883e716b2a85dc20e6e8d4ea2c7cb2ffea653b156dd9bcfd5d81b4"
+    },
+    {
+      "path": "audit/synthetic_test_gate.json",
+      "size_bytes": 121,
+      "sha256": "b1d0f4d3bf0c5a66132daa2fc2c9edf1703cc91613d07962b7b484a6d5cf15cb"
+    },
+    {
+      "path": "audit/transfer_manifest.json",
+      "size_bytes": 14102,
+      "sha256": "f9dbe4b0120d6e82d9b7f6260d29002de9a5c12079725bf87568bf06d83f4030"
+    },
+    {
+      "path": "audit/transfer_zip_verification.json",
+      "size_bytes": 275,
+      "sha256": "373f207e319260684d4b63341cd533b09b97c522a11df60b5783310d037d6325"
+    },
+    {
+      "path": "runs/ft_base/configuration.json",
+      "size_bytes": 10919,
+      "sha256": "47ceb63f02629e10e5e128d359098e899de061dc70028641e092450aef2cba73"
+    },
+    {
+      "path": "runs/ft_base/data_provenance.json",
+      "size_bytes": 10769,
+      "sha256": "0c3d5ce3a8f1e8a1f4c798a2620d3918c9517588b42f687c69c20f1a1639b70e"
+    },
+    {
+      "path": "runs/ft_base/effective_arguments.json",
+      "size_bytes": 159,
+      "sha256": "bd70ba45c31341dda2ed6181f6efecf5b6f59cb710babcf86c965d76ff210312"
+    },
+    {
+      "path": "runs/ft_base/integrity_manifest.json",
+      "size_bytes": 2333,
+      "sha256": "91474056d60040aaa1e4dcb4b8c6af9b38a186c175e922ed6352552dbbd791b3"
+    },
+    {
+      "path": "runs/ft_base/label_encoder.json",
+      "size_bytes": 2655,
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c"
+    },
+    {
+      "path": "runs/ft_base/model.bin",
+      "size_bytes": 446658875,
+      "sha256": "e24f3d11a2d777b8f592640a5191c014a4aeea2c2be2b2cf1b81783e8f813b19"
+    },
+    {
+      "path": "runs/ft_base/run.log",
+      "size_bytes": 543,
+      "sha256": "f8e4a12a3538cc88c2b868f22252fb7d146d1d82c54907f66abffd09b99aa4ab"
+    },
+    {
+      "path": "runs/ft_base/summary.json",
+      "size_bytes": 475,
+      "sha256": "3e2cc698aef5186656532e23eb794b97d0393709336ce5d0b3a9867f509761ff"
+    },
+    {
+      "path": "runs/ft_base/validation_metrics.json",
+      "size_bytes": 556588,
+      "sha256": "0b14a20c58a6a350bb02fb0c6f38d1d50814d9e6d44d8b4f4cdb667c74ff5aa6"
+    },
+    {
+      "path": "runs/ft_base/validation_predictions.csv",
+      "size_bytes": 654042,
+      "sha256": "3eaef8bca2941ce9ab8451abe2b116e6fedcf23061d496747a87ab4db2428c91"
+    },
+    {
+      "path": "runs/ft_word_bigram/configuration.json",
+      "size_bytes": 10926,
+      "sha256": "12f94399dd15fe321acfabd590866c7f268624e805bb7f7be2fb00686302259a"
+    },
+    {
+      "path": "runs/ft_word_bigram/data_provenance.json",
+      "size_bytes": 10783,
+      "sha256": "16d92e631e8342a31c66f2fc43b480e7ca3fe76bd3ebd0d632b709aac2968299"
+    },
+    {
+      "path": "runs/ft_word_bigram/effective_arguments.json",
+      "size_bytes": 159,
+      "sha256": "dba4b51da9973de5f02856adf7eebe80c2c774022f509ee6aa169b1c50ff99fc"
+    },
+    {
+      "path": "runs/ft_word_bigram/integrity_manifest.json",
+      "size_bytes": 2396,
+      "sha256": "79d561c094afb1c2a9931da01885fed6f50c93bec49b2aadffa1f0e0e9225c88"
+    },
+    {
+      "path": "runs/ft_word_bigram/label_encoder.json",
+      "size_bytes": 2655,
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c"
+    },
+    {
+      "path": "runs/ft_word_bigram/model.bin",
+      "size_bytes": 446658875,
+      "sha256": "e58530cc97c59d51fcb451a2a52e7438e53de4831112f0c212c82ffc61989c92"
+    },
+    {
+      "path": "runs/ft_word_bigram/run.log",
+      "size_bytes": 557,
+      "sha256": "0a5d4769eea3363115af8d359e0283892d29c58e063c23984baa192caa8713c6"
+    },
+    {
+      "path": "runs/ft_word_bigram/summary.json",
+      "size_bytes": 484,
+      "sha256": "6ad355b17f1c04d3814e6bee1c4d726b14cfc524aa0e150e2ca95aff8dee9ebf"
+    },
+    {
+      "path": "runs/ft_word_bigram/validation_metrics.json",
+      "size_bytes": 556574,
+      "sha256": "bae8a5b2c489c6e278748aeefcb62472a316c56d85e1d2e852980bf26ac5c80e"
+    },
+    {
+      "path": "runs/ft_word_bigram/validation_predictions.csv",
+      "size_bytes": 654035,
+      "sha256": "2f42a770ed9286377e25760b262331a1d0c3661124f31e0f94301e0c42d87e3f"
+    },
+    {
+      "path": "runs/ft_larger_bucket/configuration.json",
+      "size_bytes": 10928,
+      "sha256": "f9de752b19677a9e14c55ac1f8294eaaf08f96d9371a9dbc78762e67903b5bae"
+    },
+    {
+      "path": "runs/ft_larger_bucket/data_provenance.json",
+      "size_bytes": 10787,
+      "sha256": "3ffb2e02ec37dc3a244aa5a378018a9192023f7493777c6616517d9262ad566a"
+    },
+    {
+      "path": "runs/ft_larger_bucket/effective_arguments.json",
+      "size_bytes": 159,
+      "sha256": "3006bff9f2762b586bf9692d9df346e16ccc3962e20220e4424f427a2d465470"
+    },
+    {
+      "path": "runs/ft_larger_bucket/integrity_manifest.json",
+      "size_bytes": 2414,
+      "sha256": "d4cb44711df2ab95384704999aa63fb74461b4c542897e29c1924cf432dd1e3a"
+    },
+    {
+      "path": "runs/ft_larger_bucket/label_encoder.json",
+      "size_bytes": 2655,
+      "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c"
+    },
+    {
+      "path": "runs/ft_larger_bucket/model.bin",
+      "size_bytes": 523458875,
+      "sha256": "2ceb7843d31eb5cc34ca4189a4a1b7116908e6d4d5d7ba71fa019730a6df4df2"
+    },
+    {
+      "path": "runs/ft_larger_bucket/run.log",
+      "size_bytes": 561,
+      "sha256": "f42e3906a46b0ca4b5208dd4371016779e154ed50e8ea00c1694d0bd3f871e94"
+    },
+    {
+      "path": "runs/ft_larger_bucket/summary.json",
+      "size_bytes": 492,
+      "sha256": "750ab6edd590b636c4eada4ca62b78315c725cbf0d38e432f97e624d3c011e09"
+    },
+    {
+      "path": "runs/ft_larger_bucket/validation_metrics.json",
+      "size_bytes": 556705,
+      "sha256": "02a395e56ceffed084035f71dd4ad7ed939506802f0379fc9286fba7b07bd53f"
+    },
+    {
+      "path": "runs/ft_larger_bucket/validation_predictions.csv",
+      "size_bytes": 654051,
+      "sha256": "a7d38c2611939108a7bcaf47cd6a0dee4cd95d48ccf7d647b934408405cb44cd"
+    }
+  ]
+}

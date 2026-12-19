@@ -1,0 +1,91 @@
+....................................................F                    [100%]
+=================================== FAILURES ===================================
+__________________ test_native_save_load_and_reserved_tokens ___________________
+
+    def test_native_save_load_and_reserved_tokens():
+        pytest.importorskip("fasttext", reason="Optional native FastText binding is not installed")
+>       native_smoke_check(load_backend())
+
+tests/test_fasttext_baseline.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/language_identification/baselines/fasttext_runner.py:164: in native_smoke_check
+    model = backend.train_supervised(input=str(corpus), **config.arguments())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kargs = ()
+kwargs = {'autotuneValidationFile': '', 'bucket': 100, 'dim': 8, 'epoch': 5, ...}
+supervised_default = {'autotuneDuration': 300, 'autotuneMetric': 'f1', 'autotuneModelSize': '', 'autotunePredictions': 1, ...}
+arg_names = ['input', 'lr', 'dim', 'ws', 'epoch', 'minCount', ...]
+args = {'autotuneDuration': 300, 'autotuneMetric': 'f1', 'autotuneModelSize': '', 'autotunePredictions': 1, ...}
+manually_set_args = {'autotuneValidationFile', 'bucket', 'dim', 'epoch', 'input', 'label', ...}
+a = <fasttext_pybind.args object at 0x79e212f03830>
+ft = <fasttext.FastText._FastText object at 0x79e210722a50>
+
+    def train_supervised(*kargs, **kwargs):
+        """
+        Train a supervised model and return a model object.
+    
+        input must be a filepath. The input text does not need to be tokenized
+        as per the tokenize function, but it must be preprocessed and encoded
+        as UTF-8. You might want to consult standard preprocessing scripts such
+        as tokenizer.perl mentioned here: http://www.statmt.org/wmt07/baseline.html
+    
+        The input file must must contain at least one label per line. For an
+        example consult the example datasets which are part of the fastText
+        repository such as the dataset pulled by classification-example.sh.
+        """
+        supervised_default = unsupervised_default.copy()
+        supervised_default.update(
+            {
+                "lr": 0.1,
+                "minCount": 1,
+                "minn": 0,
+                "maxn": 0,
+                "loss": "softmax",
+                "model": "supervised",
+            }
+        )
+    
+        arg_names = [
+            "input",
+            "lr",
+            "dim",
+            "ws",
+            "epoch",
+            "minCount",
+            "minCountLabel",
+            "minn",
+            "maxn",
+            "neg",
+            "wordNgrams",
+            "loss",
+            "bucket",
+            "thread",
+            "lrUpdateRate",
+            "t",
+            "label",
+            "verbose",
+            "pretrainedVectors",
+            "seed",
+            "autotuneValidationFile",
+            "autotuneMetric",
+            "autotunePredictions",
+            "autotuneDuration",
+            "autotuneModelSize",
+        ]
+        args, manually_set_args = read_args(kargs, kwargs, arg_names, supervised_default)
+        a = _build_args(args, manually_set_args)
+        ft = _FastText(args=a)
+>       fasttext.train(ft.f, a)
+E       RuntimeError: Encountered NaN.
+
+../native_fasttext/fasttext/FastText.py:560: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+Read 0M words
+Number of words:  7
+Number of labels: 2
+- generated xml file: /kaggle/working/stage-6.12-fasttext/audit/fasttext_tests.xml -
+=========================== short test summary info ============================
+FAILED tests/test_fasttext_baseline.py::test_native_save_load_and_reserved_tokens
+1 failed, 52 passed in 0.47s

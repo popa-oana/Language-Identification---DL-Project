@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "artifact_count": 56,
+  "scope": "Files physically retained under results/fasttext; this manifest excludes itself.",
+  "artifacts": [
+    {
+      "path": "experiments/ft_base/configuration.json",
+      "size_bytes": 10919,
+      "sha256": "47ceb63f02629e10e5e128d359098e899de061dc70028641e092450aef2cba73"
+    },
+    {
+      "path": "experiments/ft_base/data_provenance.json",
+      "size_bytes": 10769,
+      "sha256": "0c3d5ce3a8f1e8a1f4c798a2620d3918c9517588b42f687c69c20f1a1639b70e"
+    },
+    {
+      "path": "experiments/ft_base/effective_arguments.json",
+      "size_bytes": 159,
+      "sha256": "bd70ba45c31341dda2ed6181f6efecf5b6f59cb710babcf86c965d76ff210312"
+    },
+    {
+      "path": "experiments/ft_base/integrity_manifest.json",
+      "size_bytes": 2333,
+      "sha256": "91474056d60040aaa1e4dcb4b8c6af9b38a186c175e922ed6352552dbbd791b3"
+    },
+    {
+      "path": "experiments/ft_base/run.txt",
+      "size_bytes": 543,
+      "sha256": "f8e4a12a3538cc88c2b868f22252fb7d146d1d82c54907f66abffd09b99aa4ab"
+    },
+    {
+      "path": "experiments/ft_base/summary.json",
+      "size_bytes": 475,
+      "sha256": "3e2cc698aef5186656532e23eb794b97d0393709336ce5d0b3a9867f509761ff"
+    },
+    {
+      "path": "experiments/ft_base/validation_metrics.json",
+      "size_bytes": 556588,
+      "sha256": "0b14a20c58a6a350bb02fb0c6f38d1d50814d9e6d44d8b4f4cdb667c74ff5aa6"
+    },
+    {
+      "path": "experiments/ft_larger_bucket/configuration.json",
+      "size_bytes": 10928,
+      "sha256": "f9de752b19677a9e14c55ac1f8294eaaf08f96d9371a9dbc78762e67903b5bae"
+    },
+    {
+      "path": "experiments/ft_larger_bucket/data_provenance.json",
+      "size_bytes": 10787,
+      "sha256": "3ffb2e02ec37dc3a244aa5a378018a9192023f7493777c6616517d9262ad566a"
+    },
+    {
+      "path": "experiments/ft_larger_bucket/effective_arguments.json",
+      "size_bytes": 159,
+      "sha256": "3006bff9f2762b586bf9692d9df346e16ccc3962e20220e4424f427a2d465470"
+    },
+    {
+      "path": "experiments/ft_larger_bucket/integrity_manifest.json",
+      "size_bytes": 2414,
+      "sha256": "d4cb44711df2ab95384704999aa63fb74461b4c542897e29c1924cf432dd1e3a"
+    },
+    {
+      "path": "experiments/ft_larger_bucket/run.txt",
+      "size_bytes": 561,
+      "sha256": "f42e3906a46b0ca4b5208dd4371016779e154ed50e8ea00c1694d0bd3f871e94"
+    },
+    {
+      "path": "experiments/ft_larger_bucket/summary.json",
+      "size_bytes": 492,
+      "sha256": "750ab6edd590b636c4eada4ca62b78315c725cbf0d38e432f97e624d3c011e09"
+    },
+    {
+      "path": "experiments/ft_larger_bucket/validation_metrics.json",
+      "size_bytes": 556705,
+      "sha256": "02a395e56ceffed084035f71dd4ad7ed939506802f0379fc9286fba7b07bd53f"
+    },
+    {
+      "path": "experiments/ft_word_bigram/configuration.json",
+      "size_bytes": 10926,
+      "sha256": "12f94399dd15fe321acfabd590866c7f268624e805bb7f7be2fb00686302259a"
+    },
+    {
+      "path": "experiments/ft_word_bigram/data_provenance.json",
+      "size_bytes": 10783,
+      "sha256": "16d92e631e8342a31c66f2fc43b480e7ca3fe76bd3ebd0d632b709aac2968299"
+    },
+    {
+      "path": "experiments/ft_word_bigram/effective_arguments.json",
+      "size_bytes": 159,
+      "sha256": "dba4b51da9973de5f02856adf7eebe80c2c774022f509ee6aa169b1c50ff99fc"
+    },
+    {
+      "path": "experiments/ft_word_bigram/integrity_manifest.json",
+      "size_bytes": 2396,
+      "sha256": "79d561c094afb1c2a9931da01885fed6f50c93bec49b2aadffa1f0e0e9225c88"
+    },
+    {
+      "path": "experiments/ft_word_bigram/run.txt",
+      "size_bytes": 557,
+      "sha256": "0a5d4769eea3363115af8d359e0283892d29c58e063c23984baa192caa8713c6"
+    },
+    {
+      "path": "experiments/ft_word_bigram/summary.json",
+      "size_bytes": 484,
+      "sha256": "6ad355b17f1c04d3814e6bee1c4d726b14cfc524aa0e150e2ca95aff8dee9ebf"
+    },
+    {
+      "path": "experiments/ft_word_bigram/validation_metrics.json",
+      "size_bytes": 556574,
+      "sha256": "bae8a5b2c489c6e278748aeefcb62472a316c56d85e1d2e852980bf26ac5c80e"
+    },
+    {
+      "path": "metadata/archive_manifests/compact_audit_inventory.json",
+      "size_bytes": 11746,
+      "sha256": "149aa9b5b983d84afc32303fdd649529afa812f626b2dcb7b0e2eb3673973bd4"
+    },
+    {
+      "path": "metadata/archive_manifests/full_audit_inventory.json",
+      "size_bytes": 11809,
+      "sha256": "be48e5ca7daab0a810917e7bdb8cbd6cc3559d46d5dcfce0afd89ac6b82db066"
+    },
+    {
+      "path": "metadata/archive_manifests/native_fix_preflight_inventory.json",
+      "size_bytes": 5844,
+      "sha256": "275d05a6e0ef04d26aaa550bd372e67c3db3169e87714ff95514e4ff3912dbc0"
+    },
+    {
+      "path": "metadata/audit/archive_provenance.json",
+      "size_bytes": 383,
+      "sha256": "2f21461a5881d5d5cdc16f20915826855387c259bda22b6651213ad555592ec8"
+    },
+    {
+      "path": "metadata/audit/candidate_audit_status.json",
+      "size_bytes": 1074,
+      "sha256": "6d9a237665ac00e2b294cb2c9b6c43cbe40572a51b5431b9d8529fc373c753a7"
+    },
+    {
+      "path": "metadata/audit/code_verification.json",
+      "size_bytes": 1454,
+      "sha256": "d110e5b48b89a6430abd0a8bb74628669d90d89276c26c97714320fd3fb30123"
+    },
+    {
+      "path": "metadata/audit/compiler.txt",
+      "size_bytes": 246,
+      "sha256": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8"
+    },
+    {
+      "path": "metadata/audit/development_preflight.json",
+      "size_bytes": 10699,
+      "sha256": "01dfeefd200b25aa456c1265858289ab3ed95a5ae84c23ce3cdd87eac84525c0"
+    },
+    {
+      "path": "metadata/audit/fasttext_hashed_requirements.txt",
+      "size_bytes": 95,
+      "sha256": "6b70355518fb3e2ad895fa4738bec2f07ad82e1d6c2a2aa0c0d3cd78ddcb0ddd"
+    },
+    {
+      "path": "metadata/audit/fasttext_tests.txt",
+      "size_bytes": 184,
+      "sha256": "4e3546f308dd05f1751939ad1d52f40afba809aae278fe20faad908f2d423d58"
+    },
+    {
+      "path": "metadata/audit/fasttext_tests_initial_failed.txt",
+      "size_bytes": 3853,
+      "sha256": "a3089979951a9f517e5a913964453645d4e9564e7996ebfab18ad61881aada5e"
+    },
+    {
+      "path": "metadata/audit/native_fixed_build.txt",
+      "size_bytes": 903,
+      "sha256": "e3bc9ca28fa5bba1b70927db5cdf9e99a67a1c217698be10076a6e97c082ce69"
+    },
+    {
+      "path": "metadata/audit/native_fixed_initialization_probe.json",
+      "size_bytes": 753,
+      "sha256": "ca1201e19a6cc67f1e8c1d23a063adbd38236313dc53765defffa8795888d1de"
+    },
+    {
+      "path": "metadata/audit/native_fixed_install.txt",
+      "size_bytes": 184,
+      "sha256": "4ae19f304d93a4aa4553cf7c71d83741378c65d3386cd00312aa67c63e698342"
+    },
+    {
+      "path": "metadata/audit/native_fixed_test_gate.json",
+      "size_bytes": 693,
+      "sha256": "fcafaf9df5777e98484539dc1fe08df26fccc3443a77cfa1b58a29c1637d917b"
+    },
+    {
+      "path": "metadata/audit/native_fixed_tests_0.txt",
+      "size_bytes": 190,
+      "sha256": "34a12687d3fbb9e2c6c8b86bb7dafbb81e2f62d0dbe454d5f476d5776c01a877"
+    },
+    {
+      "path": "metadata/audit/native_fixed_tests_165.txt",
+      "size_bytes": 192,
+      "sha256": "83a01a88acd9f482bdcd730be7af2174e8d5861fa7240a760f9784b252cf223e"
+    },
+    {
+      "path": "metadata/audit/native_initialization_fix.diff",
+      "size_bytes": 1361,
+      "sha256": "dc1ad1c1c4db59a7a03c8b9125803c4b9925891f41d2996eb2ca9a2ba5c914ea"
+    },
+    {
+      "path": "metadata/audit/runtime_after.json",
+      "size_bytes": 851,
+      "sha256": "91c4cb35f113a756093addc674ddbd27ab9b16c09f16af5d2fc106eba59bd094"
+    },
+    {
+      "path": "metadata/audit/runtime_before.json",
+      "size_bytes": 455,
+      "sha256": "27e0380e8591b83c6c109e7d9b5da98f30ef6e0e10b226673034fb8bdd9ede99"
+    },
+    {
+      "path": "metadata/audit/smoke_check_patch.json",
+      "size_bytes": 521,
+      "sha256": "1a61aedbe866417e1038ae5b4fe4d5925b313710867d130a60a2e22a80851adc"
+    },
+    {
+      "path": "metadata/audit/smoke_check_restore.json",
+      "size_bytes": 329,
+      "sha256": "6429a7552e883e716b2a85dc20e6e8d4ea2c7cb2ffea653b156dd9bcfd5d81b4"
+    },
+    {
+      "path": "metadata/audit/synthetic_test_gate.json",
+      "size_bytes": 121,
+      "sha256": "b1d0f4d3bf0c5a66132daa2fc2c9edf1703cc91613d07962b7b484a6d5cf15cb"
+    },
+    {
+      "path": "metadata/audit/transfer_manifest.json",
+      "size_bytes": 14102,
+      "sha256": "f9dbe4b0120d6e82d9b7f6260d29002de9a5c12079725bf87568bf06d83f4030"
+    },
+    {
+      "path": "metadata/audit/transfer_zip_verification.json",
+      "size_bytes": 275,
+      "sha256": "373f207e319260684d4b63341cd533b09b97c522a11df60b5783310d037d6325"
+    },
+    {
+      "path": "metadata/held_out_freeze_manifest.json",
+      "size_bytes": 20595,
+      "sha256": "22790012848ecf9a31efb69f65993da07cc7ce2db397e18c49e3184adb9a6a24"
+    },
+    {
+      "path": "metadata/independent_audit.json",
+      "size_bytes": 6573,
+      "sha256": "83405deaed959160dd0ada67a2d1ab07a0f4da8d3a56550c6b18b8d7647592c7"
+    },
+    {
+      "path": "metadata/local_validation.json",
+      "size_bytes": 1345,
+      "sha256": "173e2f729f15e2d2bc7001614dab7ea681bdfc1b6d15eb1e5e5d32b606d559fd"
+    },
+    {
+      "path": "metadata/native_build.json",
+      "size_bytes": 3997,
+      "sha256": "817522ac39ccdf9eb1fe6d7c85c75fa3ab35e880fdc9dcea514ab5341d93738a"
+    },
+    {
+      "path": "metadata/selected_model.json",
+      "size_bytes": 4209,
+      "sha256": "85d2c636c7a1b0ca1b28ec0784f9d5d9ec69bc59533d84c4f96e31955562e2db"
+    },
+    {
+      "path": "metadata/source_artifact_mapping.csv",
+      "size_bytes": 35212,
+      "sha256": "a92bcbcace73d1a8b80788b56211c973962ea2b172f930d9ec508423cff3a1df"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3731,
+      "sha256": "668d618ef53f92006167e5705ddcc970efb82a650c3993df71c58ca5abb89017"
+    },
+    {
+      "path": "tables/candidate_summary.csv",
+      "size_bytes": 980,
+      "sha256": "de112bb9484c01555305e97f23a8deeee08dcb17a7d4a12d3e2de3dc4121f126"
+    },
+    {
+      "path": "tables/model_inventory.csv",
+      "size_bytes": 544,
+      "sha256": "5b93cbfa1dc5736fb257811dda6e3d5e9541758e8ccd90743ab4342debc0e61c"
+    },
+    {
+      "path": "tables/per_language_validation.csv",
+      "size_bytes": 56896,
+      "sha256": "02a93fbb2f4fd1cea3df669fdda28602372fb1e6161f13677639ab79bf33ebea"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+--- a/src/densematrix.cc
++++ b/src/densematrix.cc
+@@ -39,25 +39,30 @@
+   std::minstd_rand rng(block + seed);
+   std::uniform_real_distribution<> uniform(-a, a);
+   int64_t blockSize = (m_ * n_) / 10;
+-  for (int64_t i = blockSize * block;
+-       i < (m_ * n_) && i < blockSize * (block + 1);
+-       i++) {
++  int64_t end = block == 9 ? m_ * n_ : blockSize * (block + 1);
++  for (int64_t i = blockSize * block; i < end; i++) {
+     data_[i] = uniform(rng);
+   }
+ }
+ 
+ void DenseMatrix::uniform(real a, unsigned int thread, int32_t seed) {
+-  if (thread > 1) {
++  const unsigned int workers = std::min(thread, 10u);
++  if (workers > 1) {
+     std::vector<std::thread> threads;
+-    for (int i = 0; i < thread; i++) {
+-      threads.push_back(std::thread([=]() { uniformThread(a, i, seed); }));
+-    }
+-    for (int32_t i = 0; i < threads.size(); i++) {
+-      threads[i].join();
++    for (unsigned int i = 0; i < workers; i++) {
++      threads.emplace_back([=]() {
++        for (int block = i; block < 10; block += workers) {
++          uniformThread(a, block, seed);
++        }
++      });
++    }
++    for (auto& worker : threads) {
++      worker.join();
+     }
+   } else {
+-    // webassembly can't instantiate `std::thread`
+-    uniformThread(a, 0, seed);
++    for (int block = 0; block < 10; block++) {
++      uniformThread(a, block, seed);
++    }
+   }
+ }
+ 

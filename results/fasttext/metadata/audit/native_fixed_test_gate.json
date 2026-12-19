@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "tests_per_run": {
+    "0": 53,
+    "165": 53
+  },
+  "source_sdist_sha256": "eb03f2ef6340c6ac9e4398a30026f05471da99381b307aafe2f56e4cd26baaef",
+  "original_native_source_sha256": "e5692b0e0c49dc81022ea31bec42b5ab100e8376d5a57f5ef15b71ebc4ec32cb",
+  "patched_native_source_sha256": "739b75cdd9da14707e4df80deb82f1aee1e095b1b4a853626dc70ed126f562c9",
+  "wheel_filename": "fasttext-0.9.3-cp313-cp313-linux_x86_64.whl",
+  "wheel_sha256": "1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41",
+  "binding_sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64",
+  "candidate_configurations_changed": false,
+  "real_model_trained": false
+}

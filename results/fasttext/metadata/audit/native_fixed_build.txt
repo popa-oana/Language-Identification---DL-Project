@@ -1,0 +1,13 @@
+Processing ./stage-6.12-fasttext/native_init_fix_build/fasttext-0.9.3
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: fasttext
+  Building wheel for fasttext (pyproject.toml): started
+  Building wheel for fasttext (pyproject.toml): finished with status 'done'
+  Created wheel for fasttext: filename=fasttext-0.9.3-cp313-cp313-linux_x86_64.whl size=4712604 sha256=1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41
+  Stored in directory: /tmp/pip-ephem-wheel-cache-cgwf6rkp/wheels/ff/45/0e/708f418b10d1ce91b74bafb8e57c8886e1d4fb974903238c23
+Successfully built fasttext

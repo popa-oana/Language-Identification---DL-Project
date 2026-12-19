@@ -1,0 +1,12 @@
+{
+  "bucket": 500000,
+  "dim": 64,
+  "epoch": 25,
+  "loss": "softmax",
+  "lr": 0.3,
+  "maxn": 5,
+  "minn": 2,
+  "seed": 42,
+  "thread": 1,
+  "wordNgrams": 1
+}
