@@ -1,0 +1,28 @@
+{
+  "validation_samples": 23276,
+  "validation_classes": 235,
+  "words": {
+    "eligible_samples": 7140,
+    "excluded_samples": 16136,
+    "excluded_fraction": 0.6932462622443719,
+    "eligible_classes": 182,
+    "excluded_classes": 53,
+    "status_counts": {
+      "eligible": 7140,
+      "fewer_than_50_units": 11046,
+      "first_50_exceed_budget": 3,
+      "script_not_eligible": 5087
+    }
+  },
+  "characters": {
+    "eligible_samples": 16546,
+    "excluded_samples": 6730,
+    "excluded_fraction": 0.28913902732428254,
+    "eligible_classes": 235,
+    "excluded_classes": 0,
+    "status_counts": {
+      "eligible": 16546,
+      "fewer_than_200_code_points": 6730
+    }
+  }
+}

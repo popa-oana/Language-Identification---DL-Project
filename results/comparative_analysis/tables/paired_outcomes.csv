@@ -1,0 +1,11 @@
+scope,outcome,count,share
+official,both_correct,102554,0.8728
+official,transformer_only,1914,0.0162893617021277
+official,fasttext_only,8251,0.0702212765957447
+official,both_wrong_same_label,1992,0.0169531914893617
+official,both_wrong_different_labels,2789,0.023736170212766
+non_overlap,both_correct,99571,0.870733605589709
+non_overlap,transformer_only,1904,0.0166501971964006
+non_overlap,fasttext_only,8172,0.0714629262021985
+non_overlap,both_wrong_same_label,1955,0.0170961846213042
+non_overlap,both_wrong_different_labels,2751,0.0240570863903877

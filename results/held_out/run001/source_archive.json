@@ -1,0 +1,7 @@
+{
+  "archive": "Stage-6.14-Held-Out-Run001-Audit.zip",
+  "sha256": "56f88120e8d05339d07d45a24094ea865d26a3ed8d4428b3a97ee89ac8772d08",
+  "size_bytes": 1144521,
+  "preflight_archive_sha256": "519cf303dc6c3ffa46ae6d93e6dd607c4dfe0aae8e36b5be40d9191402bae350",
+  "note": "The original external audit contains paired_predictions.csv and the original run manifest. The source manifest describes the complete external run, including files not copied into this repository payload."
+}

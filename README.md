@@ -176,13 +176,44 @@ The planned experimental study includes:
 | Model quantization | Evaluate compression and inference efficiency |
 | Browser inference | Validate client-side model execution |
 
-The text length experiment will include the requested
-comparison of five and fifty words using matched eligible
-texts and a documented segmentation method. A complementary
-fixed-character-length protocol addresses limitations of
-whitespace-based word counting across writing systems.
-Both models will receive identical fragments for controlled
-comparisons.
+### Held-out evaluation results
+
+Stage 6.14 evaluated the frozen Full Tiny Transformer (seed 42, best
+epoch 18) and supervised FastText `ft_base` (seed 42) using the common
+512-code-point input budget and fixed 235-class label mapping.
+
+| Scope | Samples | Transformer Accuracy | Transformer Macro-F1 | FastText Accuracy | FastText Macro-F1 |
+|---|---:|---:|---:|---:|---:|
+| Official | 117,500 | 88.9089% | 88.9676% | 94.3021% | 94.4073% |
+| Non-overlap | 114,353 | 88.7384% | 88.7274% | 94.2197% | 94.3217% |
+
+FastText achieved higher accuracy and Macro-F1 in both scopes. On the
+shared Kaggle CPU validation cohort, the Transformer had lower median
+batch-size-one latency (3.629 versus 9.593 ms), while FastText had higher
+batch-size-32 throughput (1,118.51 versus 88.62 examples/s). These timing
+results are specific to the measured environment and settings. The
+[held-out results report](docs/held_out_results.md) documents the paired
+bootstrap intervals, efficiency measurements, limitations and provenance.
+Aggregate artifacts are preserved in [run001](results/held_out/run001/);
+the original audit archive and individual predictions remain external.
+
+Stage 6.15 completed the extended paired comparison and error analysis
+using the approved predictions. FastText obtained higher F1 in 198 of
+235 official-test languages (196 in the non-overlap scope), while the
+Transformer obtained higher F1 in 34 (36), with three ties in each scope.
+The [comparative report](docs/comparative_error_analysis.md) documents
+per-language distributions, paired outcomes, confusion differences,
+overlap effects and efficiency limitations, with reproducible tables and
+figures in [comparative_analysis](results/comparative_analysis/).
+
+### Remaining experiments
+
+Stage 6.16 completed E04 on fixed validation cohorts. Five versus fifty
+whitespace-delimited units reduced macro-F1 by 58.95 percentage points for
+Transformer and 42.51 for FastText. A complementary character experiment
+covered all scripts using matched code-point prefixes. See the
+[E04 results](docs/text_length_results.md) for all lengths, language and
+script differences, figures and limitations.
 
 Additional experiments may investigate architectural
 complexity and robustness to linguistic perturbations.
@@ -207,7 +238,7 @@ experimental runs.
 
 - ONNX, ONNX Runtime and ONNX Runtime Web for preliminary deployment validation
 - JavaScript for the browser feasibility harness
-- FastText for the planned baseline comparison
+- FastText for the supervised baseline comparison
 
 ### Development Environments
 
@@ -279,6 +310,14 @@ recorded in `requirements-local-lock.txt`.
 - [Preprocessing Notebook](notebooks/02_data_preprocessing.ipynb)
 - [Preprocessing Export Inventory](results/preprocessing/export_manifest.json)
 - [Research Plan](docs/research_plan.md)
+- [FastText Implementation and Training](docs/fasttext_training.md)
+- [FastText Model Selection](docs/fasttext_model_selection.md)
+- [FastText Experiment Artifacts](results/fasttext/README.md)
+- [Held-Out Evaluation Protocol](docs/held_out_evaluation_protocol.md)
+- [Held-Out Evaluation Results](docs/held_out_results.md)
+- [Held-Out Run 001 Artifacts](results/held_out/run001/)
+- [Comparative and Error Analysis](docs/comparative_error_analysis.md)
+- [Comparative Analysis Artifacts](results/comparative_analysis/)
 - [Dataset Analysis](docs/dataset_analysis.md)
 - [Computational Environment and Setup Instructions](docs/computational_environment.md)
 - [Local Environment Validation Results](results/environment/local_initial.json)
@@ -511,10 +550,11 @@ requirements-local-lock.txt
 - [x] Training and evaluation infrastructure validation
 - [x] Preliminary ONNX export and dynamic INT8 feasibility
 - [x] Preliminary Chrome WASM validation
-- [ ] Pilot training and hyperparameter validation
-- [ ] Model training and evaluation
-- [ ] FastText baseline
-- [ ] Comparative experimental analysis
+- [x] Pilot training and hyperparameter validation
+- [x] Full Transformer training and validation-based reference selection
+- [x] FastText baseline training and validation-based selection
+- [x] Held-out model evaluation
+- [x] Comparative experimental analysis and error analysis
 - [ ] Text length sensitivity analysis
 - [ ] Trained-model quantization evaluation
 - [ ] Cross-browser validation
@@ -548,7 +588,16 @@ requirements-local-lock.txt
 
 ## Project Status
 
-Stages 6.8 and 6.8.1 are complete for training infrastructure and preliminary
-deployment feasibility. The [Research Plan](docs/research_plan.md) defines
-the remaining experiments. Stage 6.9, Pilot Training and Hyperparameter
-Validation, is next. Predictive training and evaluation have not started.
+Transformer Pilot, Full and seed-stability experiments are complete. Full
+Tiny (seed 42) remains the approved Transformer reference. Stages 6.12 and
+6.13 completed the supervised FastText candidate experiments, artifact
+audit and owner-approved selection of `ft_base` using fixed validation
+data. The [selection report](docs/fasttext_model_selection.md) documents
+the measured results and the patched FastText 0.9.3 build. Stage 6.14
+completed the approved held-out evaluation of both frozen models and
+the controlled CPU efficiency measurements. The
+[results report](docs/held_out_results.md) and
+[aggregate artifacts](results/held_out/run001/) preserve the evidence.
+Stage 6.15 completed the extended comparative and error analysis from the
+archived predictions, with reproducible [results](docs/comparative_error_analysis.md).
+Stage 6.16 completed [E04 text-length sensitivity](docs/text_length_results.md) on validation only. The [approved protocol](docs/text_length_protocol.md) and [aggregate exports](results/text_length/e04/run001/) preserve the design and evidence. Trained-model deployment studies remain pending.

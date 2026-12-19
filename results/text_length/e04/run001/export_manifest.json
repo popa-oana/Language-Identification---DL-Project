@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "artifact_count": 26,
+  "artifacts": [
+    {
+      "path": "figures/01_characters_metrics.pdf",
+      "size_bytes": 26259,
+      "sha256": "8e5ed17ceca4f5f0aabd1799ec19b5b8c364e60b094dcf6156e06a533d43545b"
+    },
+    {
+      "path": "figures/01_characters_metrics.png",
+      "size_bytes": 156391,
+      "sha256": "f3f654ee1996c73767c6c3684b93eec59ef961d55e3d908f4dd502b8425564f4"
+    },
+    {
+      "path": "figures/01_words_metrics.pdf",
+      "size_bytes": 21489,
+      "sha256": "a2c07963377dcd8d5cf3348c484199eedf0b2a402e5fe08e055686245d0cdc7f"
+    },
+    {
+      "path": "figures/01_words_metrics.png",
+      "size_bytes": 167538,
+      "sha256": "7cfc5c2238b375037eb11cadb7d161857c4a657950310e3bebdce8fb38e60fcd"
+    },
+    {
+      "path": "figures/02_model_differences.pdf",
+      "size_bytes": 24012,
+      "sha256": "29d9501a501f874aba7540d61cdc098b34fbcc46fbabebe9d2d7fa89f2f73b64"
+    },
+    {
+      "path": "figures/02_model_differences.png",
+      "size_bytes": 106188,
+      "sha256": "ff6476d149b85342946a15822a08f3f007fee846aa9db9c421f180e0d52099f2"
+    },
+    {
+      "path": "figures/03_language_sensitivity.pdf",
+      "size_bytes": 22537,
+      "sha256": "d1f27535a0e211b1fcc2214fda356a350cd1e6fec968bac5ab00bfea9d6e9c20"
+    },
+    {
+      "path": "figures/03_language_sensitivity.png",
+      "size_bytes": 54941,
+      "sha256": "f3320dc5250d2e22eb92559b1845eac26dd4e863501f07a5369908a0545dd6a9"
+    },
+    {
+      "path": "figures/04_script_sensitivity.pdf",
+      "size_bytes": 26438,
+      "sha256": "fb188bdb7325c2800a78e094104ba2327aeaf4a9321bb7f6ff26be6f2823ebce"
+    },
+    {
+      "path": "figures/04_script_sensitivity.png",
+      "size_bytes": 117069,
+      "sha256": "c57fd36394d99bf4ee0feea95c00452298682031c21417ef7d8832c999ee7669"
+    },
+    {
+      "path": "figures/05_words_results_table.pdf",
+      "size_bytes": 24525,
+      "sha256": "ebcba94b99062f45d01fe6d43baa0bc53bdccbde486342fe08cf65c2ae3133d7"
+    },
+    {
+      "path": "figures/05_words_results_table.png",
+      "size_bytes": 104206,
+      "sha256": "0751249707075f41e03ee759713622cf2509da7a38e0b3b469b7894e9c55243c"
+    },
+    {
+      "path": "figures/06_characters_results_table.pdf",
+      "size_bytes": 24838,
+      "sha256": "0ec2544696742ea2332ced62d9684327ad2c180c09438044db1ba66f9d9da47e"
+    },
+    {
+      "path": "figures/06_characters_results_table.png",
+      "size_bytes": 107278,
+      "sha256": "75a848becbaea235bc2c31894601289052c9bf2d1214b1cddbde38a1a482b9f6"
+    },
+    {
+      "path": "metadata/provenance.json",
+      "size_bytes": 14472,
+      "sha256": "c85999c080ade395e7358782c79a632ea9f5e37949bfa41e940e08116da6bc13"
+    },
+    {
+      "path": "tables/aggregate_metrics.csv",
+      "size_bytes": 4762,
+      "sha256": "303da4e24948ea6af99430c9552e8bd7af1abe66929a0e19f47e6bfba4adc934"
+    },
+    {
+      "path": "tables/cohort_by_language.csv",
+      "size_bytes": 8364,
+      "sha256": "1e96abf30983f13f9208df8b66299eb59944fd97f0a14f9b040d292f337f11e9"
+    },
+    {
+      "path": "tables/cohort_by_script.csv",
+      "size_bytes": 1182,
+      "sha256": "a64e17ded15be80fde37aa8e94fb15a769f46f5f70421bd2861f67f9c023e49b"
+    },
+    {
+      "path": "tables/cohort_summary.json",
+      "size_bytes": 683,
+      "sha256": "f75c9939840b016ed1e334d629dc17d77b79f2ee17f1def74b881d308f3eac6d"
+    },
+    {
+      "path": "tables/language_model_outcomes.csv",
+      "size_bytes": 388,
+      "sha256": "65092e4f94bf5ee95dccf886160f23f3633c5e0dbf54df5ea3a86bf4b1643d30"
+    },
+    {
+      "path": "tables/language_sensitivity.csv",
+      "size_bytes": 390090,
+      "sha256": "71b377c3893e717f734408be19b826b9fcc711f6cb50ba1659cef8b7833d4206"
+    },
+    {
+      "path": "tables/model_paired_correctness.csv",
+      "size_bytes": 543,
+      "sha256": "d5cb750936ba17bdbc4f1d7661d0ed5f72e9eb4e87bb42499352cc60764676fa"
+    },
+    {
+      "path": "tables/paired_differences.csv",
+      "size_bytes": 22488,
+      "sha256": "919bb18dda86f394f87e33f674a88d6cbc6e2f742fe524b6f510d258bdd92bd8"
+    },
+    {
+      "path": "tables/per_language_metrics.csv",
+      "size_bytes": 472830,
+      "sha256": "7a1bb1b16a260c627b3e64f0142e55016fa404bfd22d720d1422d6df508bd2fa"
+    },
+    {
+      "path": "tables/per_script_metrics.csv",
+      "size_bytes": 62990,
+      "sha256": "6b69a64540101a555f4b85e8d28b4e65a35345cbeb82dbf6ac082a2df3ac3fc9"
+    },
+    {
+      "path": "tables/script_sensitivity.csv",
+      "size_bytes": 31680,
+      "sha256": "9fa210357a06b14d4c4cf8269c68281ee74358c9442845fa9d0619a037c1926f"
+    }
+  ]
+}

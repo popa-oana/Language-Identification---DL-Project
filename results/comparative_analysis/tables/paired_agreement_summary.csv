@@ -1,0 +1,3 @@
+scope,samples,both_correct,both_wrong,transformer_only,fasttext_only,same_prediction,different_prediction,agreement_share
+official,117500,102554,4781,1914,8251,104546,12954,0.889753191489362
+non_overlap,114353,99571,4706,1904,8172,101526,12827,0.887829790211013

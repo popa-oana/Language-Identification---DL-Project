@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "artifact_count": 41,
+  "artifacts": [
+    {
+      "path": "figures/01_aggregate_scores.pdf",
+      "size_bytes": 22513,
+      "sha256": "05d128102cfc1473942fca0a5c7962acc160e2c245f912135183ecce95cc1eb1"
+    },
+    {
+      "path": "figures/01_aggregate_scores.png",
+      "size_bytes": 110862,
+      "sha256": "359ca9e951411c27b2479c7895580f3ee7b78c3b8f520853c41cc938481d849e"
+    },
+    {
+      "path": "figures/02_paired_intervals.pdf",
+      "size_bytes": 23484,
+      "sha256": "1ecc9ee5ef7a78ca0b8724eb07ed95be35dd00268d06688ed5fed1822de43e49"
+    },
+    {
+      "path": "figures/02_paired_intervals.png",
+      "size_bytes": 89245,
+      "sha256": "8d6f47de01144f0688a73b7c29ca48649bed408e9798181118f0fcc53f7d6b00"
+    },
+    {
+      "path": "figures/03_per_language_f1_distribution.pdf",
+      "size_bytes": 37188,
+      "sha256": "c8e0a209933810a30b973cc4f865a01eb6db1167e5fb8562a3da834539655f11"
+    },
+    {
+      "path": "figures/03_per_language_f1_distribution.png",
+      "size_bytes": 306091,
+      "sha256": "a6f6394915a6e6876e6ef0daf71d931a7dbc48bc5aeeaf9df578fa61536f3c6c"
+    },
+    {
+      "path": "figures/04_largest_language_advantages.pdf",
+      "size_bytes": 22274,
+      "sha256": "79ead0b86f3558f730b05859e335d0f0e30c8b7a7256088f10f9fecab799e9b7"
+    },
+    {
+      "path": "figures/04_largest_language_advantages.png",
+      "size_bytes": 128984,
+      "sha256": "9995aa13b3931578aba6ea31e0a8c4a621f77750ea9080785495edebbf78a7aa"
+    },
+    {
+      "path": "figures/05_paired_outcomes.pdf",
+      "size_bytes": 22407,
+      "sha256": "18b2c537c81c4158a6eb2f329a22e1418d5e134137ed516c8654d426b098f549"
+    },
+    {
+      "path": "figures/05_paired_outcomes.png",
+      "size_bytes": 96552,
+      "sha256": "fd959e18fcdc69d28f6c90894405e8a21177add9bfba65101c150250523e5d51"
+    },
+    {
+      "path": "figures/06_overlap_effect.pdf",
+      "size_bytes": 21251,
+      "sha256": "fe44a3f85b889e71ff2b9cd4f802c2952a50180b2f1e0eb031102d83b0ab2a40"
+    },
+    {
+      "path": "figures/06_overlap_effect.png",
+      "size_bytes": 80297,
+      "sha256": "c77e3126ab387f4adfa8a7489cee8dcc9bad21a3ef8319fe96b2db136122025a"
+    },
+    {
+      "path": "figures/07_highest_language_error_rates.pdf",
+      "size_bytes": 23528,
+      "sha256": "e28bf158c0633ed9f137ede780eb6a32051ccba2dbac056f0adbf7f2c5321a3e"
+    },
+    {
+      "path": "figures/07_highest_language_error_rates.png",
+      "size_bytes": 201602,
+      "sha256": "49e7ec94ebb41e4087028b847149b90856c95c8dea702860cecd99a6faec4cf0"
+    },
+    {
+      "path": "figures/08_confusion_differences.pdf",
+      "size_bytes": 30590,
+      "sha256": "5864c5c1177aaa52f9963656fbe0a1ab1ec169a1bbfea017d223d46a6d6db074"
+    },
+    {
+      "path": "figures/08_confusion_differences.png",
+      "size_bytes": 222712,
+      "sha256": "0784cb1a93779772717fdc8d89f00d91eae8c235fe44b0f636500e897ef09012"
+    },
+    {
+      "path": "figures/09_cpu_efficiency.pdf",
+      "size_bytes": 15472,
+      "sha256": "81783eadc6d93d71221f80b0706d9ac937a757dc933974d41cc6eb1d30e36cb2"
+    },
+    {
+      "path": "figures/09_cpu_efficiency.png",
+      "size_bytes": 96518,
+      "sha256": "f0763812a9a6ccb8db8015e880d49f66169801120285568652b1a87c57b22516"
+    },
+    {
+      "path": "figures/10_artifact_sizes.pdf",
+      "size_bytes": 21321,
+      "sha256": "a880e0ad8f096ea4dbf81feb4a92d7f5a1633943ddcd43dfc85d15c4bc1dda82"
+    },
+    {
+      "path": "figures/10_artifact_sizes.png",
+      "size_bytes": 74216,
+      "sha256": "6b61cd2f01ddd502adb57c1bb93f9674986da5e03446c688fdac919181fced6b"
+    },
+    {
+      "path": "figures/11_results_table.pdf",
+      "size_bytes": 30855,
+      "sha256": "25c92e6be1856cb1cba24abb48fe7fae5f7f89f51584ad70a7e6ff11aee6b46f"
+    },
+    {
+      "path": "figures/11_results_table.png",
+      "size_bytes": 122266,
+      "sha256": "35765166bc4cd2969a13f6cd8c5107ff7eaa6394acb571533113ac4ce476ef5e"
+    },
+    {
+      "path": "metadata/provenance.json",
+      "size_bytes": 1702,
+      "sha256": "99c596f9762fc66b120320b11df5ab3f0ca88a9f24e3e895438bed626f013186"
+    },
+    {
+      "path": "tables/artifact_sizes.csv",
+      "size_bytes": 753,
+      "sha256": "27d2a1de685803006823427a2e583bcdb6e872a75d094ea453e226c646381cbc"
+    },
+    {
+      "path": "tables/confusion_pairs.csv",
+      "size_bytes": 621700,
+      "sha256": "16410099124368a83f209328bd9a492bde20d59caceaa88cb7f18dd929f5ca8c"
+    },
+    {
+      "path": "tables/efficiency.csv",
+      "size_bytes": 482,
+      "sha256": "a05f1072a23f27fceefa53989094a223a68a0e24b3eb7d676b8fe09f1ae75212"
+    },
+    {
+      "path": "tables/language_wins.csv",
+      "size_bytes": 208,
+      "sha256": "02140b0319415df9edacae05d73b8f711366c191558f48d3d2a04a672343db9f"
+    },
+    {
+      "path": "tables/non_overlap_confusion_delta_count.csv",
+      "size_bytes": 114340,
+      "sha256": "960c994dcc1f59dc8c557613590d43f532ba53028932048f44a8d457dbdc4e92"
+    },
+    {
+      "path": "tables/non_overlap_confusion_delta_row_rate_pp.csv",
+      "size_bytes": 158672,
+      "sha256": "c218e5bd6676f2783018e3c9f3c3fb6ee02a958f926b71cbad1f9dd692f2011b"
+    },
+    {
+      "path": "tables/official_confusion_delta_count.csv",
+      "size_bytes": 114354,
+      "sha256": "50ec87d76017dd3e81b32fa755a4ffcebe999ed74f0adab8b530d762f4e27e23"
+    },
+    {
+      "path": "tables/official_confusion_delta_row_rate_pp.csv",
+      "size_bytes": 122966,
+      "sha256": "34cae3c48e60f0f22401482a1a8c6a982b4b4ecdb6ce980f7efb9f44b4f118f1"
+    },
+    {
+      "path": "tables/overall_metrics.csv",
+      "size_bytes": 924,
+      "sha256": "a0a183778450451e9756c81565dbef852416ebb71a505a99e47669b423a70bd9"
+    },
+    {
+      "path": "tables/overlap_effect.csv",
+      "size_bytes": 962,
+      "sha256": "30bc34df79b241c58632e5bab6b6e0c686ef790a75d723914a6e0c0c351fba85"
+    },
+    {
+      "path": "tables/overlap_per_language.csv",
+      "size_bytes": 19971,
+      "sha256": "d2729769200affdc81cb303950be6e85b972f06c5a7976fb6156f2b82ce7a7b9"
+    },
+    {
+      "path": "tables/paired_agreement_summary.csv",
+      "size_bytes": 262,
+      "sha256": "8e42ca917846c0d81ef88852253429e1ea54f7066a5f1d2626c67e4db4267755"
+    },
+    {
+      "path": "tables/paired_outcomes.csv",
+      "size_bytes": 548,
+      "sha256": "80b0b500bc0333bb53c452bc1bb6d76b762afc8b1025d6adf945b181eca4794d"
+    },
+    {
+      "path": "tables/per_language.csv",
+      "size_bytes": 101521,
+      "sha256": "6fc66c2d1dffd2482c5efd95350c918e385b348d5dda8d6c13bcb23b3f7f9cb1"
+    },
+    {
+      "path": "tables/performance_distribution.csv",
+      "size_bytes": 1757,
+      "sha256": "877251d2ded312b0dd3262b9de944a7324bec73482d0f0b7d1ed1cbf08f022af"
+    },
+    {
+      "path": "tables/top_confusion_changes.csv",
+      "size_bytes": 8855,
+      "sha256": "b049f45183b97d789ab9c8d25b18ff296dbc31d23e8633c3449fae7e95e795fc"
+    },
+    {
+      "path": "tables/top_confusion_pairs.csv",
+      "size_bytes": 9052,
+      "sha256": "7e24dcd830f608a44cdeee27a9d6fa1f6fd5ee4a29928f5d415155929f8d0048"
+    },
+    {
+      "path": "tables/top_error_languages.csv",
+      "size_bytes": 8252,
+      "sha256": "cca42feb780775d1f57ebc5eb8e5250341fd5132cbc69222f4663a49c72933c0"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+scope,metric,transformer_wins,fasttext_wins,ties
+official,precision,44,181,10
+official,recall,37,190,8
+official,f1,34,198,3
+non_overlap,precision,44,181,10
+non_overlap,recall,38,189,8
+non_overlap,f1,36,196,3

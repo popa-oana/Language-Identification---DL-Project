@@ -122,6 +122,8 @@ A supervised FastText classifier will be trained on the same fitting data and la
 
 The public pretrained FastText language identifier is not the primary baseline because its language coverage and training corpus differ from this experimental setup. If it is later included, the comparison will use a separately documented shared label set and will acknowledge potential training-corpus overlap.
 
+Stages 6.12 and 6.13 completed the three supervised FastText candidate experiments and owner-approved selection of `ft_base` by observed validation macro-F1 and serialized size. The candidates used a project-patched FastText 0.9.3 native build with unchanged approved configurations. The [selection report](fasttext_model_selection.md) records the configurations, measured results, exact build identity and limitations. The [held-out protocol](held_out_evaluation_protocol.md), including the approved Transformer reference, remains unchanged. Stage 6.14 completed the frozen-model held-out comparison and controlled CPU efficiency measurements. The [held-out results report](held_out_results.md) documents the measured outcomes, paired intervals and limitations.
+
 ## 5. Experimental protocol
 
 | ID | Experiment | Scope and principal outputs |
@@ -140,11 +142,22 @@ Primary metrics are accuracy and macro-averaged F1. Macro precision, macro recal
 
 The primary final evaluation uses the complete official test set, accompanied by the fixed non-overlap subset. Both scopes will report accuracy, macro-F1 and per-language support; the non-overlap subset is not balanced. A majority-class baseline must use the fitting labels only, with deterministic tie handling. Training and validation curves will be saved. Representative errors will be inspected without using the final test results to retune the reported models. When feasible, paired bootstrap confidence intervals for differences in accuracy or macro-F1 will be computed from the same held-out examples. Any exploratory analysis will be labeled as such.
 
+Stage 6.14 completed the primary and complementary evaluations under the approved protocol, using the frozen Full Tiny Transformer (seed 42, best epoch 18) and FastText `ft_base` (seed 42). Both models received the same 512-code-point inputs and used the fixed 235-class mapping.
+
+| Scope | Samples | Transformer Accuracy | Transformer Macro-F1 | FastText Accuracy | FastText Macro-F1 |
+|---|---:|---:|---:|---:|---:|
+| Official | 117,500 | 88.9089% | 88.9676% | 94.3021% | 94.4073% |
+| Non-overlap | 114,353 | 88.7384% | 88.7274% | 94.2197% | 94.3217% |
+
+Transformer minus FastText Macro-F1 was -5.4397 percentage points (95% interval [-5.6003, -5.2847]) on the official scope and -5.5944 points ([-5.7625, -5.4311]) on the non-overlap scope. The 2,000 paired, class-stratified replicates per scope quantify conditional uncertainty for the frozen models and observed class counts. The overlapping scopes are not independent; the intervals do not account for training-seed variability, related-text dependence or multiplicity. Full aggregate and per-language evidence is available in [Held-Out Evaluation Results](held_out_results.md) and [run001](../results/held_out/run001/). No test-based reselection or retraining was performed.
+
+Stage 6.15 (E03) extended the approved held-out comparison through descriptive per-language distributions, paired error outcomes, normalized-overlap effects and signed confusion-matrix differences. FastText had higher F1 for 198/235 official and 196/235 non-overlap classes; Transformer had higher F1 for 34 and 36, respectively, and three classes tied in each scope. The models were jointly correct on 102,554 official examples and 99,571 non-overlap examples. The [comparative and error analysis](comparative_error_analysis.md) provides the complete measured evidence, reproducible artifact inventory and limitations. No new inference or test-based model selection was performed.
+
 ### 5.2 Input-length evaluation
 
-Models will remain frozen during this experiment. EDA showed that 98.05% of the official training records contain at least five whitespace-delimited units, but only 38.94% contain at least fifty; two classes have no records meeting the latter threshold. Whitespace-delimited units are an operational approximation of words, not universal linguistic segmentation. These findings motivate the paired and complementary character-based protocols below. For the word-based comparison, eligible whitespace-delimited language groups will be selected before final evaluation using linguistic criteria and development-data inspection. A shared cohort of test texts with at least 50 whitespace-delimited words will supply nested prefixes of 1, 3, 5, 10, 20 and 50 words. Both models receive identical prefixes at each point. To avoid silently truncating the 50-word condition, the paired cohort will also satisfy the final character budget, or a separately documented expanded input protocol will be used. The cohort size, per-language coverage and exclusion rates will be reported; results will not be generalized to all 235 labels if coverage is restricted.
+Models remain frozen during E04. The owner approved a validation-only design in Stage 6.16 preparation, superseding the earlier prospective official-test cohort. The fixed validation split contains 23,276 examples. Use the same cohort for paired whitespace-delimited prefixes of 1, 3, 5, 10, 20 and 50 units: classes with EDA-dominant Latin, Cyrillic or Greek scripts, at least 50 units, and a first-50-unit prefix of at most 512 Unicode code points. The 50-unit prefix is the reference. Whitespace units are an operational approximation of words, not universal segmentation. Exclude shorter or over-budget examples from every word condition.
 
-A complementary character-based experiment will use Unicode code-point prefixes (candidate lengths: 10, 25, 50, 100 and 200 characters, subject to the final input budget) across writing systems. Cohorts will be fixed across lengths, and the complete normalized input within the chosen budget will serve as a reference. This separates word segmentation limitations from the broader effect of reduced context.
+The complementary character experiment uses all script groups, a fixed cohort with at least 200 normalized code points, exact prefixes of 10, 25, 50, 100 and 200 code points, and the full normalized input within the 512-point budget as reference. Report class/script coverage, exclusions, accuracy, macro metrics and paired descriptive differences. Both models retain the fixed 235-label output space. See the [E04 protocol](text_length_protocol.md) and [Kaggle procedure](text_length_kaggle.md). Stage 6.16 completed the approved validation-only run. The [E04 results](text_length_results.md) document the measured length effects, paired differences and limitations. The word cohort contains 7,140 examples across 182 classes, and the character cohort contains 16,546 examples across 235 classes.
 
 ### 5.3 Efficiency benchmarking
 
@@ -153,6 +166,8 @@ The primary CPU comparison will use the same physical device, software environme
 The local Windows laptop is the intended deployment and CPU benchmark platform. If a compatible FastText installation cannot be validated there, both models will instead be compared on the same Linux CPU environment; results from different machines will not be directly compared as if measured under identical conditions. GPU training time will be reported separately with its hardware context, rather than used as a controlled CPU speed comparison.
 
 Model size will include serialized weights and required inference assets (vocabulary, label mapping or equivalent), with component sizes reported separately. Parameter counts and file sizes in bytes or MiB will be recorded. FastText hash bucket size is a relevant size-control parameter.
+
+The Stage 6.14 controlled comparison used the same Kaggle Linux CPU (Intel Xeon at 2.20 GHz), 1,000 fixed validation inputs and one inference thread per model. The observed median batch-size-one latencies were 3.629 ms (Transformer) and 9.593 ms (FastText). Batch-size-32 throughputs were 88.62 and 1,118.51 examples/s, respectively. Thus the latency expectation in H2 was not supported in this setting, while FastText achieved substantially higher batch throughput. These results are environment- and implementation-specific. The archived provenance records serialized checkpoint, native model and mapping sizes; the Transformer training checkpoint includes training state, so deployment-specific model sizes will be assessed separately. See [Held-Out Evaluation Results](held_out_results.md).
 
 ## 6. Quantization and browser execution
 
@@ -225,16 +240,21 @@ Implementation correctness and computational feasibility were investigated in St
 
 ## 9. Development milestones and completion criteria
 
-Stage 6.9, Pilot Training and Hyperparameter Validation, is next. The
-approved experimental protocol remains unchanged. Stage 7 will assess
-trained models, quantization and cross-browser deployment.
+Stages 6.9–6.15 have completed pilot and full Transformer experiments,
+seed-stability analysis, held-out protocol definition, FastText candidate
+training and validation-based selection, and the approved held-out evaluation
+and controlled CPU efficiency comparison, followed by extended comparative
+and error analysis from stored predictions. The approved experimental protocol
+remains unchanged. See [Held-Out Evaluation Results](held_out_results.md)
+and [Comparative and Error Analysis](comparative_error_analysis.md).
+Stage 7 will assess trained models, quantization and cross-browser deployment.
 
 1. Initial environment validation, research plan, dependency configuration and Git setup — completed and published.
 2. Dataset acquisition, integrity checks, exploratory analysis and fixed split preparation - executed, documented and artifacts validated.
-3. Character tokenizer and Transformer implementation, with unit tests and pilot training - preprocessing and Transformer implementation and technical validation are complete. Pilot training remains pending. See [Data Preprocessing](data_preprocessing.md) and [Notebook 03](../notebooks/03_model_architecture.ipynb).
-4. Full-scope training where feasible, validation-based selection and held-out evaluation.
-5. FastText baseline and controlled efficiency comparison.
-6. Text-length sensitivity experiments.
+3. Character tokenizer and Transformer implementation, with unit tests and pilot training - completed. See [Data Preprocessing](data_preprocessing.md) and [Notebook 03](../notebooks/03_model_architecture.ipynb).
+4. Full-scope training, validation-based Transformer selection and held-out evaluation - completed.
+5. FastText baseline training and selection, held-out evaluation, controlled CPU efficiency comparison and extended comparative/error analysis (E03, Stage 6.15) - completed.
+6. Text-length sensitivity experiments (E04, Stage 6.16) - validation run completed and aggregate results audited; [results](text_length_results.md).
 7. ONNX export, quantization and actual browser inference.
 8. Additional architecture and robustness analyses as resources permit.
 9. Reproducibility audit, technical report and scientific presentation.

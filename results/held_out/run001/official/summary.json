@@ -1,0 +1,21 @@
+{
+  "scope": "official",
+  "samples": 117500,
+  "models": {
+    "transformer": {
+      "accuracy": 0.8890893617021277,
+      "macro_f1": 0.8896759694391948,
+      "macro_precision": 0.89454716088944,
+      "macro_recall": 0.8890893617021277
+    },
+    "fasttext": {
+      "accuracy": 0.9430212765957446,
+      "macro_f1": 0.9440726213188813,
+      "macro_precision": 0.9463327718686334,
+      "macro_recall": 0.9430212765957446
+    }
+  },
+  "truncated_samples": 21024,
+  "normalized_code_points": 43767497,
+  "effective_code_points": 36140347
+}

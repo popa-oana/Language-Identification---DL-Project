@@ -1,0 +1,13 @@
+mode,condition,supported_languages,transformer_higher_f1,fasttext_higher_f1,ties
+words,1,182,82,35,65
+words,3,182,39,140,3
+words,5,182,25,156,1
+words,10,182,14,167,1
+words,20,182,18,158,6
+words,50,182,18,127,37
+characters,10,235,120,103,12
+characters,25,235,47,188,0
+characters,50,235,39,192,4
+characters,100,235,29,199,7
+characters,200,235,28,189,18
+characters,full_budget,235,29,181,25

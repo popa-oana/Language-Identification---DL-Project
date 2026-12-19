@@ -1,0 +1,27 @@
+{
+  "scope": "non_overlap",
+  "replicates": 2000,
+  "seed_sequence": [
+    2026,
+    1
+  ],
+  "generator": "PCG64",
+  "numpy_version": "2.1.3",
+  "quantile_method": "linear",
+  "metrics": {
+    "accuracy": {
+      "transformer": 0.8873838027861097,
+      "fasttext": 0.9421965317919075,
+      "difference_pp": -5.481272900579781,
+      "lower_pp": -5.643949000026236,
+      "upper_pp": -5.32557082017962
+    },
+    "macro_f1": {
+      "transformer": 0.8872736290967268,
+      "fasttext": 0.9432174932741987,
+      "difference_pp": -5.594386417747188,
+      "lower_pp": -5.7625066726033545,
+      "upper_pp": -5.431124996774993
+    }
+  }
+}

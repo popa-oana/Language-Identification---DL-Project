@@ -1,0 +1,21 @@
+{
+  "scope": "non_overlap",
+  "samples": 114353,
+  "models": {
+    "transformer": {
+      "accuracy": 0.8873838027861097,
+      "macro_f1": 0.8872736290967266,
+      "macro_precision": 0.8925338626843953,
+      "macro_recall": 0.8866866176898053
+    },
+    "fasttext": {
+      "accuracy": 0.9421965317919075,
+      "macro_f1": 0.9432174932741988,
+      "macro_precision": 0.9459134569181747,
+      "macro_recall": 0.9417704063716785
+    }
+  },
+  "truncated_samples": 20809,
+  "normalized_code_points": 42932743,
+  "effective_code_points": 35362236
+}

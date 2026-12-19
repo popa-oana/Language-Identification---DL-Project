@@ -1,0 +1,290 @@
+{
+  "stage": "6.16",
+  "experiment": "E04",
+  "scope": "validation",
+  "source_archive": {
+    "name": "Stage-6.16-E04-Run001-Audit.zip",
+    "sha256": "a099ca4a8bd632e16dc3286b2b52dc86526052bf9a4ff13e6370fd79414391c7",
+    "size_bytes": 2071908
+  },
+  "source_cohort_archive_sha256": "e631dab148d9efedda3a7eb0d0b4662359010cc77e56f6225cee3b6fd315e768",
+  "execution_metadata": {
+    "audit_sha256": "e631dab148d9efedda3a7eb0d0b4662359010cc77e56f6225cee3b6fd315e768",
+    "transfer_sha256": "888772eb47f6ffae202a761461ff60686a2f6d4162bd31bf4702f5815df0f4a1",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "official_source_accessed": false,
+    "training": false,
+    "runner_sha256": "282626485abc0dde7211e8522df007a6be5ed33fcbbbbbe403de5f6f968e97ec"
+  },
+  "source_run_manifest": {
+    "schema_version": 1,
+    "provenance": {
+      "scope": "validation",
+      "protocol": {
+        "schema_version": 1,
+        "experiment": "E04",
+        "scope": "validation",
+        "word_lengths": [
+          1,
+          3,
+          5,
+          10,
+          20,
+          50
+        ],
+        "character_lengths": [
+          10,
+          25,
+          50,
+          100,
+          200
+        ],
+        "word_dominant_scripts": [
+          "Cyrillic",
+          "Greek",
+          "Latin"
+        ],
+        "max_code_points": 512,
+        "character_reference": "full_budget",
+        "word_reference": "50",
+        "batch_size": 32,
+        "device": "cpu",
+        "precision": "fp32",
+        "threads": 1
+      },
+      "config_sha256": "c81c45fc5508bf305951c8da10d1df93b710ad8653df822f7b4a75a986939ef6",
+      "freeze_sha256": "22790012848ecf9a31efb69f65993da07cc7ce2db397e18c49e3184adb9a6a24",
+      "eda_sha256": "f2acc221069a38e49bbfcb5e3a778fb4e5bf866e444ca4759e2ad575a345d8a3",
+      "model_identities": {
+        "transformer": {
+          "storage": "external_archive",
+          "archive": "Stage-6.10-Full-Tiny-Seed42-Run001.zip",
+          "archive_sha256": "7cbff9bc5ec4e513356e0c4884acfb2543e1853fd9bf975d57c5579019ea4997",
+          "member_path": "experiment/generations/dbdff1b3626c482c9f56a7a7afea487f.pt",
+          "size_bytes": 8619504,
+          "sha256": "13b42bf99ccab73b3611b0f4fce7d3ac6361fa6025de236753f3a42170bc4f84"
+        },
+        "fasttext": {
+          "storage": "external_archive",
+          "archive": "Stage-6.12-FastText-Candidate-Audit.zip",
+          "archive_sha256": "76aa7e378c8145d57cec87439ace5698b6525f5950d75297ae50776f129db480",
+          "member_path": "runs/ft_base/model.bin",
+          "size_bytes": 446658875,
+          "sha256": "e24f3d11a2d777b8f592640a5191c014a4aeea2c2be2b2cf1b81783e8f813b19"
+        }
+      },
+      "development_source_sha256": {
+        "x_train.txt": "afac7e069450ec7ac2995c7b8203ae9445404a68dbc7a66fedb0f64d3720a12e",
+        "y_train.txt": "bd0d63a9ab19cb15594588d1bb1b43c4b1b39d7f102656a391c259ca862e0753"
+      },
+      "manifest_sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832",
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "logical_cpus": 4,
+      "native": {
+        "fasttext": "0.9.3",
+        "numpy": "2.1.3",
+        "binding_sha256": "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64",
+        "wheel_sha256": "1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41",
+        "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+      },
+      "code_sha256": {
+        "src/language_identification/__init__.py": "1f84275916573ce92c7755a54197ce066f56f952d991daf15740ce255d28d252",
+        "src/language_identification/baselines/__init__.py": "7d954e8067b5a4fbee7f6d3239c4ce91471275e8114272db67cc4b20617ae71e",
+        "src/language_identification/baselines/fasttext.py": "16b902845080264cea0274feb34db4fbdf5d4ef68119779c2dbc041089c403eb",
+        "src/language_identification/baselines/fasttext_runner.py": "294050a224a05e178006886a9000fa2b0b71fb98a098cf8e078f933aed78e560",
+        "src/language_identification/data/__init__.py": "d757940344a0e7ddda758247939a2fc40694d18063416d483b0986cb243b4e83",
+        "src/language_identification/data/collation.py": "4176b5b61a8ad554790c0a051d60990b447d0a79c65c0830ea9f55d30612a4fa",
+        "src/language_identification/data/dataloaders.py": "dd48277b2d671bab1135ffed70946b117f9836fe98f0900e1332826408ad08cf",
+        "src/language_identification/data/dataset.py": "e00eff501466478244240603cfc111556e724c85b5301bbedc741ab388423fd5",
+        "src/language_identification/data/manifests.py": "9c266a4164a115ac184d3bfd098de4d8e756237f738b259ab4ecbef6ad6133f5",
+        "src/language_identification/data/pipeline.py": "c72417673705104617afcf45b2cb6804d453350fd24690183aa3e737bba23c43",
+        "src/language_identification/data/wili.py": "0752af1161c134289abe7dbfb1b7b0ab6daacfb91b9b2cd20e01df37c898a125",
+        "src/language_identification/evaluation/__init__.py": "80d3de2adebaf2445e47045268305bbccd533d3417a063e7281b02ab50ddc718",
+        "src/language_identification/evaluation/adapters.py": "015aa1fd800283d5703cc349a8caeee2e82483e840eeba979f9190fb44baa2e0",
+        "src/language_identification/evaluation/bootstrap.py": "9e598eddd542295bca8424747094e39c68ae010d65858d5ddf9cc23ecd002690",
+        "src/language_identification/evaluation/comparison.py": "4fe215ed1b405875844d5b66db594adf3ea95846f51be27209474ea56d1b7786",
+        "src/language_identification/evaluation/held_out.py": "1a62981c1e0f9a872f3e8c9bf7fc4d4c4b4aa7ec886e4155ac732bbfe7cdbbec",
+        "src/language_identification/evaluation/inputs.py": "54017ca963a330f9fd1425941a6a0a21b9cbe0ee7cdaf669a14c07fc9bf24e54",
+        "src/language_identification/evaluation/metrics.py": "a96fc5a9985d3be7fde70dacb76c14e7d6048629ffabae43a4eede6193d865d9",
+        "src/language_identification/evaluation/prediction.py": "9ab9343ae1f19048904a32bb827170dd3e958f1eb8cb741a1997bb03e3f2ca1f",
+        "src/language_identification/evaluation/reporting.py": "20b25f92270e4a0e68977bc8cd17daac28021d17b75cae4bd8de45d67f34449d",
+        "src/language_identification/evaluation/text_length.py": "c72bd032bdf9ecd05e913e5ea476c3fee4a4ad540f9fa255ef7ea0be9b08035d",
+        "src/language_identification/language_codes.py": "8f940635ef96668107dee48a4b641a06fc3ed2433758c9da2daf145ccaf68c91",
+        "src/language_identification/models/__init__.py": "90b0ab94c2783305b91ff1ba42b7c326bd3750b53fbbd9397c24d5411d218bae",
+        "src/language_identification/models/attention.py": "9d4adca91a10fb00b95cab874aee7d81e179227b25c151b526cdb3c98af649d6",
+        "src/language_identification/models/classifier.py": "c1332af056e06d1bfbac7b29b6982f351d7f46186bcc61a8f2657250f1efc68f",
+        "src/language_identification/models/config.py": "e8ee2fe36f7a237662140b3bd72d7c3446466cfa2d8f8fbed65fe2409be3f139",
+        "src/language_identification/models/embeddings.py": "86e69a617c6c856270850bdb3af75d7203d4dcbd832059001ec0c3bae24cbc63",
+        "src/language_identification/models/encoder.py": "a08fea2b3ef5e32e258ee84e73ba5381607cd5bae1ad73d1d695371a8d464d04",
+        "src/language_identification/preprocessing/__init__.py": "3ef81273c160c81a12a282d4fcdf671337cae41ca8357297ab1bc630c717061b",
+        "src/language_identification/preprocessing/labels.py": "662fc8de28785d8ee767d669c248df5bb3a924d8fb5a2ef76668ed5ce5232ec7",
+        "src/language_identification/preprocessing/normalization.py": "87778f522dd4657d268263c354d60fb31bc8797cc87b44705acd814d7af88015",
+        "src/language_identification/preprocessing/tokenizer.py": "d3b844b29b1302af45b4a327035473bb1b913b42679b847401416bfce0638b25",
+        "src/language_identification/preprocessing/vocabulary.py": "54955fe3f3bc9a0a5767e54e9b4fc14b319f1bd5c1f38dc79059cab4e7a3aa19",
+        "src/language_identification/training/__init__.py": "bce6925bfc9cc6f96594e6104d0eb67584c851df443e6475b348b6d780c3f765",
+        "src/language_identification/training/checkpoints.py": "2ab019f47b5bf833693134a938b5881d86bf2619e7751fcfda09a7899caf95b8",
+        "src/language_identification/training/config.py": "f74d9e87469e20ca915ea73c61a6832ed0f26e28858c41f1fcd2e292b50bbe4b",
+        "src/language_identification/training/early_stopping.py": "15e3def0294248b7e895877b2d39cc05446df6d11b9d400e763b9e2c136c5200",
+        "src/language_identification/training/engine.py": "8bd4312c8b9f5b4ba7fb6b85fc16e5dc90ae76e0b2eb6b2f0cd89f2b95859384",
+        "src/language_identification/training/experiments.py": "c038c07a2e6d1ee190f3522608ec4f60c2243f8d303d7caf815aa8ff980f8ae0",
+        "src/language_identification/training/pipeline.py": "14531eea6969e1d6ecc92deb8ff2e658ef70aae6d90627ac319ce6b73c706cd4",
+        "src/language_identification/training/reproducibility.py": "b00e8ad36ea67fe7453bd30134d6d3f0b0187be804173b0f39f4e4bc22facbd5",
+        "src/language_identification/training/runner.py": "e86602baa1bbfd7f8395fbd0e255ce313ce900b6d2c626130d5ddd9ba024793f",
+        "src/language_identification/training/state.py": "fd5e708feb31895ee954bd4de133b5a859417c8ad2c441b9b6917d5d0cf28c44"
+      },
+      "entrypoint_sha256": "282626485abc0dde7211e8522df007a6be5ed33fcbbbbbe403de5f6f968e97ec",
+      "official_source_accessed": false,
+      "execution": "inference",
+      "numpy": "2.1.3",
+      "torch": "2.11.0+cpu",
+      "cohort_audit_manifest_sha256": "3bc5bd3b3decaabe9a03297a87653df08d58f30ea2be43c470102770de8847ce"
+    },
+    "artifacts": [
+      {
+        "path": "aggregate_metrics.csv",
+        "size_bytes": 4762,
+        "sha256": "303da4e24948ea6af99430c9552e8bd7af1abe66929a0e19f47e6bfba4adc934"
+      },
+      {
+        "path": "cohort_by_language.csv",
+        "size_bytes": 8364,
+        "sha256": "1e96abf30983f13f9208df8b66299eb59944fd97f0a14f9b040d292f337f11e9"
+      },
+      {
+        "path": "cohort_by_script.csv",
+        "size_bytes": 1182,
+        "sha256": "a64e17ded15be80fde37aa8e94fb15a769f46f5f70421bd2861f67f9c023e49b"
+      },
+      {
+        "path": "cohort_membership.csv",
+        "size_bytes": 1594951,
+        "sha256": "52ef1e9c8981a52b0a87a23e969f4347ca120a8e95f2059447bc39a904fac314"
+      },
+      {
+        "path": "cohort_summary.json",
+        "size_bytes": 683,
+        "sha256": "f75c9939840b016ed1e334d629dc17d77b79f2ee17f1def74b881d308f3eac6d"
+      },
+      {
+        "path": "model_paired_correctness.csv",
+        "size_bytes": 543,
+        "sha256": "d5cb750936ba17bdbc4f1d7661d0ed5f72e9eb4e87bb42499352cc60764676fa"
+      },
+      {
+        "path": "paired_differences.csv",
+        "size_bytes": 22488,
+        "sha256": "919bb18dda86f394f87e33f674a88d6cbc6e2f742fe524b6f510d258bdd92bd8"
+      },
+      {
+        "path": "paired_predictions.csv",
+        "size_bytes": 6869722,
+        "sha256": "2de23866d2c9481dbffc64988f7ac51a677190cdbd4578b474de608e9b5f26c6"
+      },
+      {
+        "path": "per_language_metrics.csv",
+        "size_bytes": 472830,
+        "sha256": "7a1bb1b16a260c627b3e64f0142e55016fa404bfd22d720d1422d6df508bd2fa"
+      },
+      {
+        "path": "per_script_metrics.csv",
+        "size_bytes": 62990,
+        "sha256": "6b69a64540101a555f4b85e8d28b4e65a35345cbeb82dbf6ac082a2df3ac3fc9"
+      }
+    ]
+  },
+  "source_cohort_manifest": {
+    "schema_version": 1,
+    "provenance": {
+      "scope": "validation",
+      "execution": "cohort_audit",
+      "inference": false,
+      "official_source_accessed": false,
+      "transfer_sha256": "888772eb47f6ffae202a761461ff60686a2f6d4162bd31bf4702f5815df0f4a1",
+      "wili_source": "original training members verified against freeze",
+      "source_file_sha256": {
+        "x_train.txt": "afac7e069450ec7ac2995c7b8203ae9445404a68dbc7a66fedb0f64d3720a12e",
+        "y_train.txt": "bd0d63a9ab19cb15594588d1bb1b43c4b1b39d7f102656a391c259ca862e0753"
+      },
+      "manifest_sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832",
+      "eda_sha256": "f2acc221069a38e49bbfcb5e3a778fb4e5bf866e444ca4759e2ad575a345d8a3",
+      "freeze_sha256": "22790012848ecf9a31efb69f65993da07cc7ce2db397e18c49e3184adb9a6a24",
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "protocol": {
+        "schema_version": 1,
+        "experiment": "E04",
+        "scope": "validation",
+        "word_lengths": [
+          1,
+          3,
+          5,
+          10,
+          20,
+          50
+        ],
+        "character_lengths": [
+          10,
+          25,
+          50,
+          100,
+          200
+        ],
+        "word_dominant_scripts": [
+          "Cyrillic",
+          "Greek",
+          "Latin"
+        ],
+        "max_code_points": 512,
+        "character_reference": "full_budget",
+        "word_reference": "50",
+        "batch_size": 32,
+        "device": "cpu",
+        "precision": "fp32",
+        "threads": 1
+      }
+    },
+    "artifacts": [
+      {
+        "path": "cohort_by_language.csv",
+        "size_bytes": 8364,
+        "sha256": "1e96abf30983f13f9208df8b66299eb59944fd97f0a14f9b040d292f337f11e9"
+      },
+      {
+        "path": "cohort_by_script.csv",
+        "size_bytes": 1182,
+        "sha256": "a64e17ded15be80fde37aa8e94fb15a769f46f5f70421bd2861f67f9c023e49b"
+      },
+      {
+        "path": "cohort_consistency.json",
+        "size_bytes": 1221,
+        "sha256": "5d19c708a943056252b735fbf71744152981df70d93ff3f068fccfb5e7373fed"
+      },
+      {
+        "path": "cohort_membership.csv",
+        "size_bytes": 1594951,
+        "sha256": "52ef1e9c8981a52b0a87a23e969f4347ca120a8e95f2059447bc39a904fac314"
+      },
+      {
+        "path": "cohort_summary.json",
+        "size_bytes": 683,
+        "sha256": "f75c9939840b016ed1e334d629dc17d77b79f2ee17f1def74b881d308f3eac6d"
+      }
+    ]
+  },
+  "analysis_script_sha256": "13f196f099c9feb00b45254d21e43b3b2e49b48b0430325e343ce268a7b577ca",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "metric_absolute_tolerance": 1e-12,
+  "language_f1_tie_tolerance": 1e-12,
+  "metric_verification": "All saved aggregate, language, script, paired difference and correctness tables recalculated",
+  "cohort_verification": "Fixed validation manifest, EDA scripts, eligibility metadata and ordered IDs in all conditions",
+  "inference_executed": false,
+  "training_executed": false,
+  "official_source_accessed": false,
+  "individual_predictions_exported": false
+}
