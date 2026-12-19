@@ -3,3 +3,26 @@ data/splits/** -text
 results/eda/** -text
 results/preprocessing/** -text
 results/model_architecture/** -text
+results/training/** -text
+results/fasttext/** -text
+results/held_out/** -text
+docs/held_out_results.md -text
+results/comparative_analysis/** -text
+results/text_length/** -text
+# Preserve fingerprints of frozen evaluator code and configurations.
+src/language_identification/** -text
+scripts/** -text
+configs/** -text
+docs/held_out_evaluation_protocol.md -text
+docs/held_out_evaluator_spec.md -text
+requirements-fasttext.txt -text
+# Treat preserved CRLF line endings as terminators during whitespace checks.
+results/** whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+src/language_identification/** whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/** whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/** whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/** whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve original audit evidence containing upstream whitespace.
+results/fasttext/metadata/audit/compiler.txt -whitespace
+results/fasttext/metadata/audit/fasttext_tests_initial_failed.txt -whitespace
+results/fasttext/metadata/audit/native_initialization_fix.diff -whitespace

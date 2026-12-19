@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "latest": {
+    "generation": "b62a82a5f53f433990f8ddb4587f7e4a",
+    "epoch": 1,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/b62a82a5f53f433990f8ddb4587f7e4a.pt",
+      "size_bytes": 8599088,
+      "sha256": "8af531beab613ca97b2106ab6e37555dad54f586a98436182a47783f26c9794f"
+    }
+  },
+  "best": {
+    "generation": "b62a82a5f53f433990f8ddb4587f7e4a",
+    "epoch": 1,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/b62a82a5f53f433990f8ddb4587f7e4a.pt",
+      "size_bytes": 8599088,
+      "sha256": "8af531beab613ca97b2106ab6e37555dad54f586a98436182a47783f26c9794f"
+    }
+  },
+  "previous": null,
+  "previous_best": null
+}

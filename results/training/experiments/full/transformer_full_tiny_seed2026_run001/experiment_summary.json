@@ -1,0 +1,32 @@
+{
+  "experiment_id": "transformer_full_tiny_seed2026_run001",
+  "scope": "full",
+  "profile": "tiny",
+  "device": "cuda",
+  "status": "early_stopping",
+  "stop_reason": "patience reached",
+  "completed_epochs": 16,
+  "global_step": 47120,
+  "best_epoch": 13,
+  "best_validation_macro_f1": 0.8821579050186885,
+  "latest": {
+    "generation": "cc8274506127428689d46bf360db784c",
+    "epoch": 16,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/cc8274506127428689d46bf360db784c.pt",
+      "size_bytes": 8617072,
+      "sha256": "fca19c53ab8fe9ad136eabd876d045c92be5e6771731cd83b6938744cfbb69e2"
+    }
+  },
+  "best": {
+    "generation": "8f5f2da510b8410b8b3348d02a0576a8",
+    "epoch": 13,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/8f5f2da510b8410b8b3348d02a0576a8.pt",
+      "size_bytes": 8613488,
+      "sha256": "0fa76ce1567be9fede6a6b985dd9b65977e7d393c9ff31efeca2110664cf38fd"
+    }
+  }
+}

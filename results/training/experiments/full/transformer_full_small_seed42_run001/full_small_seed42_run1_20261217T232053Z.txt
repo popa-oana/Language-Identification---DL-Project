@@ -1,0 +1,17 @@
+transformer_full_small_seed42_run001 cuda epoch=1 step=2945 train_loss=1.367014 val_loss=0.639572 val_accuracy=0.824240 val_macro_f1=0.824023 best_epoch=1 no_improvement=0 seconds=265.545 checkpoint=3e35b6b1ed864a439f144c8dc97e0ba4 status=running
+transformer_full_small_seed42_run001 cuda epoch=2 step=5890 train_loss=0.550278 val_loss=0.524450 val_accuracy=0.857321 val_macro_f1=0.858838 best_epoch=2 no_improvement=0 seconds=266.657 checkpoint=ba46ba0acb8d4f1e899383f128f0b75d status=running
+transformer_full_small_seed42_run001 cuda epoch=3 step=8835 train_loss=0.458293 val_loss=0.479327 val_accuracy=0.866816 val_macro_f1=0.865375 best_epoch=3 no_improvement=0 seconds=266.521 checkpoint=41297b806e4a478e92b4af4c74618c49 status=running
+transformer_full_small_seed42_run001 cuda epoch=4 step=11780 train_loss=0.410059 val_loss=0.461467 val_accuracy=0.873217 val_macro_f1=0.874315 best_epoch=4 no_improvement=0 seconds=266.650 checkpoint=1afb2bd776bc47dd9e280976bd4316d8 status=running
+transformer_full_small_seed42_run001 cuda epoch=5 step=14725 train_loss=0.372853 val_loss=0.443206 val_accuracy=0.878373 val_macro_f1=0.880856 best_epoch=5 no_improvement=0 seconds=266.440 checkpoint=9f85ac6d52004a66a7618b40ed6f353d status=running
+transformer_full_small_seed42_run001 cuda epoch=6 step=17670 train_loss=0.347483 val_loss=0.437877 val_accuracy=0.878845 val_macro_f1=0.879872 best_epoch=5 no_improvement=1 seconds=266.427 checkpoint=19417b52df1945d991d55a7049a9b3d0 status=running
+transformer_full_small_seed42_run001 cuda epoch=7 step=20615 train_loss=0.324555 val_loss=0.430629 val_accuracy=0.881681 val_macro_f1=0.882166 best_epoch=7 no_improvement=0 seconds=266.584 checkpoint=cfcb964306394e52855c441d004b3da1 status=running
+transformer_full_small_seed42_run001 cuda epoch=8 step=23560 train_loss=0.304003 val_loss=0.428577 val_accuracy=0.880736 val_macro_f1=0.881350 best_epoch=7 no_improvement=1 seconds=266.797 checkpoint=f7971c98fa654a3d931e2f57b340912a status=running
+transformer_full_small_seed42_run001 cuda epoch=9 step=26505 train_loss=0.288054 val_loss=0.422529 val_accuracy=0.882755 val_macro_f1=0.883459 best_epoch=9 no_improvement=0 seconds=266.422 checkpoint=5e46cdd6bbc54fac8571377e761679c7 status=running
+transformer_full_small_seed42_run001 cuda epoch=10 step=29450 train_loss=0.270263 val_loss=0.429982 val_accuracy=0.883356 val_macro_f1=0.882839 best_epoch=9 no_improvement=1 seconds=266.585 checkpoint=ed4c398471fe4dba936f8a6f2b8d47c7 status=running
+transformer_full_small_seed42_run001 cuda epoch=11 step=32395 train_loss=0.258019 val_loss=0.444045 val_accuracy=0.882841 val_macro_f1=0.883246 best_epoch=9 no_improvement=2 seconds=266.323 checkpoint=d55192d1b0594623b1fa8c7d64daf271 status=running
+transformer_full_small_seed42_run001 cuda epoch=12 step=35340 train_loss=0.244115 val_loss=0.448823 val_accuracy=0.881853 val_macro_f1=0.881919 best_epoch=9 no_improvement=3 seconds=266.517 checkpoint=2b24bdcb677f4057905694b5a66bf61f status=early_stopping
+Experiment: transformer_full_small_seed42_run001
+Directory: /kaggle/working/stage_6_10/experiments/transformer_full_small_seed42_run001
+Status: early_stopping; epochs=12; best_epoch=9
+Latest: /kaggle/working/stage_6_10/experiments/transformer_full_small_seed42_run001/generations/2b24bdcb677f4057905694b5a66bf61f.pt
+Best: /kaggle/working/stage_6_10/experiments/transformer_full_small_seed42_run001/generations/5e46cdd6bbc54fac8571377e761679c7.pt

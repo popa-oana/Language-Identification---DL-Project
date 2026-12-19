@@ -1,0 +1,10 @@
+experiment_id,scope,profile,seed,batch_size,completed_epochs,elapsed_seconds
+transformer_pilot_tiny_seed42_run001,pilot,tiny,42,32,17,198.95301343100004
+transformer_pilot_small_seed42_run001,pilot,small,42,32,8,201.80153584200002
+transformer_pilot_medium_seed42_run001,pilot,medium,42,32,5,424.7729029100001
+transformer_pilot_small_seed42_run002,pilot,small,42,64,8,189.74674684799993
+transformer_full_tiny_seed42_run001,full,tiny,42,32,20,2377.4845477109993
+transformer_full_small_seed42_run001,full,small,42,32,12,3274.8684865769997
+transformer_full_medium_seed42_run001,full,medium,42,32,16,15536.641129299
+transformer_full_tiny_seed123_run001,full,tiny,123,32,20,2495.239404193
+transformer_full_tiny_seed2026_run001,full,tiny,2026,32,16,1992.0015886360002

@@ -1,0 +1,4 @@
+experiment_id,scope,profile,seed,parameters,validation_macro_f1
+transformer_full_tiny_seed42_run001,full,tiny,42,711979,0.8861724539053022
+transformer_full_small_seed42_run001,full,small,42,1621739,0.8834592960689377
+transformer_full_medium_seed42_run001,full,medium,42,4821739,0.8820493563002869

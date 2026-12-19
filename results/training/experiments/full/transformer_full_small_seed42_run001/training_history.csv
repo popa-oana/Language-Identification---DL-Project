@@ -1,0 +1,13 @@
+experiment_id,device,epoch,global_step,training_loss,validation_loss,validation_accuracy,validation_macro_f1,best_epoch,epochs_without_improvement,epoch_seconds,checkpoint_generation,status
+transformer_full_small_seed42_run001,cuda,1,2945,1.367014,0.639572,0.824240,0.824023,1,0,265.545,3e35b6b1ed864a439f144c8dc97e0ba4,running
+transformer_full_small_seed42_run001,cuda,2,5890,0.550278,0.524450,0.857321,0.858838,2,0,266.657,ba46ba0acb8d4f1e899383f128f0b75d,running
+transformer_full_small_seed42_run001,cuda,3,8835,0.458293,0.479327,0.866816,0.865375,3,0,266.521,41297b806e4a478e92b4af4c74618c49,running
+transformer_full_small_seed42_run001,cuda,4,11780,0.410059,0.461467,0.873217,0.874315,4,0,266.650,1afb2bd776bc47dd9e280976bd4316d8,running
+transformer_full_small_seed42_run001,cuda,5,14725,0.372853,0.443206,0.878373,0.880856,5,0,266.440,9f85ac6d52004a66a7618b40ed6f353d,running
+transformer_full_small_seed42_run001,cuda,6,17670,0.347483,0.437877,0.878845,0.879872,5,1,266.427,19417b52df1945d991d55a7049a9b3d0,running
+transformer_full_small_seed42_run001,cuda,7,20615,0.324555,0.430629,0.881681,0.882166,7,0,266.584,cfcb964306394e52855c441d004b3da1,running
+transformer_full_small_seed42_run001,cuda,8,23560,0.304003,0.428577,0.880736,0.881350,7,1,266.797,f7971c98fa654a3d931e2f57b340912a,running
+transformer_full_small_seed42_run001,cuda,9,26505,0.288054,0.422529,0.882755,0.883459,9,0,266.422,5e46cdd6bbc54fac8571377e761679c7,running
+transformer_full_small_seed42_run001,cuda,10,29450,0.270263,0.429982,0.883356,0.882839,9,1,266.585,ed4c398471fe4dba936f8a6f2b8d47c7,running
+transformer_full_small_seed42_run001,cuda,11,32395,0.258019,0.444045,0.882841,0.883246,9,2,266.323,d55192d1b0594623b1fa8c7d64daf271,running
+transformer_full_small_seed42_run001,cuda,12,35340,0.244115,0.448823,0.881853,0.881919,9,3,266.517,2b24bdcb677f4057905694b5a66bf61f,early_stopping

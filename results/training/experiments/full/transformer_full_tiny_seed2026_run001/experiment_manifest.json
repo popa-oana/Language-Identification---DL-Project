@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "manifest_path": "experiment_manifest.json",
+  "artifacts": [
+    {
+      "path": "experiment_metadata.json",
+      "size_bytes": 5276,
+      "sha256": "ba822e599bc2cff8ff022236ada9bf2d28ed7b47c21daafbdb6b2ce023a15ec6"
+    },
+    {
+      "path": "model_config.json",
+      "size_bytes": 223,
+      "sha256": "552a40e86549318c72811a25adab935f5ab87fcf795c5cf64cd9f81b6c18f852"
+    },
+    {
+      "path": "training_config.json",
+      "size_bytes": 426,
+      "sha256": "cf7b5159cff6f9a0634a604b1c8b28dd16956e1644f68b95c46c3f13c038d6a2"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Profile,Seed,Completed epochs,Best epoch,Validation accuracy,Validation macro-F1,Validation loss,Global steps,Elapsed seconds,Status
+Tiny,42,17,14,0.959173,0.9600859551652394,0.196226,4267,198.95301343100004,early_stopping
+Small,42,8,5,0.957157,0.9579074883122318,0.198401,2008,201.80153584200002,early_stopping
+Medium,42,5,2,0.947077,0.9483062830495663,0.235266,1255,424.7729029100001,early_stopping

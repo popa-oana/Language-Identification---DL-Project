@@ -1,0 +1,108 @@
+{
+  "experiment": "transformer_pilot_medium_seed42_run001",
+  "git_commit": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+  "dataset_md5": "3dc5bd41587811ad6b0d04ae2f235f84",
+  "elapsed_seconds": 424.7729029100001,
+  "inventory": [
+    {
+      "path": "configuration/pilot_medium.json",
+      "size_bytes": 221,
+      "sha256": "46faeafa7b2b965bec4af7462fee67116052adfe8f4a0727c69b450abd82692b"
+    },
+    {
+      "path": "configuration/pilot_medium_seed42.json",
+      "size_bytes": 424,
+      "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+    },
+    {
+      "path": "experiment/checkpoint_manifest.json",
+      "size_bytes": 1293,
+      "sha256": "f7231927ead9732578aedd4edd2c898a8ecb250d3c22553aa3f6afc109a6748b"
+    },
+    {
+      "path": "experiment/checkpoint_manifest.previous.json",
+      "size_bytes": 1293,
+      "sha256": "0b34f8f5d65bf6dfbe34b06c3f5f60d75aa0797acf38e9ef64bc4a292769de95"
+    },
+    {
+      "path": "experiment/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "2761a9803da9f3e5c1a768371819df40d81839f17f3c850ce9ed540759afd70a"
+    },
+    {
+      "path": "experiment/experiment_metadata.json",
+      "size_bytes": 5278,
+      "sha256": "4e58ace65458b23a8d8c7a105e8f42dc004b9a6455ae2cade9bfce4b774c5f2f"
+    },
+    {
+      "path": "experiment/experiment_summary.json",
+      "size_bytes": 939,
+      "sha256": "7e912549c8c36b107156ee90d97d166200f3f49a38c01d253f01e7222f300ffa"
+    },
+    {
+      "path": "experiment/generations/57e962da58864172b8fc4ba940336334.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "f7231927ead9732578aedd4edd2c898a8ecb250d3c22553aa3f6afc109a6748b"
+    },
+    {
+      "path": "experiment/generations/57e962da58864172b8fc4ba940336334.pt",
+      "size_bytes": 27566493,
+      "sha256": "9e464a87c498ecb0fc7d07fbab74b4e106ca83767b89895a824f704a93ae95b5"
+    },
+    {
+      "path": "experiment/generations/648712d46d8a4f35bf88ab38f3436043.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "0b34f8f5d65bf6dfbe34b06c3f5f60d75aa0797acf38e9ef64bc4a292769de95"
+    },
+    {
+      "path": "experiment/generations/648712d46d8a4f35bf88ab38f3436043.pt",
+      "size_bytes": 27565277,
+      "sha256": "66396fa076e348f7c30a197ba65a8ac7599aebf7c083bb202cbe8b1e0108fe99"
+    },
+    {
+      "path": "experiment/generations/89f5bbed4a3b47838928fc56fbf9ea05.manifest.json",
+      "size_bytes": 699,
+      "sha256": "c61c3f0c282eb3b2e2831920a1f14cf690b2c814bbc615404bbba8d8d9ff1615"
+    },
+    {
+      "path": "experiment/generations/89f5bbed4a3b47838928fc56fbf9ea05.pt",
+      "size_bytes": 27561693,
+      "sha256": "98e259bf044f713c0405755e3ef4523f10e28cfe28e3f354ba5d32a548a5e030"
+    },
+    {
+      "path": "experiment/generations/b89b38ed17574ad995d30460d58f4e14.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "af00f7deea17d6f66eca3280923b7355b493255bccc22deaf046b30e700eea0c"
+    },
+    {
+      "path": "experiment/generations/b89b38ed17574ad995d30460d58f4e14.pt",
+      "size_bytes": 27562909,
+      "sha256": "0b2046ac9fe4c8c508685045cd337561d42e2931ba3f252525ec8f8e42f4316d"
+    },
+    {
+      "path": "experiment/generations/e86ef5e7a147491da0ad51ec4a2c3fbd.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "a6c00bd2933796455cc69bb6a4c57367caa776f54b5178ddd632813c890422dc"
+    },
+    {
+      "path": "experiment/generations/e86ef5e7a147491da0ad51ec4a2c3fbd.pt",
+      "size_bytes": 27564061,
+      "sha256": "3653e75475aa9c3a5c1d2ca9fbcc20167fe3643fcfa36a6726e8e49d12c6d47a"
+    },
+    {
+      "path": "experiment/model_config.json",
+      "size_bytes": 221,
+      "sha256": "83e469477469e016f620a2df3fa73ced5ed4738bc876bfe43b19ac9f13551e7d"
+    },
+    {
+      "path": "experiment/training_config.json",
+      "size_bytes": 424,
+      "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+    },
+    {
+      "path": "logs/pilot_medium_seed42_run1_20261217T225727Z.log",
+      "size_bytes": 1694,
+      "sha256": "3b94cff980130599512fded943e0ca074940a3857da9439be23917f740ff5f08"
+    }
+  ]
+}

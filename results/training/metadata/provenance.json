@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "stage": "6.10",
+  "phase": "A",
+  "purpose": "Experimental Artifact Consolidation",
+  "implementation_revision": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+  "branch": "main",
+  "source_directory_description": "External Kaggle download directory; configure its location locally.",
+  "distinct_experiments": 9,
+  "pilot_experiments": 4,
+  "full_experiments": 5,
+  "external_archives": 10,
+  "compact_audit_archives": 1,
+  "archive_member_records": 372,
+  "declared_member_checksums": 362,
+  "distinct_external_checkpoints": 122,
+  "epoch_records": 122,
+  "external_archive_inventory": "tables/experimental_archive_inventory.csv",
+  "source_member_mapping": "metadata/source_artifact_mapping.csv",
+  "external_checkpoint_inventory": "tables/checkpoint_inventory.csv",
+  "reference_checkpoint": "metadata/reference_checkpoint.json",
+  "other_source_files": [
+    {
+      "filename": "04-transformer-training.ipynb",
+      "size_bytes": 160387,
+      "sha256": "ccc9bb8d2bfa7d7507250c87e1ad2fdcef2e2f7d9d0471e0057d19523d254b07",
+      "repository_path": null,
+      "role": "external_operational_notebook"
+    },
+    {
+      "filename": "pilot_final_summary.csv",
+      "size_bytes": 528,
+      "sha256": "c1d395f9520c933a2014936a4f8cadeb37f22be2aed66496dd23fb593e662816",
+      "repository_path": "results/training/tables/pilot_final_summary.csv",
+      "role": "original_pilot_summary"
+    },
+    {
+      "filename": "pilot_seed42_summary.csv",
+      "size_bytes": 401,
+      "sha256": "9014e840027e5d568e7f7d6094fe7aed5c3eebb9cd4e20310c1ce0350878da4e",
+      "repository_path": "results/training/tables/pilot_seed42_summary.csv",
+      "role": "original_pilot_summary"
+    }
+  ],
+  "source_mapping_dispositions": {
+    "integrated_original": "Byte-identical original source member retained in results/training.",
+    "existing_reference": "Byte-identical source member already tracked under results/model_architecture.",
+    "byte_identical_reference": "Original input configuration equals the retained effective configuration for this run.",
+    "compact_alias": "Byte-identical copy in the compact audit mapped to the existing complete-archive artifact.",
+    "external_checkpoint": "Binary checkpoint retained only in the external ZIP; repository_path is empty."
+  },
+  "history_precision": "Log numeric tokens preserved verbatim. Full-precision best validation macro-F1 remains in experiment summaries.",
+  "limitations": [
+    "No training or inference performed.",
+    "No official test data used.",
+    "Checkpoint bytes verified without deserialization.",
+    "Raw source files unavailable in the audited directories; their recorded fingerprints are preserved."
+  ]
+}

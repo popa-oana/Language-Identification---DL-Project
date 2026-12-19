@@ -1,0 +1,1516 @@
+{
+  "schema_version": 1,
+  "artifact_count": 248,
+  "scope": "Files physically retained under results/training; this manifest excludes itself.",
+  "artifacts": [
+    {
+      "category": "documentation",
+      "path": "README.md",
+      "size_bytes": 5345,
+      "sha256": "50ce01e3412eabaf5174e9e536e4fce9f96ca04bf13e2d81e20b103c560e84e3"
+    },
+    {
+      "category": "original",
+      "path": "configurations/pilot/pilot_small_batch64_seed42.json",
+      "size_bytes": 423,
+      "sha256": "22b3644ebfff474e1a3eb612e1a47683792398a49380f5035a256f2bf4940925"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/checkpoint_manifest.json",
+      "size_bytes": 1297,
+      "sha256": "adc82f0ff8b191e9eb662ce03a5385ecaa62de14f78b2ec7d7f34e26719e4fa7"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/checkpoint_manifest.previous.json",
+      "size_bytes": 1297,
+      "sha256": "e6db2f06e6d6d320a5215ad5e2113abb56171640dae592dc28a41a26b37911f4"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "99c7a5e24c417144cbe9390103171333ae6411151cbe0e863ab13aa07907ca32"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/experiment_metadata.json",
+      "size_bytes": 5279,
+      "sha256": "77abcd67c060370f32e6bc4bc8319cfd210d9b182ade81d1e14c22a0bc210405"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/experiment_summary.json",
+      "size_bytes": 942,
+      "sha256": "d89fce4ed7b1c8384dc2de057e6bf178ea91e9f71b78282a41f4b289fdf2124f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/full_medium_seed42_run1_20261218T010557Z.txt",
+      "size_bytes": 4452,
+      "sha256": "9258805e4bed8f2601bac6211337994da08177d36d19854124c0bcb72be4f145"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/08f8fd83dc0b4793808bb8fca7f867f1.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "5a7dfa49f7500127dc33611fbf98eb2205c6fcf4bbf3fcfcdc9d1357b392e981"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/206fdfdf167b47578e08b1ee34fe0133.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "9abb81203d50ed21c6eba46360d8b987b69a6c6d4b66eb18a597b3efda30f61b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/5381bea1464b49b293d72468d1d6c219.manifest.json",
+      "size_bytes": 1297,
+      "sha256": "adc82f0ff8b191e9eb662ce03a5385ecaa62de14f78b2ec7d7f34e26719e4fa7"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/5ae85a6bb31d49fd910232c4d2c29c8f.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "cc21c2339c49b8574caf9764abb3bbf77aed6e3c35936d43104175af6e697f88"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/714a9be423e14a028bbe2f708bf15311.manifest.json",
+      "size_bytes": 1297,
+      "sha256": "7b5ffe98e0c8e0dd8f351790d01237efe41de602c81ffa573820eb68df12a0ac"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/7618dec318954650a532c2bae980dc20.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "bd2f3b7399dec4cc5055cbc6bab8756207e37f24427896c23f417532add7c85b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/7e736e30d1134d328cd234623f1323a1.manifest.json",
+      "size_bytes": 1297,
+      "sha256": "e6db2f06e6d6d320a5215ad5e2113abb56171640dae592dc28a41a26b37911f4"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/9cf2755e1b79405c986ec41280cee63c.manifest.json",
+      "size_bytes": 1294,
+      "sha256": "23444b267df8342db4c48efba9697e0248dd779739fb7b262a7e77083db1499b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/a5c64da522074ca6918086eea5bc857b.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "0b07335426801466995cd5bcdbdaf5d81b2d981a1eb41ecf3f1b3706d74cfc9b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/ab8885a1e9a34d019a65b4cb2e3ad6c2.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "350f7a33fb5b5fd6b2ca0356d908125e2b9f68eec8618afb7b3d7f2ace6da666"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/af5b4060a8404096b6eb8dca8b5e3371.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "ca6b376ec4283e232f6a51e0a5043c91e6352de37a9059d7ea0b7388abf63402"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/c16bb3de6c20407c85a543a91870745a.manifest.json",
+      "size_bytes": 1297,
+      "sha256": "13a82e9fddd8be4aa6719b9762ee7870436343ec9e9872efbf7b80d8bbfe954b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/ce88f8842add4443b3dc00b2bfdacda5.manifest.json",
+      "size_bytes": 1297,
+      "sha256": "5589d15be189a441464bbf07970b82b8d0ba56039463e4c81c0d0053be0d4e7d"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/e3ede92cb64441e2b374a8f88f642cef.manifest.json",
+      "size_bytes": 699,
+      "sha256": "7c853f7f10dc904b905f5fd7d4207be4e2c7f428947a97bdfed1ba5dc0298ab6"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/e547d7db0a9d46ffb42a3ceb0ff8ce91.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "0867c7df16c6faf22d4b253ee2f94904058a07ab87016eecf07b886edc032dd4"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/generations/f54b1b74e0224a1b817db79d4d79240b.manifest.json",
+      "size_bytes": 1296,
+      "sha256": "b7db3a6c4ca5a08e5121f0b10115284efc1e1d9d32808b7d7e442e13c19a3758"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/model_config.json",
+      "size_bytes": 224,
+      "sha256": "7f3e984e3894992d04e2c8d754b25ab72b9aa77ff0de9dbab1c2474591a3fbb4"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/training_config.json",
+      "size_bytes": 424,
+      "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/full/transformer_full_medium_seed42_run001/training_history.csv",
+      "size_bytes": 2447,
+      "sha256": "cb258aef0a9e45c2fe05f1a295c207b4660c74cb6f73cce87f43e0b242884808",
+      "rows": 16
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/checkpoint_manifest.json",
+      "size_bytes": 1295,
+      "sha256": "a2980251658ea10c357bd3b6067b18d68beacdc0fe21043fac7334ccc4098d4f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/checkpoint_manifest.previous.json",
+      "size_bytes": 1295,
+      "sha256": "c0d56afa139022ffd9875aad2c52a60114e57cd7925bc920af0703b05e0c5a52"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "3cb5a7faf4e63b9326bf222998f34c1b4eb671530e5854cc103e722483aafc03"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/experiment_metadata.json",
+      "size_bytes": 5276,
+      "sha256": "248bf54ba14904a2de03560ebffca664c7f100ba07ac2a1776ad0c67578e319f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/experiment_summary.json",
+      "size_bytes": 938,
+      "sha256": "f89d0a1d6b43cef7df95d496ffda8ca81a97cdd9da7b5d7f2ba1023d6c86d632"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/full_small_seed42_run1_20261217T232053Z.txt",
+      "size_bytes": 3429,
+      "sha256": "30475d094262e0552e4afb97fa5fae501f5ace4e7687fd360b9bb89e1ad9af5b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/19417b52df1945d991d55a7049a9b3d0.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "654469748b5412abf8a0acce273d74a6a70ce1090ef1055626d7dca4014525f4"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/1afb2bd776bc47dd9e280976bd4316d8.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "da0ec78919cd8cdcbcfa41f284e510517babb66c0a4a2baef7a4f55bb903b905"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/2b24bdcb677f4057905694b5a66bf61f.manifest.json",
+      "size_bytes": 1295,
+      "sha256": "a2980251658ea10c357bd3b6067b18d68beacdc0fe21043fac7334ccc4098d4f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/3e35b6b1ed864a439f144c8dc97e0ba4.manifest.json",
+      "size_bytes": 699,
+      "sha256": "c969acdc4feb7a79ca06247fee15e1d1176799878e2b088bb8a5b3b96098e294"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/41297b806e4a478e92b4af4c74618c49.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "98a8797448c1ec62f43fec2cc0738111c787b25ca2d9b82f36a0edbbd914307f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/5e46cdd6bbc54fac8571377e761679c7.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "cce695f01a4e1d96eca5af9502ab26f9078c316b548a4c8e8f8e93f329c8c457"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/9f85ac6d52004a66a7618b40ed6f353d.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "8cdab3b24924792c98f9dced22718690feed9aa4c90345bc73a271992f9b9ad2"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/ba46ba0acb8d4f1e899383f128f0b75d.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "d5a12010e28f15511df049a9d2bcbfd9bcbad2cb02bdbf0831e808fcd0f2d08b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/cfcb964306394e52855c441d004b3da1.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "355580f1e784782e015135191e7840eaf4e1a8b902bbc797b66101d260fff832"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/d55192d1b0594623b1fa8c7d64daf271.manifest.json",
+      "size_bytes": 1295,
+      "sha256": "c0d56afa139022ffd9875aad2c52a60114e57cd7925bc920af0703b05e0c5a52"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/ed4c398471fe4dba936f8a6f2b8d47c7.manifest.json",
+      "size_bytes": 1294,
+      "sha256": "a289dc6b7059e207a0a55dceea62eb25861e549c1e59b80544ec1d14c05e49a5"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/generations/f7971c98fa654a3d931e2f57b340912a.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "ea31b9dd705b02b17ec0afc7714d52d0d14d263c059bb3a93583f89d6dc8b29c"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/model_config.json",
+      "size_bytes": 224,
+      "sha256": "e280b493751708b911fc1abf172a0d0ec06af45b95b55feb8d3254c0fa4ae493"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_small_seed42_run001/training_config.json",
+      "size_bytes": 424,
+      "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/full/transformer_full_small_seed42_run001/training_history.csv",
+      "size_bytes": 1865,
+      "sha256": "76af102f763ce42cb436fc1ef180a82d7a45e0831ce2be7ee030fe50db38e3fe",
+      "rows": 12
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/checkpoint_manifest.json",
+      "size_bytes": 1293,
+      "sha256": "1c40cd8df3d61787c1eea5490ddd6c1f7ad8862515f15c2f0e2413acc7eb6a94"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/checkpoint_manifest.previous.json",
+      "size_bytes": 1293,
+      "sha256": "dd1902f2a8bcac6eb5c3526ee9a4cc041ddf2eacc20d99a6faac3ed2e4993fb3"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "f9ef303984ce02f6aefa360c0467c559638414a0d0b91665af81281bb14353b4"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/experiment_metadata.json",
+      "size_bytes": 5274,
+      "sha256": "7e64ed3a3bc132c25eba9dffe2bde4bfc691ed0a667d466b7b4dd02193953357"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/experiment_summary.json",
+      "size_bytes": 939,
+      "sha256": "87006391529e4b775cdc9dc45ebba53b059d72d0a08b1cb7e13828c1f27e67c5"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/full_tiny_seed123_run1_20261218T163539Z.txt",
+      "size_bytes": 5425,
+      "sha256": "2f0b6c301bd16977a4a9196ccc3c39066b27818d296126d25d80fa7f58a9d97a"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/0f1068992dde4360b012b005fe860c2a.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "453499d79d552dc1d398a6731d084649aeba362c86aee0729037371e87dfa0f1"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/17817b740eb245a2b90f1d03bdb44428.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "c5aba1a197d04ae382f9f9d0dea5a0f1ef5bdd4452fc1b679aaef5836f83aada"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/1a18847cdaa7446b8d0ebac825f63308.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "2bfe10dace51f749b1a4acd0abe903e3b61615e5b9cd52c9a46714546082eeeb"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/2bf3c49464fd453499418ff211da74cf.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "dd1902f2a8bcac6eb5c3526ee9a4cc041ddf2eacc20d99a6faac3ed2e4993fb3"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/348a2c0848c849fabdd563608762e8ee.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "2a3fecd90f9387a9ef20133ba697b344fcd9404997cd98708720383a09e91ac6"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/35ed81b92d7a4701a8612c1e36b1ada4.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "18bce56b73184440b15a5eca8f9faedf8745ee13b94cc637b74a41de706332b7"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/490917f694c8411b897ba5faa52ede11.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "1c40cd8df3d61787c1eea5490ddd6c1f7ad8862515f15c2f0e2413acc7eb6a94"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/55ed6487945c40a5b7393f78a59138b9.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "04c84d8cb2de2cbfb4a0892e1804421444db3bb60bbc9a746cc8a5aa76f86da3"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/60645a2d41cc49ecb6874af902496558.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "041ec2fcfb117d67a8879d34eb41667fdff0b936c848088d7d55f0ccc72cc0fc"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/641ffd896f5d4bedb6fb267aa388573a.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "7f013bb2ebda471b39642ef3763363754ae0dc30543a462e596dbf9ba2916784"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/64b77cb216994e3e83de1ad565aad5e1.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "3e741e4a8da40e7bcde372ea63d9bab3d8d0fdc33cc214970f4ec9e312e9afe9"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/72402ce211b14be0bea09e47753ced1c.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "71fe9382f4ada26862263c34b9bdd7e8d4d44d85dd877a7a7c2bf6c83f02da5d"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/8750a8fe28004849afe24bdd43a20938.manifest.json",
+      "size_bytes": 697,
+      "sha256": "5d2bb85203eba9ca2ed8b1755a51bbf5c65d99c20ff53efcbc9b9e13e4dee277"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/9873c686aa3a4f1fa8963064db5ca356.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "21f514fcdb30c703ca414823b9bf34aa490854408da3acdf448b3ca6f74d6fb3"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/9f600771aade473aac274a0e1e1b82cd.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "5e349f27a67d638d8fbe28e7969f85f69ac7a4df1ee881c851be114ba716d092"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/b34418ea005a4a5ca341369d2ea8b0f5.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "6cded9aff2e430fe1933b760af03ca74f6a3eb8cca41f0b3220641ec2f8b65e8"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/d39608bb5c544a6c8b47500e6f981871.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "1ad29f47ac9e4e73fc2327c83646019c1c688aa7bb5773db30986ba0c1d851ff"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/e7228273ba5f48ac9105d9d658da57ff.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "f9068b6a014ab8a3b125363749005d13d4780f93e85912f839c14704f926e201"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/ea14094639544b0581ffad3e32267dff.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "b1220b9d109ee1d02f6369a18a469aeb1e88c1b44518087f910e25a8d6ed24a1"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/generations/fbbb229df385490093fedb01b667ee11.manifest.json",
+      "size_bytes": 1291,
+      "sha256": "a9229d2dff5484e968bf71242c3ef2314df5c0b6e1b4678aec521fcb73fc98cf"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/model_config.json",
+      "size_bytes": 223,
+      "sha256": "552a40e86549318c72811a25adab935f5ab87fcf795c5cf64cd9f81b6c18f852"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/training_config.json",
+      "size_bytes": 425,
+      "sha256": "4714476d43aeefd6b476975ded4f450c7a217d73cfab474d58a96b565453846c"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/full/transformer_full_tiny_seed123_run001/training_history.csv",
+      "size_bytes": 2992,
+      "sha256": "eb00ae6ac08ba25b9e800734a3fb836857a337b0be610d15d281a8d39171c83d",
+      "rows": 20
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/checkpoint_manifest.json",
+      "size_bytes": 1293,
+      "sha256": "61d1b66b7407b22a18353dabd7a9bf948031a342ff30d96ba27b482c7441d70b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/checkpoint_manifest.previous.json",
+      "size_bytes": 1293,
+      "sha256": "2417aae86f1b02f721d15da5c9e887090b1b1af40f8308e865dd547ada8c8a25"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "371046504c9470b94fd004e75768ca9b1e8bcf87ba07fcb77bf6c843bb6ac459"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/experiment_metadata.json",
+      "size_bytes": 5276,
+      "sha256": "ba822e599bc2cff8ff022236ada9bf2d28ed7b47c21daafbdb6b2ce023a15ec6"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/experiment_summary.json",
+      "size_bytes": 938,
+      "sha256": "757cfa0bfdd731ecc3de573757159d1cca46d528cb58bb938b56ae3414259899"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/full_tiny_seed2026_run1_20261218T172321Z.txt",
+      "size_bytes": 4453,
+      "sha256": "3d44add24537ae273561f8232bcef1206de6abfb1f5da08e4ad51bf24332b0c6"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/05edb2302c944385aa07e48965ae6316.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "bfc59e688237ddf8c1eac591282e8e651898cbdae6840567b485e62a320acc6f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/0e02840ada6849b8871e4221d692f289.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "c55bb19622f688c90f7f7ade9f084201339d31cfedec70229f4d77585f26902a"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/2c56fb3dd0954f148a81bde14b543e39.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "79eca1e0af370ebb0981cccb76977b73f70a4c3a952460dd9cd1b7afc7e9a412"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/553cfbda122e4b9eaf84358712b31724.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "90247d6a30622adf1ff5123eeed8773328286e4072dc915775b36d6cd0a272a3"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/692bed739edc402693e32573919bab0d.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "4915f03744df20d435253eca06ce176e4eb527c13be8b3a2df40b1acf72aa36f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/766b1eb53d924002a16ff0ed21829471.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "c6236d4e21220cb2fdbb1f3c73d1bc6eaf27f34c87deb3708f34bd87f648a344"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/83e9898a6eaf4b85b555e27878d7fa43.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "45e133d1570535d375c921a76e97ef070d7c65b96c6b7f1c77cb55fd43b2e390"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/87aa9309588d418e90c4070855489912.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "2417aae86f1b02f721d15da5c9e887090b1b1af40f8308e865dd547ada8c8a25"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/8f5f2da510b8410b8b3348d02a0576a8.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "105d17d643dd1712127551f725e320cc1a9709e5b77bc1a499c50f9a5d6a9c37"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/9da98765a301406fa0c4a35b690d5e9d.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "5875cd590b81cc059571c545cdfc4845393a4ce1a2ba3ad55855b5457a9bab72"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/a000c5b4779540f199e163540592a94c.manifest.json",
+      "size_bytes": 1291,
+      "sha256": "46253a27bd15fa85e825fe6885ae2f7f56956dad0666c12b9520d33d1e4714b8"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/b62a82a5f53f433990f8ddb4587f7e4a.manifest.json",
+      "size_bytes": 697,
+      "sha256": "af1149ed0622164389f82039eb4740100445ad269543cbe3c4fe4c9d7710c9c4"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/c987f23f25564c7eb89456088f20b03f.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "11034012dc625c81030b6f5223927125182bccb85c4112cdb0ec7fd1692a0fa5"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/cc8274506127428689d46bf360db784c.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "61d1b66b7407b22a18353dabd7a9bf948031a342ff30d96ba27b482c7441d70b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/e66df736d1244962b45e74cb099d4e82.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "3a7869f37ed2f358343ce99472f995bdad2a526a894c7120a91d9c93c0612ef6"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/generations/ff7339c265bf43f7b005ec61f8b1115c.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "9b39586907109c29afee0f008fb743fb9941177e3c3895991fd2c3cf13592a13"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/model_config.json",
+      "size_bytes": 223,
+      "sha256": "552a40e86549318c72811a25adab935f5ab87fcf795c5cf64cd9f81b6c18f852"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/training_config.json",
+      "size_bytes": 426,
+      "sha256": "cf7b5159cff6f9a0634a604b1c8b28dd16956e1644f68b95c46c3f13c038d6a2"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/full/transformer_full_tiny_seed2026_run001/training_history.csv",
+      "size_bytes": 2448,
+      "sha256": "4e8703ccd1786f11ae69e24fc91aa5075b07b1cf4e263577639350101b430e25",
+      "rows": 16
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/checkpoint_manifest.json",
+      "size_bytes": 1293,
+      "sha256": "aa9d1e39b8d2ebb70b9227ad76d6815c6b333c9517877d05a2f89cf076226c86"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/checkpoint_manifest.previous.json",
+      "size_bytes": 1293,
+      "sha256": "3a00e6d961096bad575ad5546f2027d915d28e28f3df52d427cafdbd4e36bfc8"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "8e79db92e7f79d6623103154c49f076647dbc5b55039bf5cdd5d7a56e401e92b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/experiment_metadata.json",
+      "size_bytes": 5272,
+      "sha256": "b047f62fa319197b109f3bf771afbbbc5cae7c8d88fa31f689165e6653357f2b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/experiment_summary.json",
+      "size_bytes": 938,
+      "sha256": "e2ab0c35a2fd60edd5746fc39100cfad3de5cf47d6f4ffc0ec23cf501c948eb8"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/full_tiny_seed42_run1_20261218T002112Z.txt",
+      "size_bytes": 5401,
+      "sha256": "089ca7239b2956702c48532ff926bebf728132065dc9f33a084b074a8611c4ca"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/1e39f2d24206456082f970a5c556ec2d.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "3a00e6d961096bad575ad5546f2027d915d28e28f3df52d427cafdbd4e36bfc8"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/2778b09e3d5c426ca0e24c5d1c5e0396.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "a8bc65965dc1ce1bfdaab8dc3f9c94fd3fe64db831d3594c98932de4a3697925"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/3660b29b758544f1b62e069a342df7f0.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "030dbe27d00e502f81a8f2801936d371db46f0b96e909865460979777d70284e"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/3b73e1ff007f457eb436cebbc7868932.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "ba8b5650ac0edffa4cc246a0060eac3e31048cc3f69435dd1d3be8e061066daa"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/4c8ec10bc76642f794f2263be59af56f.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "0e046cb017da2541bf6bef86e6b1ec8dd7e3178690e92dfacbd6ed039b596cbc"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/53e5c7f06e954684846d948f79d9b0d4.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "adca83a75c428b36d45d83a83c1f44f5fc03f19fe1291314e8371f3951d14a61"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/6376743c1d5f4e4a8374454920df8e19.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "a4a73d234c160377fbbb71e85b83110306772a4ee4780c2c2879c2d1dd193658"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/66ce54985b404a9289c87f4d9c1797e8.manifest.json",
+      "size_bytes": 1291,
+      "sha256": "d4555c295e12e90c76e91871fb0b6e37028c38584fcad6ae3765dfc3081882e9"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/717abb077804473b8860ab671af264e8.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "0e4c7edd38031ed703f273ed7722b0f77a0b8aa65c003b8427ce5264cf2094f2"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/75b5a76f326c4bd8884acb1404b38e23.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "2d9f4b3fc06c706f82e7b3f6f0802e1aa2f4fb7f3fc7423bd8617cf73506c2ba"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/89bae13c07ab40a199d209829bd595c7.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "cf8b083211daad99a14936026e73bcde7bfa7cfeb8d8e692f8e06cbf1068d5bc"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/916b5898058948b79cce82540dc3aefd.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "4f96b8179b0c8b415e626d591a438c3c9fb8394de50872cd5ac3d2a97878c7a9"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/9b0d000586c24e24840e01e78351bfc8.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "aa9d1e39b8d2ebb70b9227ad76d6815c6b333c9517877d05a2f89cf076226c86"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/cefcc7617543482183693bf3a3377186.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "51b003afc421cc91d055cb82d9aaa626a6a055eb49a735da023b0ee83df3b0d5"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/d2bc16d7e0124f178abd29e4d481242f.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "624247b80aeda1fa114e588c7e4633b7db7bbaab4aea141723205eaffd8762b6"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/dbdff1b3626c482c9f56a7a7afea487f.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "490b92031896faee13889c896ac1fa0d86b292fff623c7c58f1f3e7ad7663b5b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/dd8f5d964e6d4ca79d565140921c034c.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "91677e8c1975e578fb045dfbefea91bc034c0fe91c1f9059af4ac28c141c84ee"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/e8fa656656014a529501082aad39cc42.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "9ec928c22084f636094b2213959ef1a19c13257a17934cb41f4d6c4286825115"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/ebe0e2fd5b9142b583fcc3ec93ea655f.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "2475c393e68a00d1d4021001a9a00c05ae6f77a7d9eda188deee6700c46e9550"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/generations/fc331ce33fb149f3bcd2c3adf26f8b68.manifest.json",
+      "size_bytes": 697,
+      "sha256": "7d59a8d258fdb1c213cc1794d8c53314d79d5ef76b851829032832630016ac5d"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/model_config.json",
+      "size_bytes": 223,
+      "sha256": "552a40e86549318c72811a25adab935f5ab87fcf795c5cf64cd9f81b6c18f852"
+    },
+    {
+      "category": "original",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/training_config.json",
+      "size_bytes": 424,
+      "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/full/transformer_full_tiny_seed42_run001/training_history.csv",
+      "size_bytes": 2972,
+      "sha256": "f98d939ec59a8593a088b5de751401bf8ae50f84de0df79abbf9d8029392e8d8",
+      "rows": 20
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/checkpoint_manifest.json",
+      "size_bytes": 1293,
+      "sha256": "f7231927ead9732578aedd4edd2c898a8ecb250d3c22553aa3f6afc109a6748b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/checkpoint_manifest.previous.json",
+      "size_bytes": 1293,
+      "sha256": "0b34f8f5d65bf6dfbe34b06c3f5f60d75aa0797acf38e9ef64bc4a292769de95"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "2761a9803da9f3e5c1a768371819df40d81839f17f3c850ce9ed540759afd70a"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/experiment_metadata.json",
+      "size_bytes": 5278,
+      "sha256": "4e58ace65458b23a8d8c7a105e8f42dc004b9a6455ae2cade9bfce4b774c5f2f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/experiment_summary.json",
+      "size_bytes": 939,
+      "sha256": "7e912549c8c36b107156ee90d97d166200f3f49a38c01d253f01e7222f300ffa"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/generations/57e962da58864172b8fc4ba940336334.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "f7231927ead9732578aedd4edd2c898a8ecb250d3c22553aa3f6afc109a6748b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/generations/648712d46d8a4f35bf88ab38f3436043.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "0b34f8f5d65bf6dfbe34b06c3f5f60d75aa0797acf38e9ef64bc4a292769de95"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/generations/89f5bbed4a3b47838928fc56fbf9ea05.manifest.json",
+      "size_bytes": 699,
+      "sha256": "c61c3f0c282eb3b2e2831920a1f14cf690b2c814bbc615404bbba8d8d9ff1615"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/generations/b89b38ed17574ad995d30460d58f4e14.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "af00f7deea17d6f66eca3280923b7355b493255bccc22deaf046b30e700eea0c"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/generations/e86ef5e7a147491da0ad51ec4a2c3fbd.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "a6c00bd2933796455cc69bb6a4c57367caa776f54b5178ddd632813c890422dc"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/model_config.json",
+      "size_bytes": 221,
+      "sha256": "83e469477469e016f620a2df3fa73ced5ed4738bc876bfe43b19ac9f13551e7d"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/pilot_medium_seed42_run1_20261217T225727Z.txt",
+      "size_bytes": 1694,
+      "sha256": "3b94cff980130599512fded943e0ca074940a3857da9439be23917f740ff5f08"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/training_config.json",
+      "size_bytes": 424,
+      "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/pilot/transformer_pilot_medium_seed42_run001/training_history.csv",
+      "size_bytes": 889,
+      "sha256": "386abd057ec7dd41e8ba5162d5cbc14fd1b862af0047317266f71d71550b1a74",
+      "rows": 5
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/checkpoint_manifest.json",
+      "size_bytes": 1289,
+      "sha256": "eacbb4364cde055c0e513fa4b94be66588ad8ff30c9294c00b803303a63a21dc"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/checkpoint_manifest.previous.json",
+      "size_bytes": 1289,
+      "sha256": "b8d456dc6c7b271a879f5713d66af70da743f70c7684b5680eea402f4080f29e"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "9c7819ae32f194f557ab670db657ac58011feda7de2d79d7fd10ec9468739c21"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/experiment_metadata.json",
+      "size_bytes": 5275,
+      "sha256": "f7443c7f0ab4016f575a6119a6dfcaf8cd42b08758c0ff4771fdec81b333d423"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/experiment_summary.json",
+      "size_bytes": 935,
+      "sha256": "31dc702dee40bd1b1a68ef938b344be42f445e8a68b1dee0244111079d5105eb"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/generations/1f9d3e21b3d8463b9e68066310ce3c6a.manifest.json",
+      "size_bytes": 697,
+      "sha256": "ebb28e4d580eb752cd15d73caa663d6293a121d4b461f3516afcd7d6e29b6e1b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/generations/7d36e3e62aab431fa8ac07be4d2c3c6a.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "be355fa5a6b86e13a3171a266d73f7dd0c23076c3668dc3b17144575c06d9b6b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/generations/7d736e3d057446808fd4236549c49270.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "eacbb4364cde055c0e513fa4b94be66588ad8ff30c9294c00b803303a63a21dc"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/generations/8e4eca564d584d85ad394f7d9bdf004e.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "4bbfee7d73a9c1d23796f60a6e172ab1a07a80220b5f06a2f3ec5099b1d0d3a1"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/generations/93764cf8cbd24986a0659d24ad8fc263.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "6f2078f417202680cdb6b3839749a83813dc857a3a312a9a2e93e8e68bce73a3"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/generations/b8d85dde704a45eea01bbcb10a5ba895.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "d0eb9823a94f6546f135bcf92ef5ba1c6639523dff331ac61121a73f2d87a7a5"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/generations/d660a593229641a2b6117de37669ef50.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "b8d456dc6c7b271a879f5713d66af70da743f70c7684b5680eea402f4080f29e"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/generations/fd79738ac91045b6a1c3f5ed9da81900.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "90388d8b0b7af4680e2e3b562435e7f984b1877e09d7357f00f08748612546aa"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/model_config.json",
+      "size_bytes": 221,
+      "sha256": "f276b83eb4fb03841b22db72f01aa4aec9c96f3bd27afbda7acdda735199560b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/pilot_small_seed42_run1_20261217T223838Z.txt",
+      "size_bytes": 2426,
+      "sha256": "7f8f74114b4d5edef22e70364a84dd8b82723e6c57908bf8b3d075483d273cbf"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/training_config.json",
+      "size_bytes": 424,
+      "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run001/training_history.csv",
+      "size_bytes": 1298,
+      "sha256": "1a458596d87de0795ad5db3ba00c3201916a1dbec860471350c20c54b65a9410",
+      "rows": 8
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/checkpoint_manifest.json",
+      "size_bytes": 1289,
+      "sha256": "315adfad1623f921299c0d1488ab9f4d655d3d2d20e9dbb7beeeb66d2fc05775"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/checkpoint_manifest.previous.json",
+      "size_bytes": 1289,
+      "sha256": "21a49b1cd5ab6270b31c17ab46aa4cf01abb639db75f9db640437147049f44f0"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "cfb84ef3889b23f045ce6e567c1119367276bdc1c4c701805dd94b46ee6cf6f4"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/experiment_metadata.json",
+      "size_bytes": 5275,
+      "sha256": "09c16d17b4845153635ecb6eef2746a904032252dc0548429497ff87dd1cec65"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/experiment_summary.json",
+      "size_bytes": 935,
+      "sha256": "ef6195eba8efe72b52efb6dfef31157d82029537496583e64da69341352f87fb"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/generations/2d67142a08d245f3ac1a6eb513a4923d.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "6596a2d1148b08d21cec74d7e228fcfe32a089cd783496d88155b728111006f9"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/generations/4a0a641554aa4dce86283485e009e710.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "bf2144e073677ecca28bd226ea0249feaee90c9449efbf49c818391e18020f4b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/generations/59902ce122854d23a8fe1e22793dd741.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "0824a6dd5615661cf4af0d03a60eb319f53957a43f64902845e84d10ef0b185c"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/generations/604ba23c950e4711aa29aca256735d0f.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "9d43a4f20f51bc332dfd864092067a7b82f3ba4de9eacd582790d08911bc529d"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/generations/831fd6c763ce4c48a969f932b94dbd96.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "315adfad1623f921299c0d1488ab9f4d655d3d2d20e9dbb7beeeb66d2fc05775"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/generations/9d3115ac40a745ab841530913067e74a.manifest.json",
+      "size_bytes": 697,
+      "sha256": "964630ddaaea0468df5110675054ef08255ba2aaf595642fc60e44e778d19d05"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/generations/ce0c56a2564b4b87806db3fdd439d977.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "c20cc4cd4e731e957cd985cea584e9187eec0eb9fb8e6da04bccd55318d6d909"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/generations/d5364914536948fb9473b2c03266a06f.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "21a49b1cd5ab6270b31c17ab46aa4cf01abb639db75f9db640437147049f44f0"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/model_config.json",
+      "size_bytes": 221,
+      "sha256": "f276b83eb4fb03841b22db72f01aa4aec9c96f3bd27afbda7acdda735199560b"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/pilot_small_batch64_seed42_run2_20261217T231141Z.txt",
+      "size_bytes": 2422,
+      "sha256": "0a69d0d25f0d05dcc3f1c275ff2f3b91b99504e25fae0105c3d6c0c9d72bc103"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/training_config.json",
+      "size_bytes": 424,
+      "sha256": "5b836e3b1f65d12e1835d6ea485d8271ef6325bbe992aac3e7514de02f2441da"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/pilot/transformer_pilot_small_seed42_run002/training_history.csv",
+      "size_bytes": 1294,
+      "sha256": "d50351ab0d54fb5f7848e36b40bca8aa8566b3fab2aa71b86b0f67393b56fa83",
+      "rows": 8
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/checkpoint_manifest.json",
+      "size_bytes": 1293,
+      "sha256": "3c35bd80578e7d5ed63487b7c4391c6ae1cd7e4f59ec1b03b7d23d6dd5dae666"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/checkpoint_manifest.previous.json",
+      "size_bytes": 1293,
+      "sha256": "e2c74b7760f2ead09d6d7f49ff2c236bb8bba919f507ebf4ab036937bc045574"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/experiment_manifest.json",
+      "size_bytes": 573,
+      "sha256": "cde00e57f8f7af434beee52743dc02a9b1682fe5bd412a3244ec54214663eceb"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/experiment_metadata.json",
+      "size_bytes": 5271,
+      "sha256": "0dd5c68713bd72a3c229b0e6abcc968978066be8fc23c49f9e0a675bff513db7"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/experiment_summary.json",
+      "size_bytes": 937,
+      "sha256": "0ef98fc4719a6b163fff748b62361fa307db0c2065f93ef3edaa906ef1ee0dc3"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/135a464100fc4af087122535f5e1dcf0.manifest.json",
+      "size_bytes": 1285,
+      "sha256": "a788cc7e50bb9ef522c7d138bdbf98fc791f46c18d361ea57027ff7d8f9066df"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/1c00eb78fe0a42cf95d0013493c813ae.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "3c35bd80578e7d5ed63487b7c4391c6ae1cd7e4f59ec1b03b7d23d6dd5dae666"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/2ecc210324b84bdb9315f5337a47dadc.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "65be7c8c42d11d554e639b40b9a4cf180be2480f20f24515796d0c1108fb95d0"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/3d408ac3f86f454cb0d2f6eee82371e6.manifest.json",
+      "size_bytes": 1287,
+      "sha256": "d6ce46f7b5e8b7ddf3a1741c7bf802ffeb6ff7012a4b4db132d4cb17c03868b9"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/3d6b0c2fe33642bdac77fc92f8ad8f94.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "0bee92b75d131793c0e4dc98c1a599e88058038e11a5c9db3c71ea992f1ce0b5"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/4253a0428be04080a86797ea75b59b2e.manifest.json",
+      "size_bytes": 1285,
+      "sha256": "6981a3cedcdc569184620b90f370ac1c70773fdd62f407d4d159762d41a844bb"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/7016cf78177a4434bf10edbfce167a56.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "ad185b3661674410482980bf0c5dd9da5ab811cee74899f22015cd25a0254e2f"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/794b02b5e6ed47eda250d0d36c3769e1.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "42b9b0ec08245ac11d00dac89b925f99b4788b64d743878e2d4f2375a55964eb"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/844dc84b5aa44f8994cb3fa81f2e6dd2.manifest.json",
+      "size_bytes": 1289,
+      "sha256": "2d33a339205864c74fa1b1ccd1d4df7fdc95b3598b7f51dfd0c545696cfc9829"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/ab3c42053c8e444b895a819f69d8ce88.manifest.json",
+      "size_bytes": 1292,
+      "sha256": "8a92c81fa9de0c5d196fbcf26d2c1f55234674f6f12fd8a157a3c776b184a669"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/b58f677d9ebb4237bf087b7a5d5854b4.manifest.json",
+      "size_bytes": 695,
+      "sha256": "460959ac59d25cdb05c142d591c6b022620d29aca991a52dae736939c29a3ab6"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/be5ddf794ab345848604aa45bf610e7a.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "e2c74b7760f2ead09d6d7f49ff2c236bb8bba919f507ebf4ab036937bc045574"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/c05a5863bdf44c4e8533910680f588b7.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "d712c0b5b3c4acfc682809406a354553b5df5ae97fd5e2db5c7178be165b7dca"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/cdba33f2acd24e3282383f5dd0c41542.manifest.json",
+      "size_bytes": 1285,
+      "sha256": "9defd6ec44bdfe70b783054cb26a4fe678314072580fc8a079a9f3aac1881f84"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/ced07079db134fb58c5bda7eb2a62930.manifest.json",
+      "size_bytes": 1290,
+      "sha256": "277d773541cb172fac6982b9a62e1b8f953f4d2347b2808d20dc2cd56479495d"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/cfff4ade005e4da385686dbef1d00f80.manifest.json",
+      "size_bytes": 1285,
+      "sha256": "ee105649a581fc7c7e3e6b9589e41e9dbd899dbce36d2bb23bc79c0a4ba27fc0"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/generations/e9fb8af2f7d1451081da6c68d01e98bf.manifest.json",
+      "size_bytes": 1293,
+      "sha256": "2500d52a636758c19b403d6641cca27f0c468e39f9faf4c123f2584540e20667"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/model_config.json",
+      "size_bytes": 220,
+      "sha256": "7c28de09192d982c7365adf2bdc56c343ba73c6f119da25dcb0f0d5bfa6bbb95"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/pilot_tiny_seed42_run1_20261217T224827Z.txt",
+      "size_bytes": 4629,
+      "sha256": "032d693a3f03219494307e937678d67a8ce148e27cff25be87874aca5bd122b7"
+    },
+    {
+      "category": "original",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/training_config.json",
+      "size_bytes": 424,
+      "sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0"
+    },
+    {
+      "category": "derived",
+      "path": "experiments/pilot/transformer_pilot_tiny_seed42_run001/training_history.csv",
+      "size_bytes": 2522,
+      "sha256": "d46a14f8de1aa2737d1dd115ac909c1aa9b5c4dcb17df4c5e10bb4b8e0f97929",
+      "rows": 17
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_architecture_learning_curves.pdf",
+      "size_bytes": 18507,
+      "sha256": "fd3ef64e8f5915dd1fa8639c5cbf8973f65f8e2e18f1498d8fa2b2114cc72d53"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_architecture_learning_curves.png",
+      "size_bytes": 123591,
+      "sha256": "1127e957514ecc7f901c922a6c16470af5333caa4cec0bde2f352b5922ea9df2"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_architecture_performance.pdf",
+      "size_bytes": 16511,
+      "sha256": "9db65981af978a7311d7db2b37e14fb05ea92ef3bc4d7920b93a5e40cc8677cc"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_architecture_performance.png",
+      "size_bytes": 49892,
+      "sha256": "3f2b8d404d10bd7aad4a5c1dc9df8f8b89c94a1c420b1746b67bfda7482224c7"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_parameters_vs_macro_f1.pdf",
+      "size_bytes": 15714,
+      "sha256": "39767f34fd640be76e94cd56df232e17adb12b5b54062c1bcb7b4744fcac43b3"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_parameters_vs_macro_f1.png",
+      "size_bytes": 46162,
+      "sha256": "4a43d38209f69a5044feb6e0f087011f62a93edcfbb24cb26a17b6424ebe3de5"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_tiny_seed_learning_curves.pdf",
+      "size_bytes": 18392,
+      "sha256": "1000d742571434c60ce7c7c16482541d8426ee0c6980b6df189a36e9f09252e7"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_tiny_seed_learning_curves.png",
+      "size_bytes": 124971,
+      "sha256": "82aaee1edad72cf7c608231201bf99c0c86e611ec87331f12d22876e14076d6b"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_tiny_seed_metrics.pdf",
+      "size_bytes": 16328,
+      "sha256": "d2de78b01a66a3a4d7a2ae442cd2667e5030ac22754881d1d5b751f5916b2bbc"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/full_tiny_seed_metrics.png",
+      "size_bytes": 65052,
+      "sha256": "f8deeac80ebe7de4e8e3d035f47085c3db074711b39e9043076f3d57554ebf1f"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/pilot_batch_comparison.pdf",
+      "size_bytes": 16112,
+      "sha256": "3ddea0ac1f1b20aabc98ba491a8aa07ebc2f1621075760aadf3906ac694b2f8c"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/pilot_batch_comparison.png",
+      "size_bytes": 47501,
+      "sha256": "196fe0b54ed0f859a5b331f507d0e5fcf3db374045cb12e5a61f3117d858e68e"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/pilot_learning_curves.pdf",
+      "size_bytes": 19057,
+      "sha256": "30e6288e52a8c8222e55c93bae4fefa4fa574c30df7eea73064b1beb806e0c33"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/pilot_learning_curves.png",
+      "size_bytes": 128566,
+      "sha256": "3dd1e2e61ee8759f50c167a055ea80d3f6b97e29ebfaad9c63f3949aa512715d"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/training_duration_comparison.pdf",
+      "size_bytes": 15361,
+      "sha256": "99fca7e8397dd4c763c6d95d8991002abcf0f4b7ef41d4601170cb9a97e357d4"
+    },
+    {
+      "category": "phase_b_figure",
+      "path": "figures/training_duration_comparison.png",
+      "size_bytes": 69142,
+      "sha256": "9bc36ee00d0caf7e3e248e7552beaed0b3f003404c553f4841bf224befc2a6bf"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/compact/Stage-6.10-Full-Medium-Seed42-Run001-Compact-Audit.json",
+      "size_bytes": 5975,
+      "sha256": "cdd349feac135b96a72ce38219296e478ce903ec757060cd47ea882933cb1ece"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.10-Full-Medium-Seed42-Run001.json",
+      "size_bytes": 8589,
+      "sha256": "7847c725accd6ce0a0df4f2a5961ea80fdf8a7a7739774400f0c8010bf2c7a53"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.10-Full-Small-Seed42-Run001.json",
+      "size_bytes": 6913,
+      "sha256": "d1ef4bd8bcfd8bb30c4439ec3f83d2f21c5967bdcf18c8f403a6eb819d1def1d"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.10-Full-Tiny-Seed123-Run001.json",
+      "size_bytes": 10177,
+      "sha256": "55d584f4e3c2790a7699b7c524f66074f997af4d655ef69f14662bac94e91279"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.10-Full-Tiny-Seed2026-Run001.json",
+      "size_bytes": 8544,
+      "sha256": "220706862955b0ea4ae3dbbfb4b29cc097c82b9eadd3897fe385fa32ed76a905"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.10-Full-Tiny-Seed42-Run001.json",
+      "size_bytes": 10177,
+      "sha256": "d16239458a5aee32b73718cb3c1f34d844dd5903c8f0ab7b3753feb51906e7b2"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.9-Pilot-Medium-Seed42-Run001.json",
+      "size_bytes": 4043,
+      "sha256": "d809d37e3234c401871f0812418e718308b9dc7b37dd61b726d2aaf095e30774"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.9-Pilot-Small-Batch64-Seed42-Run002.json",
+      "size_bytes": 5281,
+      "sha256": "141662a9de93aa575c00b236490761f8520ce094e6e99a505f7a370ac83afd39"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.9-Pilot-Small-Seed42-Run001.json",
+      "size_bytes": 5265,
+      "sha256": "1dad3b3c3af967754ec0997c1bcb62d3ce31ea123e2aaecc1006e34f8a4e0ca0"
+    },
+    {
+      "category": "original",
+      "path": "metadata/archive_manifests/complete/Stage-6.9-Pilot-Tiny-Seed42-Run001.json",
+      "size_bytes": 8946,
+      "sha256": "d788bcff38a04272c6537010b253649dd076fe9ba1f66fd2a5defc085062c632"
+    },
+    {
+      "category": "derived",
+      "path": "metadata/provenance.json",
+      "size_bytes": 2704,
+      "sha256": "fcf7e77dfb5906f1245d25f2f912a54d40c4e4430b03878ba9b2b528f9b7fc4b"
+    },
+    {
+      "category": "derived",
+      "path": "metadata/reference_checkpoint.json",
+      "size_bytes": 1386,
+      "sha256": "fdec55f90bea7461784ee63308b1b2aad5cef9de5341d0f9e000cf1774cb23b5"
+    },
+    {
+      "category": "derived",
+      "path": "metadata/source_artifact_mapping.csv",
+      "size_bytes": 98706,
+      "sha256": "66de1e452684ea030da26909a4c1e3ba392e36cd2eed8489547b19f1da9b007b",
+      "rows": 372
+    },
+    {
+      "category": "documentation",
+      "path": "phase_b_analysis.md",
+      "size_bytes": 3242,
+      "sha256": "4391ed821d11f03cec674b63546886164a6d02c108d20c8a7fe0a4468593f2fc"
+    },
+    {
+      "category": "derived",
+      "path": "tables/checkpoint_inventory.csv",
+      "size_bytes": 50813,
+      "sha256": "c040ef03d7e463c7ffdf5bad333190685e69d0eadb8544334fb7f5e3bab396da",
+      "rows": 122
+    },
+    {
+      "category": "derived",
+      "path": "tables/experimental_archive_inventory.csv",
+      "size_bytes": 4032,
+      "sha256": "252b457f47ed04e55160036c90f7381f1de07f4b109c65b54a3d0af0bc5a7744",
+      "rows": 10
+    },
+    {
+      "category": "phase_b_table",
+      "path": "tables/full_architecture_comparison.csv",
+      "size_bytes": 570,
+      "sha256": "63273402b6ab0df6a505fda52d8ea3c40bce21bd6441ad2172dabcd40091f951",
+      "rows": 3
+    },
+    {
+      "category": "phase_b_table",
+      "path": "tables/full_tiny_seed_stability.csv",
+      "size_bytes": 564,
+      "sha256": "e1c93b6a9a01b24d9915685d36fa101266b4cac1cc6d25ae818e4034ccbaa7ea",
+      "rows": 3
+    },
+    {
+      "category": "phase_b_table",
+      "path": "tables/parameter_performance.csv",
+      "size_bytes": 297,
+      "sha256": "2c3c1876ae3bc37b4b84e023164e8e76e7908a15eb7b6b91b75d89aac1e65158",
+      "rows": 3
+    },
+    {
+      "category": "phase_b_table",
+      "path": "tables/pilot_batch_comparison.csv",
+      "size_bytes": 438,
+      "sha256": "2e036feb0c53f9b3bf7767532d9c2ad58d7265de76afa689ebfe5eac732fcad5",
+      "rows": 2
+    },
+    {
+      "category": "phase_b_table",
+      "path": "tables/pilot_comparison.csv",
+      "size_bytes": 715,
+      "sha256": "bbd848d786fcfde674ca4889ffdd2b9494103d6656d51092926731fe7ce51bc8",
+      "rows": 4
+    },
+    {
+      "category": "original",
+      "path": "tables/pilot_final_summary.csv",
+      "size_bytes": 528,
+      "sha256": "c1d395f9520c933a2014936a4f8cadeb37f22be2aed66496dd23fb593e662816",
+      "rows": 4
+    },
+    {
+      "category": "original",
+      "path": "tables/pilot_seed42_summary.csv",
+      "size_bytes": 401,
+      "sha256": "9014e840027e5d568e7f7d6094fe7aed5c3eebb9cd4e20310c1ce0350878da4e",
+      "rows": 3
+    },
+    {
+      "category": "phase_b_table",
+      "path": "tables/seed_stability_statistics.csv",
+      "size_bytes": 403,
+      "sha256": "913f924ccb47c82a746e79ee14d9db995ad2d8f80b28ba8709d6f854d6a768c7",
+      "rows": 3
+    },
+    {
+      "category": "phase_b_table",
+      "path": "tables/training_duration_comparison.csv",
+      "size_bytes": 760,
+      "sha256": "1e8947e6fb86bc94f0fd6c52f8316ab6d3f36f56eac307b8b8ae251f011762f6",
+      "rows": 9
+    },
+    {
+      "category": "reproduction_tool",
+      "path": "tools/analyze_training.py",
+      "size_bytes": 15005,
+      "sha256": "c76ac93fcfef4844e213f1eee4a1b718f5de33edd0feb762d17743693384c274"
+    },
+    {
+      "category": "reproduction_tool",
+      "path": "tools/reproduce_history.py",
+      "size_bytes": 3511,
+      "sha256": "959311a4d50b8dfc77f7806fd12e8067c027a2ab31e085ddce925b12f1e71d72"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "latest": {
+    "generation": "05edb2302c944385aa07e48965ae6316",
+    "epoch": 7,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/05edb2302c944385aa07e48965ae6316.pt",
+      "size_bytes": 8606256,
+      "sha256": "b797516d8012f773c8adc128eddf3cbd8b99743602ad43c734c8212701b88203"
+    }
+  },
+  "best": {
+    "generation": "05edb2302c944385aa07e48965ae6316",
+    "epoch": 7,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/05edb2302c944385aa07e48965ae6316.pt",
+      "size_bytes": 8606256,
+      "sha256": "b797516d8012f773c8adc128eddf3cbd8b99743602ad43c734c8212701b88203"
+    }
+  },
+  "previous": {
+    "generation": "c987f23f25564c7eb89456088f20b03f",
+    "epoch": 6,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/c987f23f25564c7eb89456088f20b03f.pt",
+      "size_bytes": 8605040,
+      "sha256": "7370d0d493efe2f6e06bd667733a5bce352b8e279ce53590434dfc6c685867d5"
+    }
+  },
+  "previous_best": {
+    "generation": "83e9898a6eaf4b85b555e27878d7fa43",
+    "epoch": 5,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/83e9898a6eaf4b85b555e27878d7fa43.pt",
+      "size_bytes": 8603888,
+      "sha256": "6f6d516f03771a5eec432e495588c4080f0773154173d96d0aa2ce0a11e6ca0f"
+    }
+  }
+}

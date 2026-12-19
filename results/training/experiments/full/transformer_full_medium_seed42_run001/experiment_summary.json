@@ -1,0 +1,32 @@
+{
+  "experiment_id": "transformer_full_medium_seed42_run001",
+  "scope": "full",
+  "profile": "medium",
+  "device": "cuda",
+  "status": "early_stopping",
+  "stop_reason": "patience reached",
+  "completed_epochs": 16,
+  "global_step": 47120,
+  "best_epoch": 13,
+  "best_validation_macro_f1": 0.8820493563002869,
+  "latest": {
+    "generation": "5381bea1464b49b293d72468d1d6c219",
+    "epoch": 16,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/5381bea1464b49b293d72468d1d6c219.pt",
+      "size_bytes": 57991901,
+      "sha256": "89f34800bb7b4b06ee8bb830db87cff4639a3fff04eba03a4fc67808b96dc94b"
+    }
+  },
+  "best": {
+    "generation": "714a9be423e14a028bbe2f708bf15311",
+    "epoch": 13,
+    "kind": "training",
+    "artifact": {
+      "path": "generations/714a9be423e14a028bbe2f708bf15311.pt",
+      "size_bytes": 57988317,
+      "sha256": "cf0b2060f7e4d8454e4589d7b30da668088f243e5332538dd1f549dbeac8411a"
+    }
+  }
+}

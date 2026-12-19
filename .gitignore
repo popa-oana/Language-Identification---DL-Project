@@ -78,3 +78,21 @@ kaggle.json
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Private experimental inputs and per-example outputs
+*.zip
+*.zip.sha256
+*.zip.sha256.txt
+*.whl
+*.tar
+*.tar.gz
+*.7z
+x_train.txt
+y_train.txt
+x_test.txt
+y_test.txt
+predictions.csv
+*_predictions.csv
+cohort_membership.csv
+predictions.jsonl
+*_predictions.jsonl

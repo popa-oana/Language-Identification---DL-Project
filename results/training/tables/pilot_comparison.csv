@@ -1,0 +1,5 @@
+experiment_id,scope,profile,seed,batch_size,parameters,best_epoch,completed_epochs,validation_accuracy,validation_macro_f1,validation_loss,elapsed_seconds,status
+transformer_pilot_tiny_seed42_run001,pilot,tiny,42,32,78228,14,17,0.959173,0.9600859551652394,0.196226,198.95301343100004,early_stopping
+transformer_pilot_small_seed42_run001,pilot,small,42,32,354452,5,8,0.957157,0.9579074883122318,0.198401,201.80153584200002,early_stopping
+transformer_pilot_medium_seed42_run001,pilot,medium,42,32,2287380,2,5,0.947077,0.9483062830495663,0.235266,424.7729029100001,early_stopping
+transformer_pilot_small_seed42_run002,pilot,small,42,64,354452,5,8,0.956149,0.9568406463249903,0.191601,189.74674684799993,early_stopping

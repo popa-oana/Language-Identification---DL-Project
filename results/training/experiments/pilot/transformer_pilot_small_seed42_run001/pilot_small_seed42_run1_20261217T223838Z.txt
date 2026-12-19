@@ -1,0 +1,13 @@
+transformer_pilot_small_seed42_run001 cuda epoch=1 step=251 train_loss=0.845747 val_loss=0.283102 val_accuracy=0.930948 val_macro_f1=0.932555 best_epoch=1 no_improvement=0 seconds=22.992 checkpoint=1f9d3e21b3d8463b9e68066310ce3c6a status=running
+transformer_pilot_small_seed42_run001 cuda epoch=2 step=502 train_loss=0.206760 val_loss=0.224622 val_accuracy=0.943548 val_macro_f1=0.944245 best_epoch=2 no_improvement=0 seconds=22.454 checkpoint=b8d85dde704a45eea01bbcb10a5ba895 status=running
+transformer_pilot_small_seed42_run001 cuda epoch=3 step=753 train_loss=0.166178 val_loss=0.202566 val_accuracy=0.949597 val_macro_f1=0.950686 best_epoch=3 no_improvement=0 seconds=22.476 checkpoint=7d36e3e62aab431fa8ac07be4d2c3c6a status=running
+transformer_pilot_small_seed42_run001 cuda epoch=4 step=1004 train_loss=0.133493 val_loss=0.212008 val_accuracy=0.947581 val_macro_f1=0.948259 best_epoch=3 no_improvement=1 seconds=22.532 checkpoint=93764cf8cbd24986a0659d24ad8fc263 status=running
+transformer_pilot_small_seed42_run001 cuda epoch=5 step=1255 train_loss=0.114893 val_loss=0.198401 val_accuracy=0.957157 val_macro_f1=0.957907 best_epoch=5 no_improvement=0 seconds=22.651 checkpoint=fd79738ac91045b6a1c3f5ed9da81900 status=running
+transformer_pilot_small_seed42_run001 cuda epoch=6 step=1506 train_loss=0.107124 val_loss=0.176063 val_accuracy=0.951613 val_macro_f1=0.952299 best_epoch=5 no_improvement=1 seconds=22.935 checkpoint=8e4eca564d584d85ad394f7d9bdf004e status=running
+transformer_pilot_small_seed42_run001 cuda epoch=7 step=1757 train_loss=0.083635 val_loss=0.207618 val_accuracy=0.948589 val_macro_f1=0.949671 best_epoch=5 no_improvement=2 seconds=22.760 checkpoint=d660a593229641a2b6117de37669ef50 status=running
+transformer_pilot_small_seed42_run001 cuda epoch=8 step=2008 train_loss=0.077747 val_loss=0.210312 val_accuracy=0.953125 val_macro_f1=0.953340 best_epoch=5 no_improvement=3 seconds=22.814 checkpoint=7d736e3d057446808fd4236549c49270 status=early_stopping
+Experiment: transformer_pilot_small_seed42_run001
+Directory: /kaggle/working/stage_6_9/experiments/transformer_pilot_small_seed42_run001
+Status: early_stopping; epochs=8; best_epoch=5
+Latest: /kaggle/working/stage_6_9/experiments/transformer_pilot_small_seed42_run001/generations/7d736e3d057446808fd4236549c49270.pt
+Best: /kaggle/working/stage_6_9/experiments/transformer_pilot_small_seed42_run001/generations/fd79738ac91045b6a1c3f5ed9da81900.pt

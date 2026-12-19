@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "experiment_id": "transformer_full_tiny_seed42_run001",
+  "model_family": "transformer",
+  "scope": "full",
+  "profile": "tiny",
+  "run_id": 1,
+  "created_utc": "2026-12-18T00:21:19.265798+00:00",
+  "git": {
+    "revision": "9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06",
+    "dirty": false
+  },
+  "runtime": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "system": "Linux",
+    "release": "6.18.55+",
+    "machine": "x86_64",
+    "unicode_version": "15.1.0",
+    "resolved_device": "cuda",
+    "cpu_threads": 2,
+    "interop_threads": 2,
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": false,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cuda_build": "13.0",
+    "cuda_device_index": 0,
+    "cuda_device_count": 1,
+    "cuda_device_name": "Tesla T4",
+    "cudnn_version": 92700,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "configurations": {
+    "model": {
+      "schema_version": 1,
+      "vocab_size": 10363,
+      "num_classes": 235,
+      "pad_id": 0,
+      "max_length": 512,
+      "d_model": 64,
+      "num_heads": 2,
+      "num_layers": 1,
+      "ff_dim": 128,
+      "dropout": 0.1,
+      "layer_norm_eps": 1e-05
+    },
+    "training": {
+      "schema_version": 1,
+      "batch_size": 32,
+      "max_epochs": 20,
+      "early_stopping_patience": 3,
+      "min_delta": 0.0,
+      "selection_metric": "validation_macro_f1",
+      "seed": 42,
+      "device": "cuda",
+      "precision": "fp32",
+      "num_workers": 0,
+      "pin_memory": false,
+      "optimizer": {
+        "schema_version": 1,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08
+      }
+    },
+    "preprocessing": {
+      "attention_mask": {
+        "padding": false,
+        "valid_token": true
+      },
+      "batch_size": 32,
+      "max_length": 512,
+      "min_frequency": 1,
+      "normalization": {
+        "preserve_case": true,
+        "unicode_form": "NFC",
+        "whitespace": "collapse_and_strip"
+      },
+      "num_classes": 235,
+      "num_workers": 0,
+      "pad_id": 0,
+      "padding": "dynamic_right",
+      "pin_memory": false,
+      "pipeline_commit": "1ca37f0991711099d919a87f45c3eb920caae90c",
+      "schema_version": 1,
+      "scope": "full",
+      "seed": 42,
+      "tokenization": "unicode_code_point",
+      "truncation": "prefix",
+      "unk_id": 1,
+      "vocabulary_size": 10363
+    }
+  },
+  "fingerprints": {
+    "model_config_sha256": "552a40e86549318c72811a25adab935f5ab87fcf795c5cf64cd9f81b6c18f852",
+    "training_config_sha256": "be9441f0c0988adac03a96731c086dab252c496ccfa9e8ea3ded30008a6e53e0",
+    "preprocessing_config_sha256": "5dfccb70b05b97a5df75360122b5c29d292d8e6e32353045aa924a830b540809",
+    "artifacts": {
+      "dataset_train_labels": {
+        "path": "stage_6_9/data/y_train.txt",
+        "size_bytes": 480500,
+        "sha256": "bd0d63a9ab19cb15594588d1bb1b43c4b1b39d7f102656a391c259ca862e0753"
+      },
+      "dataset_train_text": {
+        "path": "stage_6_9/data/x_train.txt",
+        "size_bytes": 64085137,
+        "sha256": "afac7e069450ec7ac2995c7b8203ae9445404a68dbc7a66fedb0f64d3720a12e"
+      },
+      "label_encoder": {
+        "path": "Language-Identification---DL-Project/results/preprocessing/full/label_encoder.json",
+        "size_bytes": 2655,
+        "sha256": "1151aa3ef3055738cb6bc8502cd63e72e8cec4fed583c354d910cf6eaa0fa30c"
+      },
+      "model_config": {
+        "path": "Language-Identification---DL-Project/results/model_architecture/configurations/full_tiny.json",
+        "size_bytes": 223,
+        "sha256": "413e0f4282b7c50c40278af779e1d4642c1cb2804c0bfc5bc14ca0e3d24fd24e"
+      },
+      "preprocessing_config": {
+        "path": "Language-Identification---DL-Project/results/preprocessing/full/preprocessing_config.json",
+        "size_bytes": 598,
+        "sha256": "0120c31a20003923c6063aafc0bec1c9598bd7fd85e936e7fee7f2ca243db3e6"
+      },
+      "preprocessing_inventory": {
+        "path": "Language-Identification---DL-Project/results/preprocessing/export_manifest.json",
+        "size_bytes": 15691,
+        "sha256": "44f93865f1cbdcb9f9da84860f39dcb2bdce02cd0212b1d0bf773be5e05548e2"
+      },
+      "preprocessing_provenance": {
+        "path": "Language-Identification---DL-Project/results/preprocessing/metadata/experiment_config.json",
+        "size_bytes": 4447,
+        "sha256": "1a52520f98e1319b4464c784694c74255ff0c9505def1c1fb3927e31447322fb"
+      },
+      "split_test": {
+        "path": "Language-Identification---DL-Project/data/splits/test_overlap_manifest.csv",
+        "size_bytes": 2111890,
+        "sha256": "924844dace2cc4757377ef698b6c5ae496ce86654d1dc0b97ba158b922c3cd64"
+      },
+      "split_train_validation": {
+        "path": "Language-Identification---DL-Project/data/splits/train_validation_manifest.csv",
+        "size_bytes": 10466922,
+        "sha256": "a4cfbe2e3c1aafa20d0f10994e7b049ed21792260723f6b6a4881f3c9c06c832"
+      },
+      "vocabulary": {
+        "path": "Language-Identification---DL-Project/results/preprocessing/full/vocabulary.json",
+        "size_bytes": 112918,
+        "sha256": "de120bf463cbbcf5c0e717a2b4bc419c51c34c49f6e0d94d4a5e17c7f8b02a22"
+      }
+    }
+  }
+}

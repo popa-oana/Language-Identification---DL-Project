@@ -1,0 +1,17 @@
+experiment_id,device,epoch,global_step,training_loss,validation_loss,validation_accuracy,validation_macro_f1,best_epoch,epochs_without_improvement,epoch_seconds,checkpoint_generation,status
+transformer_full_medium_seed42_run001,cuda,1,2945,0.989313,0.604116,0.830082,0.828911,1,0,955.736,e3ede92cb64441e2b374a8f88f642cef,running
+transformer_full_medium_seed42_run001,cuda,2,5890,0.523304,0.519251,0.851865,0.851296,2,0,962.465,e547d7db0a9d46ffb42a3ceb0ff8ce91,running
+transformer_full_medium_seed42_run001,cuda,3,8835,0.444948,0.502150,0.862133,0.858415,3,0,961.660,af5b4060a8404096b6eb8dca8b5e3371,running
+transformer_full_medium_seed42_run001,cuda,4,11780,0.398161,0.480643,0.867804,0.868677,4,0,961.461,5ae85a6bb31d49fd910232c4d2c29c8f,running
+transformer_full_medium_seed42_run001,cuda,5,14725,0.359831,0.460846,0.870983,0.872343,5,0,960.574,ab8885a1e9a34d019a65b4cb2e3ad6c2,running
+transformer_full_medium_seed42_run001,cuda,6,17670,0.327683,0.459899,0.872873,0.874270,6,0,964.249,a5c64da522074ca6918086eea5bc857b,running
+transformer_full_medium_seed42_run001,cuda,7,20615,0.304646,0.469149,0.872959,0.873331,6,1,964.085,7618dec318954650a532c2bae980dc20,running
+transformer_full_medium_seed42_run001,cuda,8,23560,0.284334,0.470452,0.873346,0.874455,8,0,964.461,08f8fd83dc0b4793808bb8fca7f867f1,running
+transformer_full_medium_seed42_run001,cuda,9,26505,0.263537,0.472317,0.873990,0.875624,9,0,964.736,206fdfdf167b47578e08b1ee34fe0133,running
+transformer_full_medium_seed42_run001,cuda,10,29450,0.248832,0.494497,0.870897,0.870011,9,1,963.291,9cf2755e1b79405c986ec41280cee63c,running
+transformer_full_medium_seed42_run001,cuda,11,32395,0.235338,0.482851,0.876181,0.876094,11,0,963.906,f54b1b74e0224a1b817db79d4d79240b,running
+transformer_full_medium_seed42_run001,cuda,12,35340,0.222086,0.473058,0.880864,0.881161,12,0,963.796,c16bb3de6c20407c85a543a91870745a,running
+transformer_full_medium_seed42_run001,cuda,13,38285,0.212160,0.489738,0.880392,0.882049,13,0,962.954,714a9be423e14a028bbe2f708bf15311,running
+transformer_full_medium_seed42_run001,cuda,14,41230,0.199979,0.479767,0.880349,0.881819,13,1,964.188,ce88f8842add4443b3dc00b2bfdacda5,running
+transformer_full_medium_seed42_run001,cuda,15,44175,0.191059,0.490105,0.879404,0.879944,13,2,964.246,7e736e30d1134d328cd234623f1323a1,running
+transformer_full_medium_seed42_run001,cuda,16,47120,0.181948,0.500649,0.881036,0.880546,13,3,966.327,5381bea1464b49b293d72468d1d6c219,early_stopping

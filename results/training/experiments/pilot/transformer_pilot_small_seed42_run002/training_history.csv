@@ -1,0 +1,9 @@
+experiment_id,device,epoch,global_step,training_loss,validation_loss,validation_accuracy,validation_macro_f1,best_epoch,epochs_without_improvement,epoch_seconds,checkpoint_generation,status
+transformer_pilot_small_seed42_run002,cuda,1,126,1.202221,0.338858,0.909274,0.911088,1,0,21.119,9d3115ac40a745ab841530913067e74a,running
+transformer_pilot_small_seed42_run002,cuda,2,252,0.250626,0.227656,0.941532,0.942717,2,0,20.904,2d67142a08d245f3ac1a6eb513a4923d,running
+transformer_pilot_small_seed42_run002,cuda,3,378,0.183527,0.221535,0.946069,0.946951,3,0,20.986,ce0c56a2564b4b87806db3fdd439d977,running
+transformer_pilot_small_seed42_run002,cuda,4,504,0.148209,0.217426,0.947581,0.948290,4,0,21.109,4a0a641554aa4dce86283485e009e710,running
+transformer_pilot_small_seed42_run002,cuda,5,630,0.132413,0.191601,0.956149,0.956841,5,0,21.307,59902ce122854d23a8fe1e22793dd741,running
+transformer_pilot_small_seed42_run002,cuda,6,756,0.116137,0.187037,0.951613,0.952352,5,1,21.615,604ba23c950e4711aa29aca256735d0f,running
+transformer_pilot_small_seed42_run002,cuda,7,882,0.099438,0.184726,0.954637,0.955460,5,2,21.561,d5364914536948fb9473b2c03266a06f,running
+transformer_pilot_small_seed42_run002,cuda,8,1008,0.084443,0.194770,0.955141,0.955711,5,3,21.341,831fd6c763ce4c48a969f932b94dbd96,early_stopping

@@ -1,0 +1,4 @@
+experiment_id,scope,profile,seed,batch_size,parameters,best_epoch,completed_epochs,validation_accuracy,validation_macro_f1,validation_loss,elapsed_seconds,status
+transformer_full_tiny_seed42_run001,full,tiny,42,32,711979,18,20,0.885333,0.8861724539053022,0.439404,2377.4845477109993,max_epochs
+transformer_full_small_seed42_run001,full,small,42,32,1621739,9,12,0.882755,0.8834592960689377,0.422529,3274.8684865769997,early_stopping
+transformer_full_medium_seed42_run001,full,medium,42,32,4821739,13,16,0.880392,0.8820493563002869,0.489738,15536.641129299,early_stopping
