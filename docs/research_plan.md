@@ -5,7 +5,7 @@
 - **Master's programme:** Software Engineering
 - **Course:** Deep Learning, 2026–2027
 - **Assigned topic:** 5.6 — Language Identification
-- **Status:** Stages 1-7, including the approved E04 validation experiment and Stage 7 validation-only deployment evaluation, are complete. The final reproducibility audit has been completed and owner-approved. The scientific report and presentation remain to be prepared. The separately authorized frozen ONNX official/non-overlap extension (Node.js WASM, BS1) and E07 validation diacritic robustness, including supplementary error analysis, are complete and independently audited. Other optional analyses remain outside the approved scope.
+- **Status:** Stages 1-7, including the approved E04 validation experiment and Stage 7 validation-only deployment evaluation, are complete. The final reproducibility audit has been completed and owner-approved. The final scientific report and presentation remain to be prepared. The separately authorized frozen ONNX official/non-overlap extension (Node.js WASM, BS1) and E07 validation diacritic robustness, including supplementary error analysis, are complete and independently audited. The practical browser audit and approved presentation interface are complete. Other optional analyses remain outside the approved scope.
 
 ## 1. Research scope and motivation
 
@@ -13,7 +13,7 @@ This project investigates automatic identification of the language of a written 
 
 The central research problem is the trade-off between classification performance, available textual context, architectural complexity and computational efficiency. The work prioritizes algorithmic understanding and reproducible experimentation over graphical application development.
 
-The assigned topic recommends WiLI-2018 and a lightweight Transformer or embeddings-based approach. Its three proposed extensions are included in the scope: comparison with FastText in terms of speed and size, evaluation on shorter inputs, and quantization for browser deployment. A small architecture comparison is planned as an additional contribution. Other robustness experiments are secondary to these commitments.
+The assigned topic recommends WiLI-2018 and a lightweight Transformer or embeddings-based approach. Its three proposed extensions are included in the scope: comparison with FastText in terms of speed and size, evaluation on shorter inputs, and quantization for browser deployment. The completed architecture comparison and E07 validation diacritic robustness analysis are additional contributions.
 
 ## 2. Research questions and hypotheses
 
@@ -52,7 +52,7 @@ The effective training and validation subsets were established with `StratifiedG
 
 The full development split corresponds to 80.1906% training and 19.8094% validation; the pilot split corresponds to 80.16% and 19.84%. All normalized groups, including conflicting-label groups, remain in a single development subset. No normalized group is shared between training and validation. Full validation support ranges from 21 to 124 samples per class, and pilot validation support from 87 to 120. Group independence takes precedence over exact class balance. The pilot inherits the full split by label filtering without additional random partitioning.
 
-The official test partition is preserved unchanged and is not used for parameter fitting, vocabulary construction, preprocessing optimization, hyperparameter selection or checkpoint selection. Structural auditing identified 639 distinct normalized representations shared between the official partitions, affecting 3,147 official test samples. The complementary non-overlap subset excludes every test record whose normalized fingerprint occurs anywhere in the original official training partition (including the validation subset). It retains all 235 labels, with 51–500 records per class. This is a subset of the primary test set, not an independent benchmark. Its construction does not eliminate semantic, source-level or truncation-induced overlap. Both test scopes will be evaluated only with frozen configurations; the observed overlap is a limitation of the reference benchmark, not evidence of measured memorization. A separately specified deduplication experiment may be considered after the required experiments.
+The official test partition is preserved unchanged and is not used for parameter fitting, vocabulary construction, preprocessing optimization, hyperparameter selection or checkpoint selection. Structural auditing identified 639 distinct normalized representations shared between the official partitions, affecting 3,147 official test samples. The complementary non-overlap subset excludes every test record whose normalized fingerprint occurs anywhere in the original official training partition (including the validation subset). It retains all 235 labels, with 51–500 records per class. This is a subset of the primary test set, not an independent benchmark. Its construction does not eliminate semantic, source-level or truncation-induced overlap. Both test scopes were evaluated only with frozen configurations; the observed overlap is a limitation of the reference benchmark, not evidence of measured memorization. A separately specified deduplication experiment may be considered after the required experiments.
 
 The authoritative assignments are preserved in [train_validation_manifest.csv](../data/splits/train_validation_manifest.csv), [test_overlap_manifest.csv](../data/splits/test_overlap_manifest.csv), [pilot_train_validation_manifest.csv](../data/splits/pilot_train_validation_manifest.csv) and [pilot_test_manifest.csv](../data/splits/pilot_test_manifest.csv). Subsequent runs must load these manifests rather than generate a new split. Stable sample identifiers must be reconstructed from the original record order, and label alignment, normalized training fingerprints and group independence verified. CSV readers must preserve string labels such as `nan` (Min Nan Chinese), e.g. with `dtype=str` and `keep_default_na=False`; Boolean indicators must be parsed explicitly.
 
@@ -62,19 +62,19 @@ The implemented text normalization uses Unicode NFC followed by whitespace stand
 
 The validated pipeline uses Unicode code-point tokens, with a deterministic vocabulary constructed exclusively from the effective fitting partition for the corresponding experiment. A minimum character frequency of one is the reference candidate: the exploratory inventory of 10,806 characters plus padding (`PAD`) and unknown (`UNK`) tokens would require approximately 5.28 MiB for a 128-dimensional FP32 embedding matrix. A global frequency threshold of 10 yielded a corpus-level unknown occurrence rate of 0.0330%, but 3.1239% for Literary Chinese. This motivates avoiding aggressive global filtering; thresholds of two and five remain optional compression candidates. Vocabulary sizes and unknown rates were measured on the effective training and validation data. No vocabulary is constructed from the official test or validation partition.
 
-The vocabulary, label mapping, maximum input length and truncation rule are recorded in the preprocessing artifacts and will be retained with trained models. Padding is excluded from attention and pooling. The same text normalization and character indexing will be reproduced in JavaScript for browser inference.
+The vocabulary, label mapping, maximum input length and truncation rule are recorded in the preprocessing artifacts and retained with trained models. Padding is excluded from attention and pooling. E06 reproduces the same normalization and character indexing in JavaScript.
 
-The initial maximum sequence length is 512 Unicode code points, selected after comparing it with the 256-character alternative. The EDA found that these limits cover 82.20% and 46.42% of the original official training texts in full, respectively. These are exploratory coverage estimates rather than evidence of classification performance. The initial configuration uses minimum frequency 1, maximum length 512, batch size 32, zero workers, disabled pinning and seed 42. Selection used development data and CPU loading measurements. Truncation rates and prefix collisions were audited by scope and language where applicable. Predictive optimization remains subject to subsequent model validation. FastText receives the same normalized source text; for controlled accuracy comparisons both models will receive the same character-limited text, without additional model-specific content removal. Native unrestricted-input results may be reported separately and clearly labeled.
+The initial maximum sequence length is 512 Unicode code points, selected after comparing it with the 256-character alternative. The EDA found that these limits cover 82.20% and 46.42% of the original official training texts in full, respectively. These are exploratory coverage estimates rather than evidence of classification performance. The initial configuration uses minimum frequency 1, maximum length 512, batch size 32, zero workers, disabled pinning and seed 42. Selection used development data and CPU loading measurements. Truncation rates and prefix collisions were audited by scope and language where applicable. The completed model-selection and held-out comparisons retain this input budget. FastText receives the same normalized, character-limited source text, without additional model-specific content removal. Native unrestricted-input results may be reported separately and clearly labeled.
 
 ## 4. Deep learning methodology
 
 ### 4.1 Implemented Transformer
 
-The character-level encoder-only classifier is implemented in PyTorch, following the attention principles introduced by Vaswani et al. [3]. It is designed for training from randomly initialized parameters. No predictive training has been performed at this stage.
+The character-level encoder-only classifier is implemented in PyTorch, following the attention principles introduced by Vaswani et al. [3]. It is designed for training from randomly initialized parameters. Predictive training was completed in Stages 6.9 and 6.10; see the [training comparison](../results/training/phase_b_analysis.md).
 
 The pipeline supplies character IDs and a Boolean mask of valid positions. Scaled, trainable character embeddings are combined with fixed sinusoidal positions and dropout. Independent Post-LN encoder blocks apply multi-head self-attention, residual connections, layer normalization and position-wise feed-forward networks with GELU and dropout. Padding is excluded from attention and masked mean pooling. The linear head returns logits.
 
-Attention uses `softmax(Q K^T / sqrt(d_k)) V` with invalid keys masked before softmax. The head dimension is `d_model / num_heads`. Cross-entropy will be computed from logits during training. Softmax probabilities will require separate calibration assessment before interpretation as confidence.
+Attention uses `softmax(Q K^T / sqrt(d_k)) V` with invalid keys masked before softmax. The head dimension is `d_model / num_heads`. Cross-entropy is computed from logits during training. Softmax probabilities will require separate calibration assessment before interpretation as confidence.
 
 ### 4.2 Candidate configurations
 
@@ -86,11 +86,11 @@ Attention uses `softmax(Q K^T / sqrt(d_k)) V` with invalid keys masked before so
 | Feed-forward dimension | 128 | 256 | 512 |
 | Dropout | 0.1 | 0.1 | 0.1 |
 
-These are candidate configurations, not validated optimal settings. The Medium model is conditional on pilot resource measurements. Since these profiles change several variables together, their comparison measures the combined effect of model capacity, not the isolated effect of one hyperparameter. If resources permit, an additional controlled ablation will vary encoder depth alone while keeping other settings fixed.
+These are candidate configurations, not validated optimal settings. The original Medium candidate was conditional on pilot resource measurements; all three profiles were ultimately evaluated. Since these profiles change several variables together, their comparison measures the combined effect of model capacity, not the isolated effect of one hyperparameter. If resources permit, an additional controlled ablation will vary encoder depth alone while keeping other settings fixed.
 
 #### 4.2.1 Architectural and computational validation
 
-The three profiles were instantiated with the training-derived Pilot and Full mappings. Small is the initial primary candidate. Its predictive suitability remains to be determined using validation data.
+The three profiles were instantiated with the training-derived Pilot and Full mappings. Small was the initial primary candidate; the subsequent Full validation comparison selected Tiny (seed 42, best epoch 18).
 
 For vocabulary size `V`, model width `D`, feed-forward width `F`, depth `N` and class count `C`, the implemented trainable parameter count is `VD + N(4D² + 2DF + 9D + F) + DC + C`. Theoretical and empirical counts agree for all six configurations.
 
@@ -100,13 +100,13 @@ For batch size `B` and sequence length `T`, the encoder matrix operations scale 
 
 The theoretical memory analysis separates parameter and buffer storage, intermediate tensors and optimizer-related storage. Full Small requires an estimated 6.44 MiB for FP32 parameters and buffers and 24.75 MiB for static FP32 AdamW training storage. A single FP32 attention matrix at `B=16` and `T=512` has a 64 MiB payload for Small. These values are not measured peak memory.
 
-[Notebook 03](../notebooks/03_model_architecture.ipynb) records 6/6 structural validations, 38/38 functional and numerical checks, 4/4 initialization and 4/4 stochastic reproducibility checks. The synthetic FP32 benchmarks completed 60 groups and 420 observations, yielding 30 compatible CPU–CUDA comparisons. They used three warm-ups and seven timed repetitions per group on a Colab CPU with one PyTorch thread and a Tesla T4. Forward-and-backward timing includes loss and gradient computation and excludes optimizer updates and data loading. These results characterize computational feasibility under the recorded conditions. Predictive effectiveness remains unmeasured.
+[Notebook 03](../notebooks/03_model_architecture.ipynb) records 6/6 structural validations, 38/38 functional and numerical checks, 4/4 initialization and 4/4 stochastic reproducibility checks. The synthetic FP32 benchmarks completed 60 groups and 420 observations, yielding 30 compatible CPU–CUDA comparisons. They used three warm-ups and seven timed repetitions per group on a Colab CPU with one PyTorch thread and a Tesla T4. Forward-and-backward timing includes loss and gradient computation and excludes optimizer updates and data loading. These results characterize computational feasibility under the recorded conditions. These architecture-only checks do not measure predictive effectiveness; the later training experiments do.
 
 ### 4.3 Training procedure
 
-Initial candidates are AdamW, learning rate 0.0003, batch size 32 or 64, cross-entropy loss and a maximum of 20 epochs with early stopping. A starting early-stopping patience of 3 epochs and weight decay of 0.01 are proposed. Validation macro-F1 will be the model-selection metric; the best checkpoint will be restored. All effective settings, including learning-rate schedules if used, precision, gradient clipping if used, device and batch size, will be recorded. Full training is not started until the pilot implementation passes its tests.
+The initial candidates specified AdamW, learning rate 0.0003, batch size 32 or 64, cross-entropy loss and a maximum of 20 epochs with early stopping. A starting early-stopping patience of 3 epochs and weight decay of 0.01 were proposed. Validation macro-F1 was the model-selection metric. The effective settings and selected checkpoints are preserved in the [training artifacts](../results/training/README.md); pilot validation preceded Full training.
 
-Seeds 42, 123 and 2026 are proposed for repeated final training runs where computationally feasible. The data split remains fixed across runs. Repeated results will be reported as mean and sample standard deviation; single-run results will be explicitly marked. Seeds do not guarantee bitwise reproducibility across hardware and software versions.
+Full Tiny was trained at seeds 42, 123 and 2026 on the same fixed split. The [training analysis](../results/training/phase_b_analysis.md) reports mean and sample standard deviation; the approved seed 42, best epoch 18 remains the reference. The other seeds are stability replications. Seeds do not guarantee bitwise reproducibility across hardware and software versions.
 
 Stage 6.8 validated the training and evaluation infrastructure on Windows,
 independently on Linux, and on Kaggle CUDA. Synthetic checkpoint experiments
@@ -118,7 +118,7 @@ predictive performance.
 
 ### 4.4 FastText baseline
 
-A supervised FastText classifier will be trained on the same fitting data and language labels as the Transformer [4, 5]. Character n-grams will be enabled explicitly (initial candidates: `minn=2`, `maxn=5`), rather than relying on library defaults. Embedding dimension, word n-grams, hash bucket size, learning rate, number of epochs and thread count will be documented and selected using validation data. No external pretrained embeddings are planned for the primary comparison. A majority-class baseline provides a minimal sanity check.
+The supervised FastText classifier was trained on the same fitting data and language labels as the Transformer [4, 5]. Character n-grams were explicitly enabled, rather than relying on library defaults. The candidate configurations and validation-based selection record embedding dimension, n-grams, hash bucket size, learning rate, epochs and thread count. No external pretrained embeddings were used in the primary comparison.
 
 The public pretrained FastText language identifier is not the primary baseline because its language coverage and training corpus differ from this experimental setup. If it is later included, the comparison will use a separately documented shared label set and will acknowledge potential training-corpus overlap.
 
@@ -133,14 +133,14 @@ Stages 6.12 and 6.13 completed the three supervised FastText candidate experimen
 | E03 | Transformer versus FastText | Same data splits and text input budget; classification metrics, CPU latency, throughput and serialized model size. |
 | E04 | Text length sensitivity | Paired text prefixes of 1, 3, 5, 10, 20 and 50 words on an eligible cohort; character-length evaluation across writing systems. |
 | E05 | Quantization | PyTorch-to-ONNX parity, ONNX FP32 versus INT8 accuracy, macro-F1, model size and CPU latency. |
-| E06 | Browser deployment | FP32 and INT8 inference via ONNX Runtime Web, preprocessing parity, prediction agreement and browser latency. |
+| E06 | Browser deployment | Frozen FP32 and INT8 B via ONNX Runtime Web; synthetic checks and validation measurements; separate post-selection Node.js WASM official/non-overlap extension at batch size 1. |
 | E07 | Diacritic robustness (secondary) | Paired original and modified texts for selected relevant languages, without retraining; report absolute performance changes. |
 
 ### 5.1 Classification evaluation
 
 Primary metrics are accuracy and macro-averaged F1. Macro precision, macro recall, per-language F1, support and confusion matrices will provide additional information. The full confusion matrix may be supplemented with readable plots of frequent confusion pairs and selected language groups. The label set and averaging convention will be fixed for each comparison, with explicit handling of absent classes and zero divisions.
 
-The primary final evaluation uses the complete official test set, accompanied by the fixed non-overlap subset. Both scopes will report accuracy, macro-F1 and per-language support; the non-overlap subset is not balanced. A majority-class baseline must use the fitting labels only, with deterministic tie handling. Training and validation curves will be saved. Representative errors will be inspected without using the final test results to retune the reported models. When feasible, paired bootstrap confidence intervals for differences in accuracy or macro-F1 will be computed from the same held-out examples. Any exploratory analysis will be labeled as such.
+The primary final evaluation uses the complete official test set, accompanied by the fixed non-overlap subset. Both scopes will report accuracy, macro-F1 and per-language support; the non-overlap subset is not balanced. The optional majority-class sanity-check implementation fits the training labels only, with deterministic tie handling; it is covered by synthetic tests, but no separate held-out majority-baseline result is reported in Run001. H1 must not be described as a measured paired comparison with that baseline. Training and validation curves will be saved. Representative errors will be inspected without using the final test results to retune the reported models. When feasible, paired bootstrap confidence intervals for differences in accuracy or macro-F1 will be computed from the same held-out examples. Any exploratory analysis will be labeled as such.
 
 Stage 6.14 completed the primary and complementary evaluations under the approved protocol, using the frozen Full Tiny Transformer (seed 42, best epoch 18) and FastText `ft_base` (seed 42). Both models received the same 512-code-point inputs and used the fixed 235-class mapping.
 
@@ -161,7 +161,7 @@ The complementary character experiment uses all script groups, a fixed cohort wi
 
 ### 5.3 Efficiency benchmarking
 
-The primary CPU comparison will use the same physical device, software environment where feasible, fixed input samples, batch sizes and thread settings. A batch-size-one latency test and a separate throughput test are planned. Model loading will be excluded from steady-state measurements and may be reported separately. Warm-up runs will precede repeated timed measurements; median and 95th-percentile latency and throughput will be reported. End-to-end timing includes normalization, tokenization and prediction; model-only timing is supplementary where comparable.
+The approved CPU comparison uses the same physical device and fixed input samples, batch sizes and thread settings. The completed run includes a batch-size-one latency test and a separate throughput test. Model loading will be excluded from steady-state measurements and may be reported separately. Warm-up runs will precede repeated timed measurements; median and 95th-percentile latency and throughput will be reported. End-to-end timing includes normalization, tokenization and prediction; model-only timing is supplementary where comparable.
 
 The local Windows laptop is the intended deployment and CPU benchmark platform. If a compatible FastText installation cannot be validated there, both models will instead be compared on the same Linux CPU environment; results from different machines will not be directly compared as if measured under identical conditions. GPU training time will be reported separately with its hardware context, rather than used as a controlled CPU speed comparison.
 
@@ -171,11 +171,11 @@ The Stage 6.14 controlled comparison used the same Kaggle Linux CPU (Intel Xeon 
 
 ## 6. Quantization and browser execution
 
-The selected Transformer will first be exported to ONNX FP32. Prediction agreement and numerical tolerances will be checked against PyTorch before quantization. Post-training dynamic INT8 quantization of supported operators is the initial candidate [6]. The actual quantized operators and remaining floating-point components will be documented; the complete model will not be described as fully INT8 unless verified.
+The original protocol specified export of the selected Transformer to ONNX FP32, checking prediction agreement and numerical tolerances against PyTorch before dynamic post-training INT8 quantization of supported operators [6]. The actual quantized operators and remaining floating-point components are documented in the E05 reports; the complete graph is not described as fully INT8.
 
-The quantized graph will be checked for compatibility with ONNX Runtime Web using the WebAssembly execution provider [7]. An early export and browser smoke test on an untrained small model will reduce integration risk before expensive final training. If the initial quantization graph is unsupported, an alternative compatible ONNX quantization representation or operator selection will be evaluated and documented. A desktop-only quantized export is not sufficient to satisfy the browser extension.
+The protocol required compatibility with ONNX Runtime Web using the WebAssembly execution provider [7]. An early export and browser smoke test on an untrained Small model reduced integration risk before final training. The subsequent E05/E06 reports record trained-model operator compatibility and numerical limitations. A desktop-only quantized export is not sufficient to satisfy the browser extension.
 
-The original plan calls for FP32 and quantized models to be evaluated on the same held-out examples, with absolute accuracy and macro-F1 differences, file size reduction, prediction agreement and runtime measurements. The original owner-authorized Stage 7 execution was validation-only; the later separately approved frozen FP32/INT8 B held-out extension is documented in [ONNX held-out results](onnx_held_out_results.md). Browser tests will record browser version, runtime version, execution provider, thread settings, loading time and warm inference latency. A minimal HTML/JavaScript page will demonstrate client-side inference without sending the input text to a prediction server. Tokenization and label mapping parity will be verified using shared test cases, including non-Latin characters and supplementary Unicode code points.
+The original plan calls for FP32 and quantized models to be evaluated on the same held-out examples, with absolute accuracy and macro-F1 differences, file size reduction, prediction agreement and runtime measurements. The original owner-authorized Stage 7 execution was validation-only; the later separately approved frozen FP32/INT8 B held-out extension is documented in [ONNX held-out results](onnx_held_out_results.md). The E06 reports record browser version, runtime version, execution provider, thread settings, loading time and warm inference latency. The HTML/JavaScript demonstration executes locally without a prediction server. Tokenization and label mapping parity were verified using shared test cases, including non-Latin characters and supplementary Unicode code points.
 
 ### 6.1 Preliminary feasibility results
 
@@ -204,10 +204,10 @@ does not measure predictive accuracy. FP32 is the preliminary deployment
 reference. The inference interface must validate matching rank-two int64
 IDs and Boolean masks, the ID range 0-10362, PAD ID 0 mask consistency,
 lengths 1-512 and at least one valid token per row. Edge did not reach
-inference, so its portability remains unverified and the original full
-browser matrix remains incomplete.
-Stage 7 will investigate quantization optimization, trained-model evaluation,
-tokenization parity and cross-browser behavior.
+inference during this preliminary study, so its portability was not
+verified at that stage.
+These preliminary limitations motivated the completed Stage 7 trained-model
+evaluation, tokenization parity and cross-browser checks below.
 
 The supplementary closure record is
 `Language-Identification-Stage-6.8.1.4-Closure-Audit.zip`
@@ -229,7 +229,7 @@ respectively. Both INT8 variants exhibit batch sensitivity; additional CPU
 speed gains over ONNX FP32 were small in this environment. Neither candidate
 dominates the other under the predeclared Pareto criteria.
 
-On 2026-12-19 the owner selected INT8 B for future E06 on the validation
+On 2026-12-19 the owner selected INT8 B for E06 on the validation
 size-quality trade-off, retaining FP32 as reference and A as a documented
 alternative. See the [validation protocol](onnx_e05_validation_protocol.md),
 [results and selection rationale](onnx_e05_validation_results.md), and
@@ -285,7 +285,8 @@ Node.js WASM, not native CPU or either browser.
 The [Stage 7 closure report](onnx_stage7_closure.md) consolidates the audited
 E05 and E06 validation experiments. The documented primary deployment is
 INT8 B at batch size 1 using single-threaded ONNX Runtime Web 1.23.2 WASM
-SIMD, with frozen ONNX FP32 as the selectable reference and alternative.
+SIMD, proxy disabled and all graph optimizations, with frozen ONNX FP32 as
+the selectable reference and alternative.
 B reduces graph size by 70.37% (889,982 versus 3,003,895 bytes). Browser
 macro-F1 is 88.5870% versus 88.6172% for FP32 at BS1, a 0.0302 pp decrease;
 these descriptive differences do not establish statistical significance.
@@ -304,11 +305,15 @@ fingerprints. Stage 7 is complete and owner-approved for the authorized
 validation scope. The archived closure report retains its original review-gate
 wording. After closure, the owner separately authorized and completed the
 [frozen ONNX held-out extension](onnx_held_out_results.md) with Node.js WASM,
-BS1; the deployment decision remains unchanged.
+batch size 1; the deployment decision remains unchanged. The final
+[presentation interface](browser_presentation.md) is a UI-only follow-up
+with INT8 B, FP32 and Compare models modes. It preserves the frozen
+preprocessing and runtime. See the [practical audit](browser_practical_audit.md)
+and the presentation guide for the launch procedure and approved examples.
 
 ## 7. Original contribution and limitations
 
-The planned original contribution is the design and implementation of a compact character-level Transformer for this task, an explicitly tested attention mechanism, a controlled comparative protocol, and empirical analysis of model capacity, text length and quantized deployment. Diacritic robustness is an optional additional investigation; E07 has now been completed on validation and independently audited. No claim of global methodological novelty is made.
+The original contribution is the design and implementation of a compact character-level Transformer for this task, an explicitly tested attention mechanism, a controlled comparative protocol, and empirical analysis of model capacity, text length and quantized deployment. Diacritic robustness is an optional additional investigation; E07 has now been completed on validation and independently audited. No claim of global methodological novelty is made.
 
 Observed dataset limitations include incomplete writing system metadata, uneven textual diversity, conflicting labels, cross-partition overlap, imperfect whitespace-based word counting and the absence of a directly aligned sample-level source URL mapping. Further anticipated limitations include Wikipedia domain bias, ambiguous short inputs, related language varieties, unknown characters, a fixed label set, character-sequence truncation, limited training resources and variability across Colab sessions. The EDA-driven group-aware partition and complementary evaluation are methodological contributions to the experimental design, not claims of a new benchmark or complete leakage removal. The results will not be interpreted as evidence of generalization to arbitrary real-world texts without an independent evaluation.
 
@@ -318,7 +323,7 @@ The local development environment has been validated: Windows 10 x64, AMD Ryzen 
 
 The reference EDA run used a Colab CPU runtime with Python 3.13.18, Unicode 15.1.0 and Scikit-learn 1.6.1. The [EDA export inventory](../results/eda/export_manifest.json) records the exact package versions, source checksum, and sizes and SHA-256 fingerprints of 62 artifacts (63 files including the inventory). The saved outputs and integrated artifacts have been audited. A fresh-runtime end-to-end rerun of the original EDA notebook was not part of the final audit; the preserved results and manifests remain the reference. The preserved manifests are authoritative even if a different library version generates a different candidate split.
 
-PyCharm is the principal development environment. Colab was used for earlier GPU validation and Kaggle for the Stage 6.8 CUDA validation. The initial local dependency inventory is recorded in `requirements-local-lock.txt`. Separate installation instructions will account for CPU/GPU and Windows/Linux differences. Final experiment dependency versions will be fixed after compatibility testing; Colab packages will not be changed indiscriminately.
+PyCharm is the principal development environment. Colab was used for earlier GPU validation and Kaggle for the Stage 6.8 CUDA validation. The initial local dependency inventory is recorded in `requirements-local-lock.txt`. The [computational environment guide](computational_environment.md) distinguishes CPU/GPU and Windows/Linux setup. Actual dependency versions are preserved with each experiment; cloud packages were not changed indiscriminately.
 
 Each final experiment will record its identifier, UTC execution timestamp, Git commit, dataset checksum and split identifiers, configuration, seed, Python and library versions, hardware/device, training history, evaluation metrics, timing settings and model artifact references. Raw CSV/JSON results will be preserved and figures generated from these results. Checkpoints will be saved to persistent storage during long training runs, with a documented resume procedure.
 
@@ -358,7 +363,8 @@ using Node.js WASM at BS1 without changing model selection; see the
    scope. INT8 B at BS1 is the documented deployment default, with FP32 as
    the alternative. The [closure report](onnx_stage7_closure.md) documents
    numerical drift, batch sensitivity, timing caveats and browser coverage;
-   the closure is owner-approved. The owner subsequently authorized the
+   the closure is owner-approved. The practical browser demonstration and
+   [presentation interface](browser_presentation.md) are complete. The owner subsequently authorized the
    [frozen ONNX held-out extension](onnx_held_out_protocol.md); the run is
    complete and [independently audited](onnx_held_out_results.md) using
    Node.js WASM at BS1. The 117,500 Official predictions provide the
@@ -376,9 +382,9 @@ using Node.js WASM at BS1 without changing model selection; see the
    Other additional analyses remain outside the approved scope.
 9. Final reproducibility audit - completed and owner-approved; see
    [Software Quality](software_quality.md#7-final-reproducibility-audit).
-   The final technical report and scientific presentation remain to be prepared.
+   The final scientific report and scientific presentation remain to be prepared.
 
-The assigned scope is complete when the core Transformer is implemented and evaluated, all three proposed extensions have been carried out and documented, the source and notebooks are publicly accessible, and measured results and step-by-step reproduction instructions are available. The final technical report follows the seven sections specified by the course, within 5,000 words excluding source code, figures and tables; the oral PPT presentation is planned for 15 minutes. Uncompleted or infeasible experiments must be disclosed rather than presented as completed. Git commits will reflect actual development milestones and experimental results.
+The assigned scope is complete when the core Transformer is implemented and evaluated, all three proposed extensions have been carried out and documented, the source and notebooks are publicly accessible, and measured results and step-by-step reproduction instructions are available. The final scientific report follows the seven sections specified by the course, within 5,000 words excluding source code, figures and tables; the oral PPT presentation is planned for 15 minutes. Uncompleted or infeasible experiments must be disclosed rather than presented as completed. Git commits reflect actual development milestones and experimental results. Final publication includes the approved presentation sources and documentation; private experimental assets remain external.
 
 ## 10. Preliminary references
 

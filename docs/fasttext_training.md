@@ -141,3 +141,99 @@ The commands below describe the initial Stage 6.12 plan, not the final native-fi
    Native progress is in each run directory's `run.log`. Use a separate terminal/cell or Kaggle file viewer to inspect it if needed. If a candidate fails, inspect the log and integrity manifest; retain the partial run and do not overwrite it. A justified rerun uses a fresh directory, records the failure, and retains the same declared configuration. No automatic candidate selection follows this loop.
 
 5. Before ending the Kaggle session, inspect `summary.json`, compare each retained file's SHA-256 and size with its `integrity_manifest.json`, and export the three candidate directories plus the before/after environment snapshots and the installation log to private storage. Exclude the raw WiLI ZIP. Check that each completed run contains exactly 23,276 validation predictions and 235 fixed-class metric entries. Present the measured validation metrics, training durations, model byte sizes and provenance for approval; selection is reserved for Stage 6.13.
+
+## Executed native-fix environment and consolidated reproduction procedure (E03)
+
+The historical plan above does not describe the successful native build. The initial upstream FastText 0.9.3 installation produced 52 passed and one failed native test (`RuntimeError: Encountered NaN`). The native initialization defect in `src/densematrix.cc` was corrected before candidate training, and the temporary synthetic smoke-fixture modification was reverted to the original source. No candidate setting, seed, label mapping, input budget or partition changed. The [native initialization patch](../results/fasttext/metadata/audit/native_initialization_fix.diff), [native build record](../results/fasttext/metadata/native_build.json) and [selection report](fasttext_model_selection.md) identify the original source, exact patch and successful build.
+
+The actual CPU environment was Kaggle Linux 6.18.55+ x86_64, glibc 2.39, Python 3.13.18 (GCC 13.3.0), NumPy 2.1.3, PyTorch 2.11.0+cpu, pybind11 3.1.0, pytest 8.4.2 and Unicode database 15.1.0. The native FastText version string remained **0.9.3**, but the patched native extension differs from the upstream binary. Candidate training used one thread.
+
+| External reference (original file) | SHA-256 |
+| --- | --- |
+| `Stage-6.12-FastText-Kaggle.ipynb` | `056b4b926c987546a109e387e96d9390d5a78601733f006593ee0c1359d470c9` |
+| `Stage-6.12-FastText-Kaggle-Transfer.zip` | `ad6c1c3e9828c3ffc5164ff79bac741e693ea30211a1b6b5d85c6bd6ae02fe5c` |
+| `fasttext-0.9.3-cp313-cp313-linux_x86_64.whl` | `1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41` |
+| `fasttext_pybind.cpython-313-x86_64-linux-gnu.so` within that wheel | `db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64` |
+| `Stage-6.12-FastText-Preflight-NativeFix-Audit.zip` | `a504e3a8e8a25c2b2b8fc0d5b4b25b606f6352725c886d7763d99c1224bc073a` |
+
+These hashes identify the original preserved files or the indicated wheel member, not the current repository or a new build. The wheel is 4,712,604 bytes. The original notebook built it using the SHA-256-verified 0.9.3 source distribution and exact retained patch, with `CC=gcc`, `CXX=g++`, and `python -m pip wheel --no-deps --no-cache-dir --wheel-dir <wheel-dir> <patched-source-dir>`. It installed the resulting wheel into an isolated target using `pip install --no-index --no-deps --target <fixed-target> <wheel>`. A fresh build has not been demonstrated to be byte-identical; reuse the verified original wheel for this reproduction rather than building or installing a generic upstream distribution.
+
+For a separately authorized reproduction, follow this consolidated procedure based on the executed notebook:
+
+1. Create a fresh private Kaggle CPU workspace (original root: `/kaggle/working/stage-6.12-fasttext`). Restore and verify the original transfer ZIP against the hash above and its `transfer_manifest.json`. The original notebook restored the base Git bundle at revision `9f5ceb4b5fd5dfcbbe5e917bda9868a1b5d04d06` and overlaid the exact Stage 6.12 working-tree payload (57 verified local payload files); this base revision alone did not contain the new FastText implementation. Verify the transferred source, candidate configuration, preprocessing artifacts and all four fixed manifest hashes, as recorded in [code_verification.json](../results/fasttext/metadata/audit/code_verification.json). The original project directory was `stage-6.12-fasttext/project`.
+
+2. Use the compatible CPU runtime and install only the verified original wheel into a new isolated target. The following consolidated installation and binding check reuse the original notebook's target and import strategy. Set `wheel` to the verified wheel's actual private input path, and use the fresh workspace from step 1.
+
+   ```python
+   from pathlib import Path
+   import hashlib
+   import os
+   import platform
+   import subprocess
+   import sys
+
+   work = Path("/kaggle/working/stage-6.12-fasttext")
+   project = work / "project"
+   target = work / "native_fasttext_init_fixed"
+   assert sys.version_info[:2] == (3, 13)
+   assert platform.system() == "Linux" and platform.machine() == "x86_64"
+   assert not target.exists()
+   assert wheel.stat().st_size == 4712604
+   with wheel.open("rb") as stream:
+       assert hashlib.file_digest(stream, "sha256").hexdigest() == (
+           "1cf0c2660a087419f7a97c5ae422084d2d97529066484a2f7dc76eaf9845fc41"
+       )
+   subprocess.run([sys.executable, "-m", "pip", "install", "--no-index",
+                   "--no-deps", "--target", str(target), str(wheel)],
+                  check=True)
+   env = dict(os.environ, PYTHONPATH=os.pathsep.join(
+       [str(target), str(project / "src")]), PYTHONDONTWRITEBYTECODE="1")
+   probe = """
+   import hashlib, importlib.metadata as md, sys
+   from pathlib import Path
+   import fasttext, fasttext_pybind
+   target = Path(sys.argv[1]).resolve()
+   assert md.version("fasttext") == "0.9.3"
+   for module in (fasttext, fasttext_pybind):
+       assert Path(module.__file__).resolve().is_relative_to(target)
+   with Path(fasttext_pybind.__file__).open("rb") as stream:
+       assert hashlib.file_digest(stream, "sha256").hexdigest() == (
+           "db8b48e3b42cdbdb7261b8a253b99704c722896257d4c218d021c504b0b8ea64"
+       )
+   """
+   subprocess.run([sys.executable, "-c", probe, str(target)],
+                  cwd=project, env=env, check=True)
+   ```
+
+3. Reproduce the original native gate before any authorized candidate run. Use the unchanged synthetic fixture and the original notebook's full suite commands, retaining the JUnit evidence separately:
+
+   ```python
+   for perturb in ("0", "165"):
+       test_env = dict(env, MALLOC_PERTURB_=perturb)
+       subprocess.run([
+           sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+           "--basetemp", str(work / ("pytest-native-fixed-" + perturb)),
+           "--junitxml", str(work / ("native_fixed_tests_" + perturb + ".xml")),
+           "tests/test_fasttext_baseline.py",
+       ], cwd=project, env=test_env, check=True)
+   ```
+
+   Require 53 passed, zero failed/errors and zero skipped for each setting, including native train/predict/save/load. The original native-fix audit records 53/53 for both settings and the synthetic initialization probe recorded finite matrices with identical SHA-256 under `MALLOC_PERTURB_` values 0, 85 and 165. The original probe is available in the external operational notebook; the saved [native test gate](../results/fasttext/metadata/audit/native_fixed_test_gate.json) and native build record preserve its associated evidence. The archived results are observations of the original run, not results from this documentation update.
+
+4. Obtain the verified original `wili-2018.zip` (MD5 `3dc5bd41587811ad6b0d04ae2f235f84`, SHA-256 `727e52ca4e13400e6def1b1b594ca12c8b7fd49ad9d45fd5c9e57a1f6d3b7a3f`). Follow the notebook's development-only preflight: verify both archive hashes, use `extract_training_files` and `prepare_development` from `language_identification.baselines.fasttext_runner` in external scratch, verify the two training source hashes and fixed development membership, and require 94,224 training examples, 23,276 validation examples, 235 labels including `nan`. Do not extract official test sources. The original [development preflight](../results/fasttext/metadata/audit/development_preflight.json) records these checks with no real model trained or official test used.
+
+5. Only after explicit owner authorization and successful native and development gates, use the actual command structure executed for each of the three declared candidates. The original notebook reverified the project and archive fingerprints before each run and refused existing run directories. Set `archive` to the verified WiLI ZIP path.
+
+   ```python
+   for candidate in ("ft_base", "ft_word_bigram", "ft_larger_bucket"):
+       subprocess.run([
+           sys.executable, "scripts/train_fasttext.py",
+           "--archive", str(archive),
+           "--candidate", candidate,
+           "--output-dir", str(work / "runs" / candidate),
+       ], cwd=project, env=env, check=True)
+   ```
+
+   The unchanged [candidate configurations](../configs/fasttext_candidates.json) use dimension 64, learning rate 0.3, 25 epochs, character n-grams 2-5, softmax, one thread and seed 42. Word n-grams/bucket are (1, 200,000), (2, 200,000) and (1, 500,000), respectively. Verify each candidate's completed integrity manifest, effective native argument readback, binding hash, aggregate validation scores, timings and model identity against the [preserved candidate evidence](../results/fasttext/README.md). Export private outputs separately. The owner-approved `ft_base` selection remains frozen; do not perform automatic reselection or held-out evaluation in this procedure.
+
+The procedure is a consolidated reproduction guide, not a claim that a new native installation, synthetic probe, training or evaluation was run during this documentation audit. All original archives, the executed operational notebook, wheel and model binaries remain external.

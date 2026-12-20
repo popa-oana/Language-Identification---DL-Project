@@ -49,7 +49,8 @@ coverage measurement.
 The model tests include masking, numerical references, gradients,
 serialization and seeded behavior. The [functional validation table](../results/model_architecture/tables/functional_validation.csv)
 records the separate synthetic architecture checks. Predictive quality
-and training convergence remain to be evaluated.
+and training convergence were outside the scope of the Stage 5 audit and
+were evaluated in the subsequent training experiments.
 
 ## 4. Running tests
 
@@ -187,6 +188,55 @@ repository or a guarantee of permanent temporary-directory retention.
 **Conclusion:** the audit found no functional test failure or artifact
 integrity mismatch requiring code remediation. The implementation and the
 approved validation and held-out experimental scopes are ready for final
-scientific reporting. Quantized-model official/non-overlap evaluation was
-not performed and requires separate authorization; no additional experiment
-was started.
+scientific reporting. At this audit boundary, quantized-model official/non-overlap evaluation had
+not been performed and required separate authorization; no additional
+experiment was started during that audit. See Section 8 for later evidence.
+
+## 8. Post-audit implementation closure checks
+
+The final reproducibility audit in Section 7 remains a historical record
+at revision `07548ea`. The later [E07 results](diacritic_robustness_results.md),
+[supplementary error analysis](diacritic_robustness_error_analysis.md) and
+[frozen ONNX held-out results](onnx_held_out_results.md) preserve separately
+authorized and audited evidence. The [browser presentation guide](browser_presentation.md)
+records the UI-only follow-up and practical checks.
+
+On 2026-12-21, the complete local Python suite was executed against HEAD
+`04300f4` plus the uncommitted browser presentation implementation, using
+Python 3.12.10 and the existing virtual environment, with `-B`,
+`-p no:cacheprovider` and an external `--basetemp` directory. The private
+E06 synthetic archive was verified by `scripts/prepare_browser_demo.py`,
+which prepared 15 verified/current bundle files and 235 display names.
+Node.js 24.22.0 ran both JavaScript test scripts on that bundle.
+
+| Check | Passed | Failed | Skipped |
+|---|---:|---:|---:|
+| Complete Python suite (98.57 s) | 1,770 | 0 | 17 |
+| Presentation JavaScript suite | 16 | 0 | 0 |
+| Frozen JavaScript preprocessing suite | 27 | 0 | 0 |
+
+The 17 skips comprise 12 CUDA-dependent checks, three checks/modules
+requiring optional ONNX/ONNX Runtime packages, one optional native
+FastText check and one Windows symbolic-link permission check. `pip check`
+reported no broken requirements. The presentation suite pins the approved
+nine-example order and exact authored strings. The documented `--serve`
+command started a local loopback server, but the restricted audit account
+could not connect to it (`WinError 10013`); HTTP routes were not revalidated
+in this run. The previously recorded interactive and HTTP verification
+remains separate evidence. No packages, models, manifests, experimental
+results or runtime assets were modified; no new real-data inference or
+training was performed. No new coverage measurement was made.
+
+Read-only integrity checks matched 729 local artifact entries across 24
+selected export, publication, freeze and integrity manifests, and 17 entries
+referencing intentionally external E05 and FastText archive members. An
+additional 23 external archive/build/notebook identities matched their
+recorded SHA-256 values; the original external WiLI-2018 ZIP matched its
+published MD5 without reading the data partitions. No identity discrepancy
+was found. The local documentation and notebook Markdown links resolved,
+including anchors; the explicit local file references checked also resolved.
+The tracked and untracked path inventory contained no missing tracked file
+or prohibited model/archive/raw-data filename. These checks do not replace
+an independent end-to-end rerun or constitute a security certification.
+Direct GitHub access was unavailable; the local HEAD and cached `origin/main`
+reference agreed, and no fetch or publishing operation was performed.

@@ -135,3 +135,33 @@ The 2,000 paired, class-stratified bootstrap replicates use the frozen scope-spe
 The local Windows CPU run passed 327 tests and skipped one optional native FastText test because the binding is absent locally. The approved Transformer archive, checkpoint, generation identity and strict CPU state load were verified. Synthetic input passed through the loaded Transformer. The wheel and its native extension were verified by SHA-256, and the archived Kaggle native test evidence was reviewed. The Linux wheel could not be imported in the local Windows Python 3.12 environment.
 
 The evaluator aligned all 23,276 saved FastText validation predictions with the fixed validation manifest and reproduced accuracy 0.9415707166179756 and macro-F1 0.9427522076654887. The alignment check used the same saved predictions on both sides to verify the evaluator. Actual paired model inference on the original validation texts requires the Kaggle validation cell. The raw development source was unavailable locally. No official source file was opened and no held-out run was started.
+
+## Executed Kaggle validation preflight and original artifact identities (E01/E03)
+
+The preparation instructions above describe the approval gates. The actual Stage 6.14 Kaggle preflight, completed before the separately authorized held-out run, is recorded in the external `Stage-6.14-Preflight-Audit.zip`. Its three members are `preflight.json`, `validation_summary.json` and `native-smoke.xml`. The archived `preflight.json` reports `status: preflight_passed`, and its embedded validation record matches the standalone validation summary exactly. Both frozen adapters executed on the fixed **23,276-example validation split**, with the original development text, fixed 235-label mapping and approved input policy. The recorded scope is `validation` and device is CPU.
+
+| Frozen model | Samples | Accuracy (%) | Macro-F1 (%) |
+| --- | ---: | ---: | ---: |
+| Full Tiny Transformer, seed 42, best epoch 18 | 23,276 | 88.5333 | 88.6172 |
+| Supervised FastText `ft_base`, seed 42 | 23,276 | 94.1571 | 94.2752 |
+
+The full-precision fractions in the archived validation summary are 0.8853325313627771 and 0.8861724539053022 for Transformer, and 0.9415707166179756 and 0.9427522076654887 for FastText, respectively (Accuracy and Macro-F1). The FastText values matched the frozen validation metrics to the notebook's absolute tolerance of 1e-12. These are **validation preflight scores**, not official or non-overlap held-out results; they did not change model selection.
+
+The notebook verified all **157 indexed transfer files** against the byte sizes and SHA-256 values in `transfer_manifest.json` (158 ZIP members including the manifest itself). It checked the native import (`native_import_checked: true`) using the verified patched wheel. The archived `native-smoke.xml` records one passed synthetic native save/load and reserved-token test, zero failures, zero errors and zero skips. The final documentation audit independently rechecked the 157 transfer member sizes and hashes, the preflight archive and its checksum sidecar, and the agreement of the two saved validation summaries without running model inference or tests.
+
+The preflight reports `official_source_accessed: false` and `held_out_executed: false`; its native preflight also records `official_source_accessed: false`. The original WiLI ZIP was hashed in full as compressed bytes for integrity. Only `x_train.txt` and `y_train.txt` were opened as dataset members/extracted during the preflight; neither `x_test.txt` nor `y_test.txt` was opened or used for inference. Verifying the transfer fingerprint, including frozen official-test manifest references, is not accessing the original official-test text or evaluating it. These assertions apply to the **preflight only**. The preserved operational notebook also contains the subsequent explicitly authorized held-out execution and export; the [final held-out results](held_out_results.md) document that separate run.
+
+### Original transfer and operational notebook references
+
+The reference files remain in private external Kaggle storage (currently `D:\Kaggle`). The following SHA-256 values were computed from the actual preserved bytes during the final documentation audit:
+
+| File or specific archive member hashed | SHA-256 |
+| --- | --- |
+| `Stage-6.14-Held-Out-Transfer.zip` (entire original ZIP) | `fee41d6f7be952ad37e4f2203da719e90f72f89a6ec7a39ab0911623e5af71ce` |
+| `transfer_manifest.json` (uncompressed bytes of the member within that original ZIP) | `e8806929b3c09446813f81e7091cbca651153b199ae146a179854ef25af8b817` |
+| `Stage-6.14-Preflight-Audit.zip` (entire original ZIP) | `519cf303dc6c3ffa46ae6d93e6dd607c4dfe0aae8e36b5be40d9191402bae350` |
+| `stage-6-14-held-out-evaluation.ipynb` (entire saved operational notebook, including outputs) | `939f4ad9a6ecc0cb7a57fdf609b18f79bacaec107e88bc3f470fb5f360ce3531` |
+
+The original transfer ZIP digest agrees with its external `.sha256` sidecar and the input fingerprint recorded in the preflight evidence and operational notebook. The manifest digest identifies the original archived member, not a new local manifest. The preflight ZIP digest agrees with its sidecar and the later authorized execution's recorded preflight fingerprint. The notebook's saved preflight export cell contains a `FileExistsError` on an existing audit ZIP; the following cell verified that existing archive and its SHA-256 successfully. The later held-out execution and export cells report success separately. This retained execution history is provenance, not an instruction to rerun the notebook.
+
+When reusing the original transfer package, verify its specific digest above rather than the placeholder for a newly generated package in the preparation instructions. Newly packaged content (including updated documentation) can have a different digest and manifest; do not replace the original archived references. The original notebook, transfer and audit ZIPs, model binaries, dataset and individual predictions remain outside Git. No experiment was rerun for this documentation update.

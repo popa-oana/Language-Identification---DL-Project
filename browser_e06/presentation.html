@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Identification</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="demo.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true"><span>A</span><span>&#25991;</span></span>
+        <div class="brand-copy">
+          <h1>Language Identification</h1>
+          <p>Local inference &middot; 235 languages</p>
+        </div>
+      </div>
+      <div class="theme-group" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="input-panel" aria-label="Input and model selection">
+      <div class="panel-top">
+        <label for="text" class="section-title">Text to identify</label>
+        <div class="mode-group" role="group" aria-label="Inference mode">
+          <button type="button" data-mode="B" aria-pressed="true">INT8 B</button>
+          <button type="button" data-mode="FP32" aria-pressed="false">FP32</button>
+          <button type="button" data-mode="compare" aria-pressed="false">Compare models</button>
+        </div>
+      </div>
+      <textarea id="text" dir="auto" placeholder="Type or paste text in any language." rows="3" spellcheck="false"></textarea>
+      <div class="input-meta">
+        <span id="warning" role="status"></span>
+        <span id="counter" title="Normalized Unicode code points">0 / 512</span>
+      </div>
+      <div class="examples" role="group" aria-label="Quick examples">
+        <button type="button" data-example="ron" aria-pressed="false">Romanian</button>
+        <button type="button" data-example="eng" aria-pressed="false">English</button>
+        <button type="button" data-example="fra" aria-pressed="false">French</button>
+        <button type="button" data-example="deu" aria-pressed="false">German</button>
+        <button type="button" data-example="ell" aria-pressed="false">Greek</button>
+        <button type="button" data-example="spa" aria-pressed="false">Spanish</button>
+        <button type="button" data-example="ita" aria-pressed="false">Italian</button>
+        <button type="button" data-example="zho" aria-pressed="false">Chinese</button>
+        <button type="button" data-example="jpn" aria-pressed="false">Japanese</button>
+      </div>
+      <div class="actions">
+        <button id="clear" class="action-button" type="button">Clear</button>
+        <button id="predict" class="action-button" type="button" disabled>Identify language <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-label="Predictions">
+      <div class="results-header">
+        <h2>Results</h2>
+        <p id="status" role="status" aria-live="polite">Enter text or choose an example.</p>
+        <p id="agreement" class="agreement" role="status" hidden></p>
+      </div>
+      <div id="results" class="results-grid" data-count="1" hidden></div>
+      <div id="empty" class="empty-state">No prediction yet</div>
+    </section>
+  </main>
+</body>
+</html>

@@ -62,8 +62,8 @@ classification head that returns raw logits.
 The model components are separated from data loading and batching. The
 training-fitted vocabulary and label mappings are reused across partitions.
 The collator right-pads sequences and marks valid positions with `True`.
-Attention and pooling exclude padding. The initial maximum length is
-512 Unicode code points, with 256 retained as an efficiency alternative.
+Attention and pooling exclude padding. The selected maximum length is
+512 Unicode code points; 256 was studied as a preprocessing alternative.
 The reference preprocessing configuration uses minimum frequency 1, batch
 size 32, zero workers, disabled pinning and seed 42. The completed
 validation-based selection retains the Full Tiny Transformer (seed 42,
@@ -83,9 +83,10 @@ dimension of 32.
 | Small | 128 | 4 | 2 | 256 |
 | Medium | 256 | 8 | 4 | 512 |
 
-Small is the initial primary experimental configuration. Its predictive
-superiority has not been established. The architecture and validation
-evidence are summarized in [Architectural and computational analysis](#architectural-and-computational-analysis).
+Small was the initial primary candidate. The completed Full validation
+comparison instead selected Tiny, with 711,979 trainable parameters. See
+[Architectural and computational analysis](#architectural-and-computational-analysis)
+and the [training comparison](results/training/phase_b_analysis.md).
 
 ## 4. Dataset
 
@@ -165,17 +166,30 @@ Further details: [Dataset Analysis](docs/dataset_analysis.md),
 [EDA Notebook](notebooks/01_dataset_analysis.ipynb) and
 [Experimental Partition Summary](results/eda/tables/experimental_partition_summary.csv).
 
-## 5. Experimental Directions
+## 5. Experimental Evaluation
 
-The planned experimental study includes:
+The completed experimental study includes:
 
 | Experiment | Objective |
 |---|---|
-| Transformer evaluation | Assess the proposed architecture |
-| FastText comparison | Evaluate accuracy, speed and model size |
-| Text length analysis | Measure robustness to limited context |
-| Model quantization | Evaluate compression and inference efficiency |
-| Browser inference | Validate client-side model execution |
+| E01 - Transformer evaluation | Pilot and Full training and frozen-model evaluation |
+| E02 - Model capacity | Compare Tiny, Small and Medium and assess seed stability |
+| E03 - FastText comparison | Compare classification quality, efficiency and errors |
+| E04 - Text length sensitivity | Evaluate paired prefixes on validation data |
+| E05 - Quantization | Evaluate compression and select a candidate on validation data |
+| E06 - Browser deployment | Validate client-side inference and separately assess frozen ONNX held-out performance |
+| E07 - Diacritic robustness | Evaluate paired original and modified validation texts |
+
+### Transformer training and reference selection
+
+The Pilot and Full experiments compared Tiny, Small and Medium. On Full
+validation at seed 42, macro-F1 was 88.6172%, 88.3459% and 88.2049%,
+respectively. Tiny was selected by validation quality and model size.
+The three Full Tiny seeds (42, 123 and 2026) yielded a mean validation
+macro-F1 of 88.5088% (sample SD 0.2566 percentage points). The approved
+reference is seed 42, run 001, best epoch 18; the other two seeds are
+stability replications. See the [training artifacts](results/training/README.md)
+and [comparative training analysis](results/training/phase_b_analysis.md).
 
 ### Held-out evaluation results
 
@@ -207,7 +221,7 @@ per-language distributions, paired outcomes, confusion differences,
 overlap effects and efficiency limitations, with reproducible tables and
 figures in [comparative_analysis](results/comparative_analysis/).
 
-### Text-length sensitivity and optional extensions
+### Text-length sensitivity (E04)
 
 Stage 6.16 completed E04 on fixed validation cohorts. Five versus fifty
 whitespace-delimited units reduced macro-F1 by 58.95 percentage points for
@@ -216,9 +230,73 @@ covered all scripts using matched code-point prefixes. See the
 [E04 results](docs/text_length_results.md) for all lengths, language and
 script differences, figures and limitations.
 
-Additional architecture and linguistic robustness experiments remain optional
-and would require separate authorization. All reported results derive from
-recorded experiments or analyses of their saved evidence.
+### Quantization and browser deployment (E05 and E06)
+
+E05 evaluated the trained Full Tiny model on the fixed 23,276-example
+validation set. ONNX FP32 reproduced the PyTorch validation Top-1 labels;
+INT8 B uses dynamic quantization of linear operations and character
+embeddings. It reduces serialized graph size from 3,003,895 to 889,982
+bytes (70.37%) with a 0.0291 percentage-point decrease in CPU macro-F1 at
+batch size 1. INT8 B was selected on validation; INT8 A remains an archived
+experimental alternative. See [E05 results](docs/onnx_e05_validation_results.md),
+[freeze manifest](results/onnx_e05/selection/freeze_manifest.json) and
+[erratum](docs/onnx_e05_errata.md).
+
+E06 synthetic preprocessing and input-contract checks passed in Chrome
+and Edge for both frozen graphs: 18 and 15 checks per browser, respectively.
+FP32 passed 20/20 strict numerical parity cases; INT8 B passed 8/20, with
+87/87 Top-1 agreement for both graphs in each browser. In the 12-condition
+validation run (CPU, Chrome and Edge; FP32 and INT8 B; batch sizes 1 and 32),
+browser outputs matched exactly between Chrome and Edge. At batch size 1,
+FP32 CPU-WASM Top-1 and Top-5 set agreement were 100%; INT8 B Top-1
+agreement was 23,260/23,276 per browser, despite incomplete strict
+numerical parity. Browser INT8 B reached 88.5075% accuracy and 88.5870%
+macro-F1 (0.0302 percentage points below FP32).
+
+The approved Stage 7 deployment policy is **INT8 B at batch size 1**,
+with FP32 retained as the selectable reference and alternative, using
+ONNX Runtime Web 1.23.2, WASM SIMD, one thread, proxy disabled and all graph
+optimizations. Batch size 1 avoids mixing different texts but does not
+eliminate runtime drift. Timing observations are environment-specific;
+Firefox remains unvalidated. See the [synthetic report](docs/onnx_e06_synthetic_results.md),
+[validation report](docs/onnx_e06_validation_results.md) and
+[Stage 7 closure](docs/onnx_stage7_closure.md).
+
+### Supplementary diacritic robustness analysis (E07)
+
+The approved validation-only E07 experiment used 12,056 examples from
+120 eligible Latin-dominant classes (10,541 effectively modified prefixes).
+On changed-only texts, supported-class macro-F1 fell from 87.7516% to
+43.9657% for the Transformer and from 94.4833% to 89.7871% for FastText.
+The supplementary analysis confirms the decline persists on the 8,669
+effectively modified, untruncated examples (-43.9164 and -4.8737 percentage
+points, respectively). These are descriptive results for the selected
+validation cohort, not evidence about the entire benchmark. See the
+[E07 protocol](docs/diacritic_robustness_protocol.md), [results](docs/diacritic_robustness_results.md)
+and [supplementary error analysis](docs/diacritic_robustness_error_analysis.md).
+The [focused confusion figures](docs/confusion_focus.md) reuse historical
+aggregated results only.
+
+### Frozen ONNX held-out extension (E06)
+
+After Stage 7 closure, a separately authorized evaluation compared the
+frozen FP32 and INT8 B graphs with Node.js WASM at batch size 1 using the
+same 117,500 Official examples and their 114,353-example Non-overlap subset.
+This is not a native CPU or Chrome/Edge evaluation.
+
+| Scope | FP32 Accuracy | FP32 Macro-F1 | INT8 B Accuracy | INT8 B Macro-F1 |
+|---|---:|---:|---:|---:|
+| Official | 88.9089% | 88.9676% | 88.9013% | 88.9592% |
+| Non-overlap | 88.7384% | 88.7274% | 88.7323% | 88.7180% |
+
+Top-1 agreement was 99.4340% and 99.4255%, respectively. Small aggregate
+changes and larger individual language changes are descriptive, not an
+equivalence claim or a new model-selection decision. See the
+[protocol](docs/onnx_held_out_protocol.md), [audited results](docs/onnx_held_out_results.md)
+and [aggregate evidence](results/onnx_held_out/run001/).
+
+All reported results derive from recorded experiments or analyses of saved
+evidence. Other optional analyses remain outside the approved scope.
 
 ## 6. Technologies
 
@@ -235,8 +313,8 @@ recorded experiments or analyses of their saved evidence.
 
 ### Deployment and Comparison Tools
 
-- ONNX, ONNX Runtime and ONNX Runtime Web for preliminary deployment validation
-- JavaScript for the browser feasibility harness
+- ONNX, ONNX Runtime and ONNX Runtime Web for quantization and deployment validation
+- JavaScript and Node.js for browser deployment and WASM evaluation
 - FastText for the supervised baseline comparison
 
 ### Development Environments
@@ -248,8 +326,8 @@ recorded experiments or analyses of their saved evidence.
 
 ## 7. Computational Environment
 
-The project uses two complementary computational
-environments.
+The project uses complementary local Windows and cloud Linux environments
+(Colab and Kaggle).
 
 ### Local Development
 
@@ -283,19 +361,20 @@ Scikit-learn 1.6.1. The complete package information
 is recorded in the [EDA export inventory](results/eda/export_manifest.json).
 
 Cloud resources may vary between sessions.
-The actual configuration used for each experiment
-will be recorded separately.
+The actual configuration used for each experiment is recorded in its
+provenance and [computational environment documentation](docs/computational_environment.md).
 
 ## 8. Reproducibility
 
-The project will provide:
+The repository and its documented external artifacts provide:
 
 - Versioned source code;
 - Documented software dependencies;
 - Dataset preparation instructions;
 - Experimental configuration files;
 - Computational notebooks;
-- Raw experimental results;
+- Versioned aggregate results and integrity inventories;
+- Documented private raw outputs, checkpoints and model artifacts;
 - Evaluation and visualization scripts;
 - Step-by-step execution instructions.
 
@@ -309,6 +388,7 @@ recorded in `requirements-local-lock.txt`.
 - [Preprocessing Notebook](notebooks/02_data_preprocessing.ipynb)
 - [Preprocessing Export Inventory](results/preprocessing/export_manifest.json)
 - [Research Plan](docs/research_plan.md)
+- [Transformer Training Artifacts and Reproduction](results/training/README.md)
 - [FastText Implementation and Training](docs/fasttext_training.md)
 - [FastText Model Selection](docs/fasttext_model_selection.md)
 - [FastText Experiment Artifacts](results/fasttext/README.md)
@@ -319,6 +399,12 @@ recorded in `requirements-local-lock.txt`.
 - [Comparative Analysis Artifacts](results/comparative_analysis/)
 - [Dataset Analysis](docs/dataset_analysis.md)
 - [Computational Environment and Setup Instructions](docs/computational_environment.md)
+- [Text-Length Protocol and Results](docs/text_length_protocol.md) ([results](docs/text_length_results.md))
+- [E05 Quantization Results](docs/onnx_e05_validation_results.md)
+- [E06 Browser Validation and Deployment](docs/onnx_stage7_closure.md)
+- [Frozen ONNX Held-Out Results](docs/onnx_held_out_results.md)
+- [E07 Diacritic Robustness Results](docs/diacritic_robustness_results.md)
+- [Browser Presentation and Reproduction](docs/browser_presentation.md)
 - [Local Environment Validation Results](results/environment/local_initial.json)
 
 The project dependencies are defined in `requirements.txt`.
@@ -447,8 +533,9 @@ estimates, 38/38 functional and numerical checks, 4/4 initialization and
 The synthetic FP32 benchmarks completed 60 groups and 420 measured
 observations, with 30 compatible CPU–CUDA comparisons. Timing depends on
 the recorded hardware, software, input shape and operation. Theoretical
-storage estimates do not measure peak memory. No predictive performance
-has been established.
+storage estimates do not measure peak memory. These synthetic checks do not
+measure predictive performance; the later training experiments are reported
+in [Section 5](#5-experimental-evaluation).
 
 ### Model Architecture and Reproduction
 
@@ -490,39 +577,58 @@ coverage.
 Stage 6.8.1 validated legacy ONNX export, FP32 CPU parity and technical
 execution of both dynamic INT8 variants. Chrome completed 162/162 cases with
 single-threaded WASM. FP32 passed numerical and structural checks. Quantized
-CPU-WASM strict parity was not achieved, and Edge portability remains
-unverified. FP32 is the preliminary deployment reference. These experiments
-used untrained models and synthetic inputs. They do not measure predictive
-accuracy. The [Research Plan](docs/research_plan.md) records the limitations
-and Stage 7 follow-up work.
+CPU-WASM strict parity was not achieved, and Edge portability was not
+verified at this preliminary stage. FP32 was the preliminary reference.
+These experiments used untrained models and synthetic inputs, so they do not
+measure predictive accuracy. The completed trained-model E05/E06 research
+and deployment decision are summarized in Section 5.
+
+### Final reproducibility audit and artifact access
+
+The owner-approved [final reproducibility audit](docs/software_quality.md#7-final-reproducibility-audit)
+was completed on 2026-12-20 at implementation revision `07548ea`. The
+local suite passed 1,744 Python tests with 17 explicit environment-related
+skips and no failures or errors; 25 overlapping targeted ONNX Python tests
+and 27 JavaScript tests passed separately. The audit verified available
+experimental artifacts, local documentation links and the E06 local server
+without repeating real-data inference. The later E07, frozen ONNX held-out
+extension and browser presentation have separate documented checks. The
+[post-audit closure checks](docs/software_quality.md#8-post-audit-implementation-closure-checks)
+passed 1,770 Python tests (17 environment-related skips), 16 presentation
+JavaScript tests and 27 frozen preprocessing JavaScript tests.
+
+The checkout contains the reproducible source, tests, notebooks, fixed
+manifests, compact aggregate results and artifact identities. The raw
+WiLI-2018 files, trained checkpoints, ONNX graphs, native FastText binaries,
+private audit archives and individual predictions are intentionally external.
+Reproducing a run from frozen models or launching the browser demo requires
+the corresponding verified external assets. On the reference machine these
+archives are now stored in `D:\Kaggle`; substitute the actual archive location
+when following historical instructions that refer to the former Desktop
+folder. The demo is not a hosted service
+or a self-contained fresh-clone application. Follow the experiment-specific
+reports and inventories for exact external archive/member identities; obtain
+the original dataset from its official source. The raw corpus and private
+archive distribution are not part of this repository.
 
 ### Current Repository Structure
 
 ```text
-data/splits/                     # Fixed experimental manifests
-docs/                            # Research, environment and technical reports
-notebooks/
-  00_environment_setup.ipynb
-  01_dataset_analysis.ipynb
-  02_data_preprocessing.ipynb
-  03_model_architecture.ipynb
-src/language_identification/
-  data/                          # Loading, manifests, datasets and batching
-  preprocessing/                 # Normalization, mappings and tokenization
-  models/                        # Configuration and Transformer components
-  language_codes.py              # Label validation
-tests/
-  unit/
-  integration/
-results/
-  environment/                   # Initial diagnostics
-  eda/                           # EDA tables, figures and inventory
-  preprocessing/                 # Mappings, analysis and metadata
-  model_architecture/            # Configurations, checks, benchmarks and figures
-scripts/check_environment.py
-pyproject.toml
-requirements.txt
-requirements-local-lock.txt
+browser_e06/                    # Frozen runtime harness and presentation UI
+configs/                        # Experiment configurations
+data/splits/                    # Four fixed experimental manifests
+docs/                           # Protocols, environment, results and audits
+notebooks/                      # Environment, EDA, preprocessing, model and E04
+src/language_identification/    # Data, preprocessing, models, training, baselines, evaluation
+scripts/                        # Training, evaluation, packaging, audit and browser tools
+tests/                          # Python unit/integration and JavaScript tests
+results/                        # Versioned aggregate experiments, figures and inventories
+pyproject.toml                  # Package and test configuration
+requirements.txt                # Core dependency ranges
+requirements-local-lock.txt     # Initial Windows environment inventory
+requirements-fasttext.txt       # FastText dependency guidance
+.gitignore                      # Private and generated artifact exclusions
+.gitattributes                  # Experimental byte-preservation rules
 ```
 
 ## 9. Development Roadmap
@@ -548,25 +654,26 @@ requirements-local-lock.txt
 - [x] Text preprocessing, tokenization and technical validation
 - [x] Transformer implementation and architectural validation
 - [x] Training and evaluation infrastructure validation
-- [x] Preliminary ONNX export and dynamic INT8 feasibility
+- [x] Preliminary ONNX export and dynamic INT8 feasibility validation
 - [x] Preliminary Chrome WASM validation
 - [x] Pilot training and hyperparameter validation
-- [x] Full Transformer training and validation-based reference selection
+- [x] Full Transformer training, seed stability and validation-based reference selection
 - [x] FastText baseline training and validation-based selection
-- [x] Held-out model evaluation
-- [x] Comparative experimental analysis and error analysis
-- [x] Text length sensitivity analysis (E04, validation only)
-- [x] Trained-model quantization evaluation on validation and candidate selection (E05)
-- [x] Frozen FP32/INT8 B official/non-overlap evaluation (Node.js WASM BS1; audited)
-- [x] E06 synthetic browser checks (Chrome and Edge)
-- [x] E06 validation browser evaluation (CPU, Chrome and Edge)
-- [x] E06 deployment decision and Stage 7 closure (INT8 B at BS1; FP32 alternative; validation scope)
+- [x] Frozen-model evaluation on the official set and non-overlap subset
+- [x] Comparative experimental and error analysis (E03)
+- [x] Text length sensitivity analysis on validation data (E04)
+- [x] Trained-model quantization evaluation and candidate selection on validation data (E05)
+- [x] Synthetic browser checks (E06, Chrome and Edge)
+- [x] Browser-based validation evaluation (E06, CPU, Chrome and Edge)
+- [x] Deployment decision and Stage 7 closure (E06, INT8 B selected at batch size 1, FP32 retained as an alternative)
 - [x] Final reproducibility audit completed and owner-approved
-- [x] E07 validation diacritic robustness and supplementary error analysis (integrated)
-- [ ] Final technical report
+- [x] Diacritic robustness analysis on validation data and supplementary error analysis (E07, integrated)
+- [x] Audited evaluation of frozen FP32 and INT8 B models on the official set and non-overlap subset (E06, Node.js WASM, batch size 1)
+- [x] Practical browser demonstration and presentation interface refinement (E06)
+- [ ] Final scientific report
 - [ ] Scientific presentation
 
-## 10. Preliminary References
+## 10. References
 
 1. Vaswani, A., et al. (2017).
    Attention Is All You Need.
@@ -592,117 +699,51 @@ requirements-local-lock.txt
 
 ## Project Status
 
-Transformer Pilot, Full and seed-stability experiments are complete. Full
-Tiny (seed 42) remains the approved Transformer reference. Stages 6.12 and
-6.13 completed the supervised FastText candidate experiments, artifact
-audit and owner-approved selection of `ft_base` using fixed validation
-data. The [selection report](docs/fasttext_model_selection.md) documents
-the measured results and the patched FastText 0.9.3 build. Stage 6.14
-completed the approved held-out evaluation of both frozen models and
-the controlled CPU efficiency measurements. The
-[results report](docs/held_out_results.md) and
-[aggregate artifacts](results/held_out/run001/) preserve the evidence.
-Stage 6.15 completed the extended comparative and error analysis from the
-archived predictions, with reproducible [results](docs/comparative_error_analysis.md).
-Stage 6.16 completed [E04 text-length sensitivity](docs/text_length_results.md) on validation only. The [approved protocol](docs/text_length_protocol.md) and [aggregate exports](results/text_length/e04/run001/) preserve the design and evidence.
+The implementation and approved experiments E01-E07 are complete. Full Tiny
+(seed 42, best epoch 18) and supervised FastText `ft_base` (seed 42) remain
+the frozen references for the comparative research. Stage 7 and the final
+reproducibility audit are owner-approved; the later E07 analysis and Node.js
+WASM held-out extension are integrated without changing model selection.
 
-Stage 7 completed [E05 ONNX quantization evaluation on validation](docs/onnx_e05_validation_results.md).
-The owner selected INT8 B (889,982 bytes; 70.37% smaller than ONNX FP32,
-with a 0.0291 pp macro-F1 decrease at batch size 1) for E06.
-ONNX FP32 remains the reference and INT8 A the documented alternative.
-All three graph identities are preserved in the [E05 freeze manifest](results/onnx_e05/selection/freeze_manifest.json).
-E06 browser implementation and synthetic checks have been completed in
-Chrome and Edge using ONNX Runtime Web 1.23.2, WASM SIMD and one thread.
-Both frozen graphs execute, and all 18 preprocessing and 15 contract checks
-pass in each browser. FP32 passes strict CPU-WASM numerical parity in 20/20
-cases; B passes 8/20 with 87/87 top-1 agreement in both browsers. B's
-batch sensitivity and numerical drift remain documented limitations.
-See the [E06 synthetic report](docs/onnx_e06_synthetic_results.md),
-[aggregate evidence](results/onnx_e06/synthetic/run001/) and historical
-[E06 plan](docs/onnx_e06_plan.md). The approved [E06 validation run](docs/onnx_e06_validation_results.md)
-completed all 12 conditions (CPU, Chrome and Edge; FP32 and B; BS1 and BS32)
-on 23,276 validation examples. At BS1, FP32 CPU-WASM Top-1 and Top-5 set
-agreement were both 100%; INT8 B Top-1 agreement was 23,260/23,276 in
-each browser, with strict numerical drift. Browser outputs matched exactly
-between Chrome and Edge. The [aggregate evidence](results/onnx_e06/validation/run001/)
-preserves the full results, batch-sensitivity and timing measurements.
-The [Stage 7 closure report](docs/onnx_stage7_closure.md) documents the
-local browser deployment decision: INT8 B at batch size 1, single-threaded
-WASM, with ONNX FP32 as the selectable reference and alternative. Browser
-B achieves 88.5075% accuracy and 88.5870% macro-F1 (0.0302 pp below FP32)
-while reducing graph size by 70.37%. B does not satisfy strict CPU-WASM
-numerical parity; batch size 1 avoids mixing different texts in one request
-but does not eliminate runtime differences. The observed timing advantages
-are environment-specific, and Firefox has not been validated. The
-[closure integrity manifest](results/onnx_e06/closure/integrity_manifest.json)
-records the verified audit archives and evidence. Stage 7 is complete and
-approved within the authorized validation scope. The historical reports and
-manifests retain their original bytes; see the [E05 erratum](docs/onnx_e05_errata.md)
-for the corrected INT8 A BS32 macro precision (89.1678%). The owner has
-separately authorized a [frozen ONNX held-out extension](docs/onnx_held_out_protocol.md)
-using Node.js WASM at BS1. It is not part of the historical validation-only
-Stage 7 closure; the selected model and deployment policy remain frozen.
-The [held-out extension results](docs/onnx_held_out_results.md) are audited:
-FP32 versus INT8 B macro-F1 is 88.9676% versus 88.9592% on Official
-and 88.7274% versus 88.7180% on Non-overlap. Top-1 agreement is 99.4340%
-and 99.4255%, respectively. The observed small aggregate changes and
-larger individual language changes are descriptive, not an equivalence
-claim or a new model-selection decision. This Node.js WASM run is not
-a native CPU or Chrome/Edge evaluation.
+The practical [browser audit](docs/browser_practical_audit.md) and approved
+[presentation interface](docs/browser_presentation.md) are complete. INT8 B
+is the deployment default at batch size 1 and FP32 remains the selectable
+reference and alternative. The remaining academic deliverables are the final
+scientific report and presentation.
 
-The [final reproducibility audit](docs/software_quality.md#7-final-reproducibility-audit)
-was completed and owner-approved on 2026-12-20 at implementation revision
-`07548ea`. The full local Python suite passed 1,744 tests with 17 explicit
-environment-related skips and no failures or errors; 25 targeted Python
-ONNX tests and 27 JavaScript tests passed separately. The audit verified
-available experimental artifacts, local documentation links and the E06
-local server without repeating real-data inference. The implementation and
-approved experimental scope are complete; the final scientific report and
-presentation remain to be prepared.
+![E06 browser demonstration in Light theme, comparing INT8 B and FP32](docs/images/e06-browser-compare-light.png)
 
-## Optional E07 and practical demonstration follow-up
-
-Stage 1-7 results and the final reproducibility audit remain approved.
-The optional [E07 protocol](docs/diacritic_robustness_protocol.md) and
-[local cohort audit](docs/diacritic_robustness_cohort_audit.md) are complete:
-120 eligible Latin-dominant classes, 12,056 validation cases, 10,541
-effectively modified prefixes. The private
-[Kaggle CPU run](docs/diacritic_robustness_kaggle.md) is complete and its
-[results and independent audit](docs/diacritic_robustness_results.md) are
-integrated. For changed-only validation texts,
-supported-class macro-F1 fell from 87.7516% to 43.9657% for the Transformer
-and from 94.4833% to 89.7871% for FastText. These descriptive results concern
-the selected validation cohort only; the frozen models and historical held-out
-results remain unchanged. The supplementary [E07 error analysis](docs/diacritic_robustness_error_analysis.md)
-confirms that the large decline persists on the 8,669 effectively modified,
-untruncated examples (Transformer -43.9164 pp vs FastText -4.8737 pp in
-supported-class macro-F1). It also reports directed confusion changes and
-a presentation copy of the historical F1 figure with a non-overlapping legend.
-The [focused confusion figures](docs/confusion_focus.md) reuse only
-aggregated historical results. The scientific report and presentation
-have not been started.
-
-The [practical local browser follow-up](docs/browser_practical_audit.md)
-completed 25/25 synthetic interactive checks in both Chrome and Edge;
-stale predictions after text/model changes were corrected without changing
-the frozen graphs or inference policy.
+*Figure 2. Local browser demonstration comparing ONNX INT8 B and FP32 on an English text.*
 
 ### Start the local browser demonstration (Windows)
 
-From the repository root, with the existing Python virtual environment
-and Node.js available, use the verified private E06 synthetic archive:
+Prerequisites:
+
+- 64-bit Python 3.12 (reference: 3.12.10) and the configured repository-local
+  `.venv`; see the [Windows environment setup](docs/computational_environment.md#4-windows-setup-for-a-fresh-checkout).
+- Node.js available on PATH (reference: 24.22.0).
+- The verified private `Stage-7-E06-Synthetic-Run001-Final-Audit.zip` archive,
+  stored outside Git; see the [browser presentation guide](docs/browser_presentation.md)
+  for its identity and preparation details.
+
+From the repository root, prepare the [presentation interface](docs/browser_presentation.md)
+using the following PowerShell commands (substitute the actual external
+archive path if stored elsewhere):
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
-$bundle = "$env:TEMP\E06-Demo-$([guid]::NewGuid().ToString('N'))"
-& $python -B scripts/prepare_browser_practical.py --archive "D:\Kaggle\Stage-7-E06-Synthetic-Run001-Final-Audit.zip" --output $bundle
-node scripts/run_onnx_e06.mjs --bundle $bundle --serve
+$bundle = "$env:TEMP\E06-Presentation-$([guid]::NewGuid().ToString('N'))"
+& $python -B scripts/prepare_browser_demo.py --archive "D:\Kaggle\Stage-7-E06-Synthetic-Run001-Final-Audit.zip" --output $bundle
+if ($LASTEXITCODE -ne 0) { throw "Preparation failed." }
+node scripts/run_onnx_e06.mjs --bundle $bundle --serve --port 8765
 ```
 
-Open the printed loopback address in Chrome or Edge and keep the terminal
-running while using the demo. Stop the server with Ctrl+C. A new external
-bundle is required for each preparation; no dependency installation or
-remote prediction service is needed. The default is frozen INT8 B at BS1;
-FP32 is selectable. Text is processed locally, with the 512-code-point
-limit and Top-5 predictions. See the [practical audit](docs/browser_practical_audit.md)
-for compatibility and privacy-evidence limitations. Firefox is unvalidated.
+Open <http://127.0.0.1:8765/> in Chrome or Edge and keep the terminal running.
+Stop with Ctrl+C. Use a new external bundle for each preparation; no dependency
+installation, CDN, or remote prediction service is needed. INT8 B is the default;
+FP32 and Compare models are available. The approved example order is Romanian,
+English, French, German, Greek, Spanish, Italian, Chinese, Japanese. The UI
+displays language names, signed Top-5 logits, and local inference time;
+Dark/Light themes and Unicode truncation are supported. The frozen models, preprocessing, and prior
+[practical audit](docs/browser_practical_audit.md) are unchanged.
+Firefox remains unvalidated.
