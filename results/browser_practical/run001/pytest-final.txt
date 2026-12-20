@@ -1,0 +1,4 @@
+.........................................                                [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_onnx_e06_validation_audit.py:8: could not import 'onnxruntime': No module named 'onnxruntime'
+41 passed, 1 skipped in 8.01s

@@ -1,0 +1,97 @@
+[
+  {
+    "method": "GET",
+    "path": "/synthetic.html",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/style.css",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/synthetic.mjs",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/style.css",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/demo.mjs",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/preprocessing.mjs",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/runtime.mjs",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/runtime/ort.wasm.min.mjs",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/config.json",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/assets/vocabulary.json",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/assets/label_encoder.json",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/assets/transformer_linear_embedding.onnx",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/runtime/ort-wasm-simd-threaded.mjs",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/runtime/ort-wasm-simd-threaded.wasm",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/assets/transformer_fp32.onnx",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/assets/transformer_linear_embedding.onnx",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/synthetic-result/8d89bc55-cedc-4b37-a5b4-8b706a502421",
+    "status": 200
+  }
+]

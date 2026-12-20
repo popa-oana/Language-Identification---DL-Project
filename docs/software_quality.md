@@ -84,5 +84,109 @@ equivalence applies to the recorded configuration and environment. It does
 not establish bitwise identity across hardware or library versions.
 
 The checkpoint evidence is preserved in
-`Stage-6.8-Kaggle-Checkpoint-Final-Audit.zip`. Predictive training and
-held-out evaluation remain pending.
+`Stage-6.8-Kaggle-Checkpoint-Final-Audit.zip`. At that historical review
+point, predictive training and held-out evaluation were still pending.
+
+## 7. Final reproducibility audit
+
+The owner-approved audit of 2026-12-20 covered the completed implementation
+at revision `07548eab890cf113ac21a1b4caf73af96124ea34` on branch `main`.
+The working tree was clean before and after the audit, with 822 tracked
+files; the local `origin/main` reference agreed with HEAD. Git object
+integrity (`git fsck --full`) and the applicable whitespace checks passed.
+No raw dataset, large model binary, private archive or individual prediction
+file was identified among tracked paths by the audit's exclusion checks.
+No remote fetch was performed.
+
+### 7.1 Test execution and environment
+
+The local run used Windows 10 (build 19045), Python 3.12.10, PyTorch 2.9.1+cpu,
+NumPy 2.5.5 and pytest 9.2.0. The Python suite was executed with
+`python -B -m pytest -q -p no:cacheprovider --basetemp <external-directory>`
+in the existing project environment. JavaScript used Node.js 24.22.0 and
+verified synthetic fixtures from the original E06 synthetic audit archive.
+
+| Test suite | Passed | Failed | Skipped | Errors |
+|---|---:|---:|---:|---:|
+| Complete local Python suite (200.17 s) | 1,744 | 0 | 17 | 0 |
+| Targeted E05/E06 Python suite (5.39 s) | 25 | 0 | 0 | 0 |
+| E06 JavaScript preprocessing and input-contract suite | 27 | 0 | 0 | 0 |
+
+The targeted Python suite used the existing isolated ONNX environment
+(ONNX 1.17.0, ONNX Runtime 1.23.2, PyTorch 2.9.1+cpu and NumPy 2.5.5),
+with pytest imported from the project environment as documented in the
+E05 protocol. It includes tests already exercised by the complete local
+suite; the two Python pass counts are not additive. The local package
+consistency check (`pip check`) reported no broken requirements.
+
+| Reason for a reported local skip | Count | Interpretation |
+|---|---:|---|
+| CUDA unavailable | 12 | CPU-only local environment; not a new CUDA validation |
+| ONNX or ONNX Runtime absent | 3 | Includes module-level import skips; targeted ONNX checks passed separately |
+| Optional native FastText binding absent | 1 | Patched Linux CPython 3.13 build is not installed in the Windows environment |
+| Windows symbolic-link creation unavailable | 1 | OS error 22, Windows error 1314; permission/platform limitation |
+| Total | 17 | Environment-related skips, not failed tests |
+
+The published E06 validation-audit test adds `pytest.importorskip("onnxruntime")`
+relative to the archived test. This optional-dependency guard is the sole
+source difference found in the direct E06 archive-to-current-source
+comparison (13 of 14 compared files were byte-identical). It does not
+change evaluator behavior or the archived results. The historical CUDA
+and patched FastText native test evidence remains separate from the current
+CPU run. No dependencies were installed or updated, no new coverage was
+measured, and no experimental inference or training was repeated.
+
+### 7.2 Artifact, documentation and demonstration integrity
+
+| Audit check | Result |
+|---|---|
+| External ZIP archives checked | 25/25 structurally valid |
+| ZIP member CRC checks | 2,105 passed |
+| Internal archive inventory comparisons | 2,112 passed |
+| Repository artifact fingerprint comparisons | 723 passed |
+| Repository references resolved to external archive members | 28 passed |
+| Freeze-reference fingerprint comparisons | 79 passed |
+| Transformer checkpoint inventory | 122/122 verified |
+| FastText candidate binaries | 3/3 verified |
+| Frozen ONNX graphs | 3/3 verified |
+| Training history checks from original logs | 9 histories, 122 epoch records verified |
+| Documentation / notebooks checked | 27 Markdown files, 6 notebooks |
+| Local documentation links | 368 checked, none broken |
+| Scientific numerical cross-checks | 102/103 matched; one display-rounding erratum |
+| E06 demo static assets | 15 verified; local HTTP startup and static routes passed |
+
+Archive identities were compared with the available prior manifests and
+sidecars; all available recorded checksums matched. Two auxiliary archives
+had no independent outer reference in the consulted inventories or
+sidecars (`Stage-6.12-FastText-Preflight-Audit.zip` and
+`Stage-6.16-E04-Review.zip`); their internal integrity was verified and
+SHA-256 computed, rather than claiming prior outer identity verification.
+The archive checks count comparisons, not necessarily distinct files.
+The original WiLI-2018 ZIP and some preliminary-stage external archives
+were not located in the consulted locations; this audit does not claim a
+new end-to-end reproduction from the raw corpus. Online availability of
+external documentation links was not checked.
+
+The one numerical display discrepancy is documented in the separate
+[E05 erratum](onnx_e05_errata.md); the authoritative numerical CSV, E05
+freeze and historical report are unchanged. The E06 demo server was
+started from the verified synthetic bundle, served six static routes
+successfully and rejected a prediction POST with HTTP 404. No model
+inference was repeated in the browser. Firefox remains unvalidated.
+See the [Stage 7 closure report](onnx_stage7_closure.md) and
+[E06 reproduction instructions](onnx_e06_synthetic_results.md#local-demonstration-and-reproduction).
+
+Full audit logs remain outside Git in the private temporary directory
+`%TEMP%/Language-Final-Audit-31052519/` on the audit machine. The principal
+files are `pytest-full.log`, `pytest-onnx.log`, `javascript-tests.log`,
+`integrity.log`, `integrity-summary.json`, `documentation.log`,
+`demo-smoke.log`, `e06-source-check.log` and `git-fsck.log`.
+These paths are a local audit record, not a requirement for accessing the
+repository or a guarantee of permanent temporary-directory retention.
+
+**Conclusion:** the audit found no functional test failure or artifact
+integrity mismatch requiring code remediation. The implementation and the
+approved validation and held-out experimental scopes are ready for final
+scientific reporting. Quantized-model official/non-overlap evaluation was
+not performed and requires separate authorization; no additional experiment
+was started.

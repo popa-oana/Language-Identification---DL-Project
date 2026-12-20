@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "aggregate_metrics.csv",
+      "size_bytes": 1879,
+      "sha256": "dd7523af363c6ae337dab229cc9a11c918a200b8c89f064683ff853697c93bf7"
+    },
+    {
+      "path": "analysis_summary.json",
+      "size_bytes": 748,
+      "sha256": "b02ca0040efb76ad19fd8c160599893b175a08a25cfef63c329b24ae0e9dfbb1"
+    },
+    {
+      "path": "confusion_increases.pdf",
+      "size_bytes": 18017,
+      "sha256": "e02983be112f531e088d0674cccb7366ffa02a4c6d469ab0cd23f1a5e99e7de7"
+    },
+    {
+      "path": "confusion_increases.png",
+      "size_bytes": 95749,
+      "sha256": "d34a5f98ebb667a4e704158342b6f05bb44ef750b52bd5a3d689d281f5a79267"
+    },
+    {
+      "path": "directed_confusions.csv",
+      "size_bytes": 847550,
+      "sha256": "92fc7369e2e7a1f75e17f4543b1e5ab6e866a8ed0885b0668ac14956fbfe1707"
+    },
+    {
+      "path": "language_f1_changes_presentation.pdf",
+      "size_bytes": 17253,
+      "sha256": "ced0caaac9377c85b9bf82dbc330f355970d461cd7f1eb1871f36aa303b52390"
+    },
+    {
+      "path": "language_f1_changes_presentation.png",
+      "size_bytes": 57135,
+      "sha256": "a2679e101e504f30fa15ef9b45a997cbacf03dff06dfa4c32f22a0d1008123e7"
+    },
+    {
+      "path": "paired_changes.csv",
+      "size_bytes": 889,
+      "sha256": "a7d488e45e5e8bc1205f7000c4f787b0e96189f5f040ad37f8111350011eb029"
+    },
+    {
+      "path": "per_language_metrics.csv",
+      "size_bytes": 170260,
+      "sha256": "04e6e99bc766d73403ccc2c90637428e02305b17b9b4476910a4bd277665038d"
+    },
+    {
+      "path": "top20_directed.csv",
+      "size_bytes": 57821,
+      "sha256": "c3840dc1f3260b02a5245b4c8c30cad1af53dd6b8fe1af6fa93c7261fb05baa7"
+    }
+  ]
+}

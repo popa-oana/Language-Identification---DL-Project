@@ -1,0 +1,23 @@
+{
+  "source_csv": {
+    "size_bytes": 32134,
+    "sha256": "446b668eaf50e181e6e62d79b173bc9e0d8ef55218bf3f7ed0bd969ffcf51638"
+  },
+  "source_script": {
+    "size_bytes": 2343,
+    "sha256": "0e9246c98a93fbcc4a3875ce4b6b9c13e5585df22c89b2b3f4e054f0c90c2e6c"
+  },
+  "selection": "15 largest absolute non_overlap F1 changes, language-code ties, sorted by signed delta",
+  "files": [
+    {
+      "path": "language_f1_deltas.pdf",
+      "size_bytes": 17471,
+      "sha256": "95ebaad57ad6f68cf4f10be9b512cec24a808df4148436ce0c3eb66dec912710"
+    },
+    {
+      "path": "language_f1_deltas.png",
+      "size_bytes": 55718,
+      "sha256": "a973227bd94f3e6ffddad43585c42460d7b02b6b3d4063a70d093a45da6b6c24"
+    }
+  ]
+}

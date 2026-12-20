@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "audit_manifest.json",
+      "size_bytes": 1527,
+      "sha256": "169537e5330eb7d7d9a9e8f24fcebeb8616d9362f062cae0a298880bdedb5b69"
+    },
+    {
+      "path": "bootstrap_differences.csv",
+      "size_bytes": 234807,
+      "sha256": "0d6996040b761234cdb380a312305f70127c898c4a5aefcd76ba978f6aaf0509"
+    },
+    {
+      "path": "global_metrics.csv",
+      "size_bytes": 468,
+      "sha256": "f4c73059202a375f8cb3daa12628ca6def6589b99e7f5d91497415f02665caeb"
+    },
+    {
+      "path": "paired_changes.csv",
+      "size_bytes": 486,
+      "sha256": "9c7f48fe320af974f4f39e4f50a3e9b89618e83dca035ad5679cb677f710808b"
+    },
+    {
+      "path": "paired_intervals.csv",
+      "size_bytes": 576,
+      "sha256": "db0164aeb64ac47344340f2be058eea48611ac9ee8a27d5a89cacab874893e36"
+    },
+    {
+      "path": "per_language_differences.csv",
+      "size_bytes": 32134,
+      "sha256": "446b668eaf50e181e6e62d79b173bc9e0d8ef55218bf3f7ed0bd969ffcf51638"
+    },
+    {
+      "path": "per_language_metrics.csv",
+      "size_bytes": 79701,
+      "sha256": "d9bdd4cd308155b4eb3f5056d6d3665812837ad9f1c2ba7bfc7b7727cac529d1"
+    },
+    {
+      "path": "provenance.json",
+      "size_bytes": 6867,
+      "sha256": "2d680933ffa5f46d73ce9ef0400e8b255771c4d89eb1b03181258bd95c351a78"
+    }
+  ]
+}

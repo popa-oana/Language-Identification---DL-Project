@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "1163b66ad4566313aab22c777bf5fdc01defaa9216df854249aec1226cd4539a",
+  "length_rule": "original normalized length <= 512 code points, no re-selection",
+  "scopes": {
+    "eligible": {
+      "samples": 12056,
+      "classes": 120,
+      "modified": 10541
+    },
+    "changed_only": {
+      "samples": 10541,
+      "classes": 120,
+      "modified": 10541
+    },
+    "eligible_untruncated": {
+      "samples": 10016,
+      "classes": 120,
+      "modified": 8669
+    },
+    "changed_only_untruncated": {
+      "samples": 8669,
+      "classes": 120,
+      "modified": 8669
+    }
+  },
+  "inference_performed": false,
+  "source_sha256": "15b59e9c7e120dbf36c6141b56bdef8981df22541136c9804536cc955923bf28"
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "visualization of existing aggregated confusion matrices only",
+  "source_manifest_sha256": "5f54860a4b2ada3b7e6cf538c2a90eadaf071ea37f434c412edc1fb2e8f4f047",
+  "sources": [
+    {
+      "path": "official/transformer_confusion.csv",
+      "size_bytes": 113356,
+      "sha256": "4ffebc21f86e0dca76fe8fa82c4c6c0adef6bf6a29ba583f0be3f341d14d7a11"
+    },
+    {
+      "path": "official/fasttext_confusion.csv",
+      "size_bytes": 113203,
+      "sha256": "faa2c714bf57fc62ca47cb32d75a330b96cd3efad95cc6a7b631cde9d3c57b42"
+    },
+    {
+      "path": "non_overlap/transformer_confusion.csv",
+      "size_bytes": 113349,
+      "sha256": "93f2fbdd1f07c32e65e0e03d96b917101c7993fa07167fdac07e788f9d66f2e3"
+    },
+    {
+      "path": "non_overlap/fasttext_confusion.csv",
+      "size_bytes": 113200,
+      "sha256": "3ad2aba7704e384f316a9473ee16376695d0df704074ac021c385e2634053a3c"
+    }
+  ],
+  "selection": "Top ten combined official directed off-diagonal counts; descending count, alphabetical ties; same label order and common color scale for both scopes and models",
+  "labels": [
+    "hrv",
+    "hbs",
+    "bos",
+    "ind",
+    "map-bms",
+    "spa",
+    "cbk",
+    "nep",
+    "dty",
+    "msa",
+    "bel",
+    "be-tarask"
+  ],
+  "maximum_rate_percent": 56.4,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "artifacts": [
+    {
+      "path": "non_overlap_confusion_focus.pdf",
+      "size_bytes": 39635,
+      "sha256": "82bec066a76d827c42af615d0f02f9d27bee6c5905b068d0ff1cbdea0312e52e"
+    },
+    {
+      "path": "non_overlap_confusion_focus.png",
+      "size_bytes": 182491,
+      "sha256": "fd97543663a8dc37c71e354d90e39a121e97b28b3215e309c5132666dc089783"
+    },
+    {
+      "path": "official_confusion_focus.pdf",
+      "size_bytes": 39062,
+      "sha256": "de67ef935efd52e3a81475f209702f6a76a512199e4e10ec41e9cf11e9a8d44e"
+    },
+    {
+      "path": "official_confusion_focus.png",
+      "size_bytes": 181507,
+      "sha256": "d66a000798ffae44f9227d730bf130b9472bf638d779656f6b9c8db0b324adf8"
+    },
+    {
+      "path": "top_directed_pairs.csv",
+      "size_bytes": 2103,
+      "sha256": "efa75e35e8f783f188b657ca0de2d4c126b7da9bf0cd55a62f2391956efba841"
+    }
+  ]
+}

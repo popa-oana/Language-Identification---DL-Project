@@ -1,0 +1,35 @@
+Γ£ö accent (8.3204ms)
+Γ£ö scripts (0.7166ms)
+Γ£ö whitespace (0.3201ms)
+Γ£ö nonwhitespace (0.2843ms)
+Γ£ö supplementary (0.4016ms)
+Γ£ö unknown (0.2412ms)
+Γ£ö symbols (0.2463ms)
+Γ£ö length511 (1.0104ms)
+Γ£ö length512 (1.0027ms)
+Γ£ö length513 (0.9929ms)
+Γ£ö normalize_before_truncate (0.611ms)
+Γ£ö padding (0.4103ms)
+Γ£ö truncate_space (0.5793ms)
+Γ£ö empty (1.0589ms)
+Γ£ö whitespace_only (0.2823ms)
+Γ£ö unpaired_surrogate (0.2286ms)
+Γ£ö nonstring (0.327ms)
+Γ£ö empty_batch (0.346ms)
+Γ£ö all frozen token and label mappings (4.1561ms)
+Γ£ö PAD contract (0.193ms)
+Γ£ö all PAD (1.5665ms)
+Γ£ö negative ID (0.1681ms)
+Γ£ö invalid mask (0.1279ms)
+Γ£ö numeric mask (0.1353ms)
+Γ£ö ragged (0.1146ms)
+Γ£ö too long (0.1317ms)
+Γ£ö first class wins ties (0.3953ms)
+Γä╣ tests 27
+Γä╣ suites 0
+Γä╣ pass 27
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 45.7411

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "experiment": "E07",
+    "scope": "validation",
+    "execution": "cohort_audit",
+    "official_source_accessed": false,
+    "input_mode": "original_archives",
+    "archive_hashes_verified_in_this_run": true,
+    "protocol_sha256": "5d534cae485cc26ce4ff828511f7099e652941a1ce67a53f00ab13ee949c9e7c",
+    "freeze_sha256": "22790012848ecf9a31efb69f65993da07cc7ce2db397e18c49e3184adb9a6a24",
+    "eda_sha256": "f2acc221069a38e49bbfcb5e3a778fb4e5bf866e444ca4759e2ad575a345d8a3",
+    "wili_sha256": "727e52ca4e13400e6def1b1b594ca12c8b7fd49ad9d45fd5c9e57a1f6d3b7a3f",
+    "wili_md5": "3dc5bd41587811ad6b0d04ae2f235f84",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "unicode": "15.0.0",
+    "native": null,
+    "model_identities": {
+      "transformer": {
+        "storage": "external_archive",
+        "archive": "Stage-6.10-Full-Tiny-Seed42-Run001.zip",
+        "archive_sha256": "7cbff9bc5ec4e513356e0c4884acfb2543e1853fd9bf975d57c5579019ea4997",
+        "member_path": "experiment/generations/dbdff1b3626c482c9f56a7a7afea487f.pt",
+        "size_bytes": 8619504,
+        "sha256": "13b42bf99ccab73b3611b0f4fce7d3ac6361fa6025de236753f3a42170bc4f84"
+      },
+      "fasttext": {
+        "storage": "external_archive",
+        "archive": "Stage-6.12-FastText-Candidate-Audit.zip",
+        "archive_sha256": "76aa7e378c8145d57cec87439ace5698b6525f5950d75297ae50776f129db480",
+        "member_path": "runs/ft_base/model.bin",
+        "size_bytes": 446658875,
+        "sha256": "e24f3d11a2d777b8f592640a5191c014a4aeea2c2be2b2cf1b81783e8f813b19"
+      }
+    },
+    "source_sha256": {
+      "scripts/evaluate_diacritic_robustness.py": "d2dec06bb4faea49b9677c6584d4e34229916377336ba520c57d440573f3874b",
+      "src/language_identification/evaluation/diacritic_robustness.py": "4a7797bb73a62ce6f0006fa210812b6a2f5d7059f182ba283676e03d2f8b7713"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "cohort_by_language.csv",
+      "size_bytes": 9970,
+      "sha256": "1a56a6233ae46f6b52555ddfef2b05af3370084babd2e1dc7c2b45ca456b8e22"
+    },
+    {
+      "path": "cohort_membership.csv",
+      "size_bytes": 4127928,
+      "sha256": "57b8631b636bf7937e0c968246d874a7e10a4fa5ceeb6bb8cba6e159dddff234"
+    },
+    {
+      "path": "cohort_summary.json",
+      "size_bytes": 506,
+      "sha256": "f1b0275ce30e8bcfa2fa4104346670af55b1609ee626cde7751c757bffdf3c4d"
+    }
+  ]
+}

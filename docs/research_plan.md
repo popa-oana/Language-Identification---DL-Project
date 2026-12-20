@@ -5,7 +5,7 @@
 - **Master's programme:** Software Engineering
 - **Course:** Deep Learning, 2026–2027
 - **Assigned topic:** 5.6 — Language Identification
-- **Status:** The research protocol, preprocessing, Transformer implementation, training infrastructure validation and preliminary deployment feasibility are complete. Pilot training and predictive evaluation remain pending.
+- **Status:** Stages 1-7, including the approved E04 validation experiment and Stage 7 validation-only deployment evaluation, are complete. The final reproducibility audit has been completed and owner-approved. The scientific report and presentation remain to be prepared. The separately authorized frozen ONNX official/non-overlap extension (Node.js WASM, BS1) and E07 validation diacritic robustness, including supplementary error analysis, are complete and independently audited. Other optional analyses remain outside the approved scope.
 
 ## 1. Research scope and motivation
 
@@ -175,7 +175,7 @@ The selected Transformer will first be exported to ONNX FP32. Prediction agreeme
 
 The quantized graph will be checked for compatibility with ONNX Runtime Web using the WebAssembly execution provider [7]. An early export and browser smoke test on an untrained small model will reduce integration risk before expensive final training. If the initial quantization graph is unsupported, an alternative compatible ONNX quantization representation or operator selection will be evaluated and documented. A desktop-only quantized export is not sufficient to satisfy the browser extension.
 
-The original plan calls for FP32 and quantized models to be evaluated on the same held-out examples, with absolute accuracy and macro-F1 differences, file size reduction, prediction agreement and runtime measurements. The owner-authorized Stage 7 execution was validation-only; any quantized-model held-out evaluation requires separate approval. Browser tests will record browser version, runtime version, execution provider, thread settings, loading time and warm inference latency. A minimal HTML/JavaScript page will demonstrate client-side inference without sending the input text to a prediction server. Tokenization and label mapping parity will be verified using shared test cases, including non-Latin characters and supplementary Unicode code points.
+The original plan calls for FP32 and quantized models to be evaluated on the same held-out examples, with absolute accuracy and macro-F1 differences, file size reduction, prediction agreement and runtime measurements. The original owner-authorized Stage 7 execution was validation-only; the later separately approved frozen FP32/INT8 B held-out extension is documented in [ONNX held-out results](onnx_held_out_results.md). Browser tests will record browser version, runtime version, execution provider, thread settings, loading time and warm inference latency. A minimal HTML/JavaScript page will demonstrate client-side inference without sending the input text to a prediction server. Tokenization and label mapping parity will be verified using shared test cases, including non-Latin characters and supplementary Unicode code points.
 
 ### 6.1 Preliminary feasibility results
 
@@ -234,8 +234,11 @@ size-quality trade-off, retaining FP32 as reference and A as a documented
 alternative. See the [validation protocol](onnx_e05_validation_protocol.md),
 [results and selection rationale](onnx_e05_validation_results.md), and
 [frozen ONNX artifact identities](../results/onnx_e05/selection/freeze_manifest.json).
-The E05 official/non-overlap evaluation remains pending separate authorization;
-no such inference was performed for quantized model selection. The
+The [E05 erratum](onnx_e05_errata.md) records the correct BS32 INT8 A macro
+precision (89.1678%) without altering the historical report or its fingerprints.
+No official/non-overlap inference was performed for E05 quantized model
+selection. The subsequent separately authorized held-out extension used
+only the frozen FP32 and B graphs; see [results](onnx_held_out_results.md). The
 [E06 plan](onnx_e06_plan.md) specifies proposed operator compatibility,
 preprocessing, CPU-WASM parity, batch sensitivity, browser timing and approval
 gates. It does not establish trained-model browser compatibility or authorize
@@ -273,8 +276,9 @@ was 88.5075% and macro-F1 was 88.5870%. The full measured results, paired
 and per-language metrics, timings and fixed-width composition control are in
 the [validation report](onnx_e06_validation_results.md) and
 [aggregate evidence](../results/onnx_e06/validation/run001/). No official-test
-inference or training was performed. Quantized held-out evaluation remains
-subject to separate owner authorization.
+inference or training was performed in this validation run. The later
+separately approved [held-out extension](onnx_held_out_results.md) used
+Node.js WASM, not native CPU or either browser.
 
 ### 6.5 Stage 7 deployment decision and limitations
 
@@ -296,13 +300,15 @@ and scheduling conditions; no cross-browser speed ranking or universal
 latency guarantee is established. Firefox has not been validated.
 The [closure integrity manifest](../results/onnx_e06/closure/integrity_manifest.json)
 records the independently verified external audit identities and local
-fingerprints. Documentation is complete for the authorized validation scope,
-pending owner approval of this closure. Quantized-model official/non-overlap
-evaluation has not been performed and requires separate authorization.
+fingerprints. Stage 7 is complete and owner-approved for the authorized
+validation scope. The archived closure report retains its original review-gate
+wording. After closure, the owner separately authorized and completed the
+[frozen ONNX held-out extension](onnx_held_out_results.md) with Node.js WASM,
+BS1; the deployment decision remains unchanged.
 
 ## 7. Original contribution and limitations
 
-The planned original contribution is the design and implementation of a compact character-level Transformer for this task, an explicitly tested attention mechanism, a controlled comparative protocol, and empirical analysis of model capacity, text length and quantized deployment. Diacritic robustness is an optional additional investigation, to be performed after the assigned extensions are complete. No claim of global methodological novelty is made.
+The planned original contribution is the design and implementation of a compact character-level Transformer for this task, an explicitly tested attention mechanism, a controlled comparative protocol, and empirical analysis of model capacity, text length and quantized deployment. Diacritic robustness is an optional additional investigation; E07 has now been completed on validation and independently audited. No claim of global methodological novelty is made.
 
 Observed dataset limitations include incomplete writing system metadata, uneven textual diversity, conflicting labels, cross-partition overlap, imperfect whitespace-based word counting and the absence of a directly aligned sample-level source URL mapping. Further anticipated limitations include Wikipedia domain bias, ambiguous short inputs, related language varieties, unknown characters, a fixed label set, character-sequence truncation, limited training resources and variability across Colab sessions. The EDA-driven group-aware partition and complementary evaluation are methodological contributions to the experimental design, not claims of a new benchmark or complete leakage removal. The results will not be interpreted as evidence of generalization to arbitrary real-world texts without an independent evaluation.
 
@@ -310,17 +316,17 @@ Observed dataset limitations include incomplete writing system metadata, uneven 
 
 The local development environment has been validated: Windows 10 x64, AMD Ryzen 7 5700U, 8 GB installed RAM, integrated AMD Radeon graphics, Python 3.12.10 and PyTorch 2.9.1+cpu. The initial Colab validation used Linux x86_64, Python 3.13.18, PyTorch 2.14.1+cu130, an NVIDIA Tesla T4 with 14.56 GiB reported GPU memory and 12.67 GiB RAM. These are observed initial environments, not guaranteed final runtime requirements.
 
-The reference EDA run used a Colab CPU runtime with Python 3.13.18, Unicode 15.1.0 and Scikit-learn 1.6.1. The [EDA export inventory](../results/eda/export_manifest.json) records the exact package versions, source checksum, and sizes and SHA-256 fingerprints of 62 artifacts (63 files including the inventory). The saved outputs and integrated artifacts have been audited; a fresh-runtime end-to-end rerun remains pending before final submission. The preserved manifests are authoritative even if a different library version generates a different candidate split.
+The reference EDA run used a Colab CPU runtime with Python 3.13.18, Unicode 15.1.0 and Scikit-learn 1.6.1. The [EDA export inventory](../results/eda/export_manifest.json) records the exact package versions, source checksum, and sizes and SHA-256 fingerprints of 62 artifacts (63 files including the inventory). The saved outputs and integrated artifacts have been audited. A fresh-runtime end-to-end rerun of the original EDA notebook was not part of the final audit; the preserved results and manifests remain the reference. The preserved manifests are authoritative even if a different library version generates a different candidate split.
 
 PyCharm is the principal development environment. Colab was used for earlier GPU validation and Kaggle for the Stage 6.8 CUDA validation. The initial local dependency inventory is recorded in `requirements-local-lock.txt`. Separate installation instructions will account for CPU/GPU and Windows/Linux differences. Final experiment dependency versions will be fixed after compatibility testing; Colab packages will not be changed indiscriminately.
 
 Each final experiment will record its identifier, UTC execution timestamp, Git commit, dataset checksum and split identifiers, configuration, seed, Python and library versions, hardware/device, training history, evaluation metrics, timing settings and model artifact references. Raw CSV/JSON results will be preserved and figures generated from these results. Checkpoints will be saved to persistent storage during long training runs, with a documented resume procedure.
 
-Automated tests cover preprocessing, model component contracts, tensor shapes and masking, numerical references, gradients, serialization and synthetic pipeline integration. The historical Windows CPU audit collected 1,030 cases, with 1,022 passed and 8 CUDA-dependent cases skipped. Those eight cases passed separately on a Colab Tesla T4. Historical production coverage was 97.81% for statements and 95.00% for branches, with 96.96% combined coverage. See [Software Quality](software_quality.md) for the scope of this evidence.
+Automated tests cover preprocessing, model component contracts, tensor shapes and masking, numerical references, gradients, serialization and synthetic pipeline integration. The historical Windows CPU audit collected 1,030 cases, with 1,022 passed and 8 CUDA-dependent cases skipped. Those eight cases passed separately on a Colab Tesla T4. Historical production coverage was 97.81% for statements and 95.00% for branches, with 96.96% combined coverage. See [Software Quality](software_quality.md) for the scope of this historical evidence. The owner-approved [final reproducibility audit](software_quality.md#7-final-reproducibility-audit) at revision `07548ea` passed 1,744 local Python tests with 17 environment-related skips, 25 targeted ONNX tests and 27 JavaScript tests. The targeted suite overlaps the full suite; the counts must not be added. No new coverage measurement or real-data experiment was performed.
 
 The architecture analysis uses the pinned implementation revision and the saved preprocessing mappings. Its [export manifest](../results/model_architecture/export_manifest.json) records 90 artifacts in a 91-file export, including 18 figures in PNG and PDF formats. The [provenance metadata](../results/model_architecture/metadata/provenance.json) records the source revision, configuration, seed and preprocessing hashes. Runtime and benchmark conditions are preserved with the results. Reproduction instructions are in [Computational Environment](computational_environment.md).
 
-Implementation correctness and computational feasibility were investigated in Stage 5. Stages 6.8 and 6.8.1 validated training infrastructure and preliminary deployment feasibility. Predictive effectiveness, training convergence and generalization require subsequent experiments. Dataset and model distribution will respect applicable licenses.
+Implementation correctness and computational feasibility were investigated in Stage 5. Stages 6.8 and 6.8.1 validated training infrastructure and preliminary deployment feasibility. The subsequent approved training, held-out comparison, text-length and validation-only deployment experiments provide the measured evidence within their respective scopes. Generalization beyond the observed benchmark remains unestablished. Dataset and model distribution will respect applicable licenses.
 
 ## 9. Development milestones and completion criteria
 
@@ -330,12 +336,16 @@ training and validation-based selection, and the approved held-out evaluation
 and controlled CPU efficiency comparison, followed by extended comparative
 and error analysis from stored predictions. The approved experimental protocol
 remains unchanged. See [Held-Out Evaluation Results](held_out_results.md)
-and [Comparative and Error Analysis](comparative_error_analysis.md).
+and [Comparative and Error Analysis](comparative_error_analysis.md). Stage
+6.16 completed the approved [E04 validation experiment](text_length_results.md).
 Stage 7 has completed E05 validation-only quantization evaluation, candidate
 selection, E06 browser implementation, synthetic checks, validation execution
-and the [deployment conclusions](onnx_stage7_closure.md). The documentation
-is ready for owner review within the authorized validation scope. Quantized
-held-out evaluation has not been performed and requires separate approval.
+and the [deployment conclusions](onnx_stage7_closure.md). Stage 7 and the
+[final reproducibility audit](software_quality.md#7-final-reproducibility-audit)
+are complete and owner-approved. A separately authorized
+[frozen ONNX held-out extension](onnx_held_out_protocol.md) has completed
+using Node.js WASM at BS1 without changing model selection; see the
+[audited results](onnx_held_out_results.md).
 
 1. Initial environment validation, research plan, dependency configuration and Git setup — completed and published.
 2. Dataset acquisition, integrity checks, exploratory analysis and fixed split preparation - executed, documented and artifacts validated.
@@ -348,10 +358,25 @@ held-out evaluation has not been performed and requires separate approval.
    scope. INT8 B at BS1 is the documented deployment default, with FP32 as
    the alternative. The [closure report](onnx_stage7_closure.md) documents
    numerical drift, batch sensitivity, timing caveats and browser coverage;
-   owner review is pending. Quantized held-out evaluation remains unperformed
-   and requires separate authorization.
-8. Additional architecture and robustness analyses as resources permit.
-9. Reproducibility audit, technical report and scientific presentation.
+   the closure is owner-approved. The owner subsequently authorized the
+   [frozen ONNX held-out extension](onnx_held_out_protocol.md); the run is
+   complete and [independently audited](onnx_held_out_results.md) using
+   Node.js WASM at BS1. The 117,500 Official predictions provide the
+   114,353 Non-overlap view without repeated inference. Neither candidate
+   selection nor deployment policy has changed.
+8. Additional architecture and robustness analyses - optional. E07 diacritic
+   robustness is owner-authorized; the [protocol](diacritic_robustness_protocol.md)
+   and [validation cohort audit](diacritic_robustness_cohort_audit.md) are complete.
+   The private [Kaggle CPU run](diacritic_robustness_kaggle.md) is complete;
+   the [paired results and independent audit](diacritic_robustness_results.md)
+   are integrated. The supplementary [E07 error analysis](diacritic_robustness_error_analysis.md)
+   reports directed confusion transitions and the original-length <=512
+   subset. E07 uses only validation and does not alter earlier model
+   selection or held-out results.
+   Other additional analyses remain outside the approved scope.
+9. Final reproducibility audit - completed and owner-approved; see
+   [Software Quality](software_quality.md#7-final-reproducibility-audit).
+   The final technical report and scientific presentation remain to be prepared.
 
 The assigned scope is complete when the core Transformer is implemented and evaluated, all three proposed extensions have been carried out and documented, the source and notebooks are publicly accessible, and measured results and step-by-step reproduction instructions are available. The final technical report follows the seven sections specified by the course, within 5,000 words excluding source code, figures and tables; the oral PPT presentation is planned for 15 minutes. Uncompleted or infeasible experiments must be disclosed rather than presented as completed. Git commits will reflect actual development milestones and experimental results.
 

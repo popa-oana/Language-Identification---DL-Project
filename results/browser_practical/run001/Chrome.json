@@ -1,0 +1,421 @@
+{
+  "scope": "authored synthetic UI only",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "platform": "Win32",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 16
+  },
+  "models": {},
+  "demo": {
+    "tests": [
+      {
+        "name": "B Romanian",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "ron — 18.336",
+            "rup — 15.478",
+            "azb — 9.678",
+            "guj — 8.864",
+            "diq — 8.634"
+          ],
+          "label": "ron",
+          "details": "B · 69 code points · 80.08 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "B English",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "tsn — 7.923",
+            "yor — 7.470",
+            "sco — 7.273",
+            "pag — 7.162",
+            "ibo — 7.037"
+          ],
+          "label": "tsn",
+          "details": "B · 73 code points · 2.98 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "B French",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "nrm — 12.479",
+            "fur — 10.934",
+            "pcd — 9.681",
+            "oci — 9.424",
+            "cos — 9.098"
+          ],
+          "label": "nrm",
+          "details": "B · 72 code points · 2.05 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "B Greek",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "ell — 18.947",
+            "rup — 11.031",
+            "ron — 10.819",
+            "mdf — 9.530",
+            "scn — 9.361"
+          ],
+          "label": "ell",
+          "details": "B · 30 code points · 1.91 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "B Japanese",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "jpn — 21.564",
+            "pus — 10.111",
+            "yid — 9.557",
+            "kor — 8.881",
+            "uig — 8.782"
+          ],
+          "label": "jpn",
+          "details": "B · 12 code points · 2.08 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "B Mixed Unicode",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "gag — 10.175",
+            "ell — 9.768",
+            "ron — 9.673",
+            "lzh — 8.536",
+            "rup — 8.404"
+          ],
+          "label": "gag",
+          "details": "B · 25 code points · 2.24 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "B NFC equivalence",
+        "passed": true,
+        "decomposed": [
+          "rup — 13.318",
+          "scn — 9.677",
+          "egl — 9.328",
+          "ton — 9.159",
+          "gag — 8.883"
+        ],
+        "composed": [
+          "rup — 13.318",
+          "scn — 9.677",
+          "egl — 9.328",
+          "ton — 9.159",
+          "gag — 8.883"
+        ]
+      },
+      {
+        "name": "B 512 Unicode code-point truncation",
+        "passed": true,
+        "exact": "B · 512 code points · 62.96 ms inference",
+        "long": "B · 512 code points · 34.10 ms inference",
+        "status": "Completed locally; input truncated to 512 code points.",
+        "exactRank": [
+          "bjn — 15.149",
+          "swa — 14.425",
+          "orm — 14.334",
+          "som — 12.610",
+          "hau — 12.377"
+        ],
+        "longRank": [
+          "bjn — 15.149",
+          "swa — 14.425",
+          "orm — 14.334",
+          "som — 12.610",
+          "hau — 12.377"
+        ]
+      },
+      {
+        "name": "B empty input",
+        "passed": true,
+        "status": "Unable to classify: Empty normalized input"
+      },
+      {
+        "name": "FP32 Romanian",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "ron — 18.350",
+            "rup — 15.442",
+            "azb — 9.589",
+            "guj — 8.840",
+            "diq — 8.631"
+          ],
+          "label": "ron",
+          "details": "FP32 · 69 code points · 10.26 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "FP32 English",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "tsn — 8.115",
+            "yor — 7.592",
+            "sco — 7.189",
+            "ibo — 7.151",
+            "pag — 7.135"
+          ],
+          "label": "tsn",
+          "details": "FP32 · 73 code points · 5.53 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "FP32 French",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "nrm — 12.516",
+            "fur — 10.876",
+            "pcd — 9.707",
+            "oci — 9.326",
+            "cos — 9.208"
+          ],
+          "label": "nrm",
+          "details": "FP32 · 72 code points · 5.06 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "FP32 Greek",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "ell — 19.003",
+            "rup — 11.052",
+            "ron — 10.781",
+            "mdf — 9.470",
+            "scn — 9.464"
+          ],
+          "label": "ell",
+          "details": "FP32 · 30 code points · 3.62 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "FP32 Japanese",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "jpn — 21.593",
+            "pus — 10.179",
+            "yid — 9.512",
+            "uig — 8.891",
+            "kor — 8.772"
+          ],
+          "label": "jpn",
+          "details": "FP32 · 12 code points · 1.93 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "FP32 Mixed Unicode",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "gag — 10.193",
+            "ron — 9.795",
+            "ell — 9.786",
+            "rup — 8.553",
+            "lzh — 8.425"
+          ],
+          "label": "gag",
+          "details": "FP32 · 25 code points · 2.80 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "FP32 NFC equivalence",
+        "passed": true,
+        "decomposed": [
+          "rup — 13.485",
+          "scn — 9.657",
+          "egl — 9.334",
+          "ton — 9.164",
+          "gag — 8.791"
+        ],
+        "composed": [
+          "rup — 13.485",
+          "scn — 9.657",
+          "egl — 9.334",
+          "ton — 9.164",
+          "gag — 8.791"
+        ]
+      },
+      {
+        "name": "FP32 512 Unicode code-point truncation",
+        "passed": true,
+        "exact": "FP32 · 512 code points · 33.81 ms inference",
+        "long": "FP32 · 512 code points · 28.34 ms inference",
+        "status": "Completed locally; input truncated to 512 code points.",
+        "exactRank": [
+          "bjn — 15.074",
+          "swa — 14.442",
+          "orm — 14.203",
+          "som — 12.579",
+          "hau — 12.456"
+        ],
+        "longRank": [
+          "bjn — 15.074",
+          "swa — 14.442",
+          "orm — 14.203",
+          "som — 12.579",
+          "hau — 12.456"
+        ]
+      },
+      {
+        "name": "FP32 empty input",
+        "passed": true,
+        "status": "Unable to classify: Empty normalized input"
+      },
+      {
+        "name": "edit invalidates stale prediction",
+        "passed": true
+      },
+      {
+        "name": "model change invalidates stale prediction",
+        "passed": true
+      },
+      {
+        "name": "invalid model error is visible and recoverable",
+        "passed": true,
+        "status": "Unable to classify: Required WASM SIMD runtime or frozen model unavailable"
+      },
+      {
+        "name": "textarea locked during inference",
+        "passed": true,
+        "observedBusy": 23
+      },
+      {
+        "name": "model reload after failure",
+        "passed": true,
+        "result": {
+          "status": "Completed locally.",
+          "hidden": false,
+          "rank": [
+            "ron — 18.336",
+            "rup — 15.478",
+            "azb — 9.678",
+            "guj — 8.864",
+            "diq — 8.634"
+          ],
+          "label": "ron",
+          "details": "B · 69 code points · 5.70 ms inference",
+          "disabled": false
+        }
+      },
+      {
+        "name": "360 px viewport without overflow",
+        "passed": true,
+        "width": 356,
+        "scrollWidth": 326,
+        "buttonRight": 292.8000144958496,
+        "modelRight": 292.8000144958496
+      },
+      {
+        "name": "demo resources remain on loopback",
+        "passed": true,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:58983/style.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:58983/demo.mjs",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:58983/preprocessing.mjs",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:58983/runtime.mjs",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:58983/runtime/ort.wasm.min.mjs",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:58983/config.json",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:58983/assets/vocabulary.json",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:58983/assets/label_encoder.json",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:58983/assets/transformer_linear_embedding.onnx",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:58983/runtime/ort-wasm-simd-threaded.mjs",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:58983/runtime/ort-wasm-simd-threaded.wasm",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:58983/assets/transformer_fp32.onnx",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:58983/assets/transformer_linear_embedding.onnx",
+            "type": "fetch"
+          }
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

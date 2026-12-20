@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "f011c5b5ad33781df725cfe8d0ae1a8ccb3f3bbce69733d34a7aca10c6592279",
+  "verified_members": 8,
+  "historical_archive_sha256": "56f88120e8d05339d07d45a24094ea865d26a3ed8d4428b3a97ee89ac8772d08",
+  "historical_alignment_rows": 117500,
+  "global_rows": 4,
+  "language_rows": 940,
+  "difference_rows": 470,
+  "paired_rows": 2,
+  "bootstrap_replicates": 4000,
+  "interval_rows": 4,
+  "numeric_absolute_tolerance": 1e-12,
+  "inference_performed": false
+}

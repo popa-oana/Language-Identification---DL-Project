@@ -96,3 +96,4 @@ predictions.csv
 cohort_membership.csv
 predictions.jsonl
 *_predictions.jsonl
+private_membership.csv

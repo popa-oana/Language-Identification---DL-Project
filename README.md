@@ -65,8 +65,9 @@ The collator right-pads sequences and marks valid positions with `True`.
 Attention and pooling exclude padding. The initial maximum length is
 512 Unicode code points, with 256 retained as an efficiency alternative.
 The reference preprocessing configuration uses minimum frequency 1, batch
-size 32, zero workers, disabled pinning and seed 42. Predictive optimization
-remains pending.
+size 32, zero workers, disabled pinning and seed 42. The completed
+validation-based selection retains the Full Tiny Transformer (seed 42,
+best epoch 18) as the reference.
 
 Normalization uses NFC and standardized whitespace, preserving case,
 diacritics and punctuation. The character vocabulary reserves PAD and UNK.
@@ -206,7 +207,7 @@ per-language distributions, paired outcomes, confusion differences,
 overlap effects and efficiency limitations, with reproducible tables and
 figures in [comparative_analysis](results/comparative_analysis/).
 
-### Remaining experiments
+### Text-length sensitivity and optional extensions
 
 Stage 6.16 completed E04 on fixed validation cohorts. Five versus fifty
 whitespace-delimited units reduced macro-F1 by 58.95 percentage points for
@@ -215,11 +216,9 @@ covered all scripts using matched code-point prefixes. See the
 [E04 results](docs/text_length_results.md) for all lengths, language and
 script differences, figures and limitations.
 
-Additional experiments may investigate architectural
-complexity and robustness to linguistic perturbations.
-
-All reported results will be obtained through actual
-experimental runs.
+Additional architecture and linguistic robustness experiments remain optional
+and would require separate authorization. All reported results derive from
+recorded experiments or analyses of their saved evidence.
 
 ## 6. Technologies
 
@@ -401,7 +400,8 @@ pilot and full validation. At minimum frequencies 1, 2 and 5, vocabulary
 sizes are 679, 466 and 379 for pilot and 10,363, 8,768 and 6,993 for full.
 The initial configuration uses
 `min_frequency=1`, `max_length=512`, `batch_size=32`, `num_workers=0`, `pin_memory=False` and
-`seed=42`. Predictive optimization remains pending.
+`seed=42`. These are the initial preprocessing settings; the subsequent
+training and validation-based model selection are complete.
 
 The Stage 4 consolidated suite passed 531 tests. Recorded statement, branch and
 combined coverage were 96.95%, 93.75% and 95.99%. The preprocessing export
@@ -555,13 +555,14 @@ requirements-local-lock.txt
 - [x] FastText baseline training and validation-based selection
 - [x] Held-out model evaluation
 - [x] Comparative experimental analysis and error analysis
-- [ ] Text length sensitivity analysis
+- [x] Text length sensitivity analysis (E04, validation only)
 - [x] Trained-model quantization evaluation on validation and candidate selection (E05)
-- [ ] Quantized-model official/non-overlap evaluation (separate approval required)
+- [x] Frozen FP32/INT8 B official/non-overlap evaluation (Node.js WASM BS1; audited)
 - [x] E06 synthetic browser checks (Chrome and Edge)
 - [x] E06 validation browser evaluation (CPU, Chrome and Edge)
-- [x] E06 deployment decision documented (INT8 B at BS1; FP32 alternative; closure review pending)
-- [ ] Additional robustness experiments
+- [x] E06 deployment decision and Stage 7 closure (INT8 B at BS1; FP32 alternative; validation scope)
+- [x] Final reproducibility audit completed and owner-approved
+- [x] E07 validation diacritic robustness and supplementary error analysis (integrated)
 - [ ] Final technical report
 - [ ] Scientific presentation
 
@@ -634,7 +635,74 @@ numerical parity; batch size 1 avoids mixing different texts in one request
 but does not eliminate runtime differences. The observed timing advantages
 are environment-specific, and Firefox has not been validated. The
 [closure integrity manifest](results/onnx_e06/closure/integrity_manifest.json)
-records the verified audit archives and evidence. Stage 7 documentation is
-complete within the authorized validation scope, pending owner review.
-Quantized-model official/non-overlap evaluation was not performed and
-requires separate approval.
+records the verified audit archives and evidence. Stage 7 is complete and
+approved within the authorized validation scope. The historical reports and
+manifests retain their original bytes; see the [E05 erratum](docs/onnx_e05_errata.md)
+for the corrected INT8 A BS32 macro precision (89.1678%). The owner has
+separately authorized a [frozen ONNX held-out extension](docs/onnx_held_out_protocol.md)
+using Node.js WASM at BS1. It is not part of the historical validation-only
+Stage 7 closure; the selected model and deployment policy remain frozen.
+The [held-out extension results](docs/onnx_held_out_results.md) are audited:
+FP32 versus INT8 B macro-F1 is 88.9676% versus 88.9592% on Official
+and 88.7274% versus 88.7180% on Non-overlap. Top-1 agreement is 99.4340%
+and 99.4255%, respectively. The observed small aggregate changes and
+larger individual language changes are descriptive, not an equivalence
+claim or a new model-selection decision. This Node.js WASM run is not
+a native CPU or Chrome/Edge evaluation.
+
+The [final reproducibility audit](docs/software_quality.md#7-final-reproducibility-audit)
+was completed and owner-approved on 2026-12-20 at implementation revision
+`07548ea`. The full local Python suite passed 1,744 tests with 17 explicit
+environment-related skips and no failures or errors; 25 targeted Python
+ONNX tests and 27 JavaScript tests passed separately. The audit verified
+available experimental artifacts, local documentation links and the E06
+local server without repeating real-data inference. The implementation and
+approved experimental scope are complete; the final scientific report and
+presentation remain to be prepared.
+
+## Optional E07 and practical demonstration follow-up
+
+Stage 1-7 results and the final reproducibility audit remain approved.
+The optional [E07 protocol](docs/diacritic_robustness_protocol.md) and
+[local cohort audit](docs/diacritic_robustness_cohort_audit.md) are complete:
+120 eligible Latin-dominant classes, 12,056 validation cases, 10,541
+effectively modified prefixes. The private
+[Kaggle CPU run](docs/diacritic_robustness_kaggle.md) is complete and its
+[results and independent audit](docs/diacritic_robustness_results.md) are
+integrated. For changed-only validation texts,
+supported-class macro-F1 fell from 87.7516% to 43.9657% for the Transformer
+and from 94.4833% to 89.7871% for FastText. These descriptive results concern
+the selected validation cohort only; the frozen models and historical held-out
+results remain unchanged. The supplementary [E07 error analysis](docs/diacritic_robustness_error_analysis.md)
+confirms that the large decline persists on the 8,669 effectively modified,
+untruncated examples (Transformer -43.9164 pp vs FastText -4.8737 pp in
+supported-class macro-F1). It also reports directed confusion changes and
+a presentation copy of the historical F1 figure with a non-overlapping legend.
+The [focused confusion figures](docs/confusion_focus.md) reuse only
+aggregated historical results. The scientific report and presentation
+have not been started.
+
+The [practical local browser follow-up](docs/browser_practical_audit.md)
+completed 25/25 synthetic interactive checks in both Chrome and Edge;
+stale predictions after text/model changes were corrected without changing
+the frozen graphs or inference policy.
+
+### Start the local browser demonstration (Windows)
+
+From the repository root, with the existing Python virtual environment
+and Node.js available, use the verified private E06 synthetic archive:
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+$bundle = "$env:TEMP\E06-Demo-$([guid]::NewGuid().ToString('N'))"
+& $python -B scripts/prepare_browser_practical.py --archive "D:\Kaggle\Stage-7-E06-Synthetic-Run001-Final-Audit.zip" --output $bundle
+node scripts/run_onnx_e06.mjs --bundle $bundle --serve
+```
+
+Open the printed loopback address in Chrome or Edge and keep the terminal
+running while using the demo. Stop the server with Ctrl+C. A new external
+bundle is required for each preparation; no dependency installation or
+remote prediction service is needed. The default is frozen INT8 B at BS1;
+FP32 is selectable. Text is processed locally, with the 512-code-point
+limit and Top-5 predictions. See the [practical audit](docs/browser_practical_audit.md)
+for compatibility and privacy-evidence limitations. Firefox is unvalidated.

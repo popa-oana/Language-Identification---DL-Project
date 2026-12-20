@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "aggregate_metrics.csv",
+      "size_bytes": 953,
+      "sha256": "028a3ac428b9ff0e894703792a9ed34198f22fab16b4f3588f6b750cd79aa61c"
+    },
+    {
+      "path": "changed_only_metrics.pdf",
+      "size_bytes": 17039,
+      "sha256": "6f2f8e593a5645d408d1fe5078742d89628e029040614e911a375693079b33eb"
+    },
+    {
+      "path": "changed_only_metrics.png",
+      "size_bytes": 65826,
+      "sha256": "7781de2c4d06388b6a74fd762b2d151929dccd3bada0554e9056a5c9dda0f8fc"
+    },
+    {
+      "path": "cohort_by_language.csv",
+      "size_bytes": 9970,
+      "sha256": "1a56a6233ae46f6b52555ddfef2b05af3370084babd2e1dc7c2b45ca456b8e22"
+    },
+    {
+      "path": "cohort_summary.json",
+      "size_bytes": 489,
+      "sha256": "ffd6c6903450aa3b1e6f1207ecb3d3eb15d87cc92679a735010475a4bcf467ec"
+    },
+    {
+      "path": "eligible_metrics.pdf",
+      "size_bytes": 17040,
+      "sha256": "12b40496f014548402735c8e61c1b2e2a85f493192a6fdec4d37ab836138b7d7"
+    },
+    {
+      "path": "eligible_metrics.png",
+      "size_bytes": 66275,
+      "sha256": "04acf15e1841f004a7e06dee5632f6ccf9b8b751dd04fe69697564edece6085e"
+    },
+    {
+      "path": "independent_audit.json",
+      "size_bytes": 939,
+      "sha256": "14a18b8da2625f13cf9286ccc97874a473afc6dd1556476e64f26c26c09931ac"
+    },
+    {
+      "path": "language_f1_changes.pdf",
+      "size_bytes": 16264,
+      "sha256": "8f35af6f34433d1580e3c7ccfd62504f2d4bbdc66ea36bed6a97843a84bd37a3"
+    },
+    {
+      "path": "language_f1_changes.png",
+      "size_bytes": 63679,
+      "sha256": "902b6765900ceac9b7b652dda4abdc54a20449aee55cd5b36bd7c5ab928f1596"
+    },
+    {
+      "path": "paired_changes.csv",
+      "size_bytes": 487,
+      "sha256": "57c03ab0227fbe378a2ceb4d9926cc245cfaf3784c6bf3890a3be67b75712f55"
+    },
+    {
+      "path": "per_language_metrics.csv",
+      "size_bytes": 83296,
+      "sha256": "d24a8c57a33ec9a6e5947afce1cdfe7c90078be2a0114741957e7ed9a1fcf7f9"
+    },
+    {
+      "path": "source_audit_manifest.json",
+      "size_bytes": 3842,
+      "sha256": "7b294095a75a72559d4fcd9658d5b60ac1128a7676ae43ec6cb00c48ad040285"
+    },
+    {
+      "path": "source_preflight_manifest.json",
+      "size_bytes": 2486,
+      "sha256": "ee8c4402cf50b707e60d79e1d16534a901569b78746e3914311389e55fb2bf34"
+    },
+    {
+      "path": "source_run_manifest.json",
+      "size_bytes": 4524,
+      "sha256": "3a3559c0b64cd1567fa8df2c80f030640b1328078fe581fd4aa65a7001881710"
+    },
+    {
+      "path": "source_transfer_manifest.json",
+      "size_bytes": 32962,
+      "sha256": "7e09b0c5a6d6017b0b82c72781e7f348cb5560d3e15809ccee901e521b210069"
+    }
+  ]
+}

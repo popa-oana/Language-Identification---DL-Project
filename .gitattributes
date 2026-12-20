@@ -34,3 +34,13 @@ docs/onnx_stage7_closure.md -text
 results/onnx_e05/** -text
 docs/onnx_e05*.md -text
 docs/onnx_e06*.md -text
+
+# Preserve E07 and confusion-focus audit fingerprints.
+results/diacritic_robustness/** -text
+results/confusion_focus/** -text
+results/browser_practical/** -text
+docs/diacritic_robustness_protocol.md -text
+
+# Preserve frozen ONNX held-out extension evidence.
+results/onnx_held_out/** -text
+docs/onnx_held_out_protocol.md -text

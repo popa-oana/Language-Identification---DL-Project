@@ -1,0 +1,17 @@
+{
+  "validation_samples": 23276,
+  "validation_classes": 235,
+  "eligible_samples": 12056,
+  "eligible_classes": 120,
+  "modified_samples": 10541,
+  "excluded_samples": 11220,
+  "excluded_classes": 115,
+  "class_status_counts": {
+    "eligible": 120,
+    "non_latin_dominant": 84,
+    "fewer_than_minimum_changed": 31
+  },
+  "selected_original_truncated": 2040,
+  "selected_shrunk_prefixes": 473,
+  "membership_sha256": "57b8631b636bf7937e0c968246d874a7e10a4fa5ceeb6bb8cba6e159dddff234"
+}

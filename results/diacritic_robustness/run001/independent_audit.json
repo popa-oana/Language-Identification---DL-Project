@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "1163b66ad4566313aab22c777bf5fdc01defaa9216df854249aec1226cd4539a",
+  "zip_entries": 24,
+  "indexed_audit_files": 23,
+  "transferred_files": 175,
+  "validation_samples": 23276,
+  "eligible_classes": 120,
+  "eligible_samples": 12056,
+  "modified_samples": 10541,
+  "cohort_sha256": "57b8631b636bf7937e0c968246d874a7e10a4fa5ceeb6bb8cba6e159dddff234",
+  "aggregate_rows": 8,
+  "per_language_rows": 480,
+  "paired_rows": 4,
+  "numerical_absolute_tolerance": 1e-12,
+  "unchanged_prediction_disagreements": {
+    "transformer": 0,
+    "fasttext": 0
+  },
+  "external_provenance": {
+    "model_archives_verified": 2,
+    "model_members_verified": 2,
+    "wheel_verified": true,
+    "executed_notebook_sha256": "a439ee374ea16d73aeadcbefe0034c667c37a86a7e795c1aae55c8ffe1be0ba0",
+    "matching_code_cells": 5,
+    "notebook_preflight_hashes_match": true
+  },
+  "inference_performed": false,
+  "official_test_accessed": false
+}
