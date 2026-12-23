@@ -670,8 +670,8 @@ requirements-fasttext.txt       # FastText dependency guidance
 - [x] Diacritic robustness analysis on validation data and supplementary error analysis (E07, integrated)
 - [x] Audited evaluation of frozen FP32 and INT8 B models on the official set and non-overlap subset (E06, Node.js WASM, batch size 1)
 - [x] Practical browser demonstration and presentation interface refinement (E06)
-- [ ] Final scientific report
-- [ ] Scientific presentation
+- [x] Final scientific report
+- [x] Scientific presentation
 
 ## 10. References
 
@@ -708,8 +708,8 @@ WASM held-out extension are integrated without changing model selection.
 The practical [browser audit](docs/browser_practical_audit.md) and approved
 [presentation interface](docs/browser_presentation.md) are complete. INT8 B
 is the deployment default at batch size 1 and FP32 remains the selectable
-reference and alternative. The remaining academic deliverables are the final
-scientific report and presentation.
+reference and alternative. The final scientific report and presentation are
+complete. All planned project objectives have been achieved.
 
 ![E06 browser demonstration in Light theme, comparing INT8 B and FP32](docs/images/e06-browser-compare-light.png)
 
